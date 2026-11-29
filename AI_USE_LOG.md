@@ -541,6 +541,123 @@ Claude Code desktop app.
   line between them.
 - **What we checked / changed:** [...]
 
+## Entry 33 – TheMealDB as a fallback on "I know what I'm cooking" (AI-generated code)
+
+- **Prompt (summary):** "Users can only find our 60 dishes. Add TheMealDB API (test key '1', as our
+  professor recommended) as a fallback, so users can type any dish. Our own dishes and our wine scoring
+  must keep working exactly as before. Do not use `kaggle_pairings` and do not change
+  `predict_match_score` (the ML teammate replaces it on the branch `ml-model`). Choose the wines like for
+  the most similar own dish. Also warn about the diet and the allergies of the profile, do not cache
+  failed requests, and find our own dishes no matter the upper/lower case."
+- **What the AI changed:**
+  - New: `fetch_mealdb()` (cached for 24 hours with `st.cache_data`; raises an error if the request
+    fails, so failures are not cached) and `search_mealdb()` (catches every error and returns `None`,
+    so the app never crashes without internet).
+  - New: `mealdb_to_dish()` turns a MealDB meal into a row with the same fields as our dishes table
+    (ingredients "measure ingredient", recipe steps from the lines of the instructions, course from the
+    MealDB category). `find_allergens()` guesses the allergens with a simple word list
+    (`ALLERGEN_WORDS`).
+  - New: `find_diet()`: Vegetarian/Vegan → vegetarian, Seafood → fish, Beef/Chicken/Lamb/Pork/Goat → meat;
+    for all other categories (Dessert, Pasta, Side, Starter, Breakfast, Miscellaneous) the ingredients
+    decide: a meat word (`MEAT_WORDS`) → meat, else a fish word (`FISH_WORDS`) → fish, else vegetarian.
+  - New: `contains_word_start()`: the words are only found at the start of a word ('egg' is not found in
+    'Parmigiano-Reggiano'), used for the allergens and the diet.
+  - New: `find_similar_own_dish()`: among our dishes with the same course and diet, the one with the
+    most similar name and ingredients (TF-IDF + cosine similarity, like `recommend_dishes()`).
+    The MealDB dish gets its `dish_id`, so `predict_match_score()`, `get_top_wines_for_dish()` and
+    `find_bottles()` work without any change.
+  - New: `find_own_dish_name()`: "caprese salad " still finds our "Caprese salad".
+  - `dish_facts()`: for a MealDB dish only course and diet (no cooking time, calories, protein).
+  - Page "I know what I'm cooking": own dish → as before; otherwise MealDB first, with the caption
+    "Recipe from TheMealDB · wines chosen like for our …"; if MealDB finds nothing → the closest own
+    dish as before. For MealDB dishes: no "Save this pairing" (it would save our similar dish), a diet
+    warning (`fits_diet`), an allergy warning ("Allergens are guessed from the ingredient names") and
+    own keys for the buttons and fields.
+- **How it was tested:** with `AppTest` and the real API: "Caprese salad" and "  caprese SALAD " (our
+  dish, as before), "Lasagne", "Arrabiata", "Sticky Toffee Pudding", "Teriyaki Chicken Casserole" (MealDB),
+  "xyzqq tomato" (closest own dish) and "xyzqqq" (warning). With a vegetarian profile without gluten and
+  eggs: diet warning for "Lasagne", no diet warning for "Sticky Toffee Pudding" (now vegetarian), allergy
+  warnings. `find_diet()` checked with example ingredients (e.g. "minced garlic" → vegetarian,
+  "beef mince" → meat, "anchovies" → fish). Without internet (simulated): `None`, no crash, and the next
+  request asks MealDB again.
+- **Known limits:** MealDB has no diet field, so for categories like Dessert, Pasta or Side the diet is
+  only guessed from the ingredient names, and the allergens are only a guess too. A meat or fish ingredient
+  that is not in our word lists is missed (e.g. "wild boar", "game" or "eel" counts as vegetarian; for this
+  reason we added shellfish, lobster, oyster, scallop and octopus to `FISH_WORDS` and venison, rabbit,
+  mutton, goat, quail, pheasant, liver and kidney to `MEAT_WORDS`), and a word that only starts like one of
+  our words is wrongly found (e.g. "hamburger buns" → meat). Before the meat check we remove the words in
+  `NOT_MEAT_WORDS` ("minced", "kidney beans", "goat cheese", "goat milk" and their spellings), so
+  "minced garlic", "kidney beans" and "goat's cheese" do not count as meat. "Nothing found" answers of
+  MealDB are cached for 24 hours like successful results; only failed requests are not cached.
+- **What we checked / changed:** [We tested the page with our own dishes (Caprese salad works as before), with MealDB dishes (Lasagne, Beef Wellington, Sticky Toffee Pudding) and with a nonsense input (the old warning appears, no crash). We asked the AI to guess the diet from the ingredients instead of only the category, so desserts and pasta are no longer counted as meat, and to add more meat and fish words (e.g. shellfish, lobster, venison, rabbit) so vegetarians get correct warnings. We also asked it not to use the Kaggle pairing data, because our team decided earlier not to use it for recommendations.]
+
+## Entry 34 – MealDB dishes as favorites, doneness of the meat and servings (AI-generated code)
+
+- **Prompt (summary):** "MealDB dishes should be saved like our own dishes, in a new table
+  `mealdb_dishes`, without changing the dishes table, `predict_match_score` or the wines. My favorites
+  must show the MealDB dish, recommendations still only our 60 dishes. MealDB steaks should get the
+  same doneness choice as our own dishes (burgers only well done, like our Cheeseburger), and the recipe
+  should show the servings if MealDB gives them. A MealDB dish should feel the same to the user as our
+  own dishes."
+- **What the AI changed:**
+  - New table `mealdb_dishes` (created with `CREATE TABLE IF NOT EXISTS` at startup, like the profile
+    table): the columns of the dishes table plus source, category, area, similar_dish, similar_dish_id
+    and servings.
+  - `mealdb_to_dish()`: a MealDB dish now has its own `dish_id` = 100000 + idMeal (idMeal is kept), and
+    the new fields occasion, wiki_page, similar_dish_id and servings. `find_similar_own_dish()` now
+    stores our similar dish in `similar_dish_id` instead of overwriting `dish_id`.
+  - New `wine_dish()`: a copy of a MealDB dish with the id of our similar dish. It is passed to
+    `get_top_wines_for_dish()`, `find_best_bottle()`, `show_wine_details()`/`get_why_text()` and
+    `predict_match_score()`, so the wines are exactly the same as before (these functions are unchanged).
+  - "Save this pairing" is shown for MealDB dishes again: new `save_mealdb_dish()` (INSERT OR REPLACE
+    into `mealdb_dishes`), then `save_favorite()` as for our own dishes.
+  - My profile: the query of the favorites is a `UNION ALL` of the JOIN with `dishes` and a JOIN with
+    `mealdb_dishes` (same columns, own dishes get `source = 'own'` and `similar_dish_id = dish_id`).
+    `recommend_dishes()` uses `similar_dish_id` for the taste; only really saved own dishes are not
+    suggested again. The "why" text in My favorites uses `wine_dish()`.
+  - New `find_doneness_meat()` and a new branch in `show_recipe()` for MealDB dishes: the same buttons
+    and core temperature line as for our own dishes, above the steps. Our own dishes use
+    `DONENESS_DISHES` as before.
+  - `find_similar_own_dish()`: if `find_doneness_meat()` finds a whole cut (not minced), our dish with
+    the doneness choice and the same kind of meat is taken as the similar dish instead of the TF-IDF
+    result (beef → Grilled steak, lamb → Rack of lamb, duck → Duck à l'orange, veal → Vitello tonnato).
+    So a MealDB steak gets the wines of our steak.
+  - New `find_servings()` (with `re`, a new import): "serves 4", "serves 4-6", "for 4 people",
+    "4 servings". `show_recipe()` shows "(serves N)" or "(servings not given)" for MealDB dishes; our own
+    dishes keep "(serves 4)".
+  - Choices made so that MealDB dishes behave like our own (going beyond the prompt):
+    minced meat is only recognised from the dish name (minced beef in a Bolognese sauce gets no choice,
+    like our Lasagna); pies, soups, stir-fries, stroganoff, noodles, empanadas, pho, shredded meat,
+    breaded meat and meat that simmers for hours get no choice; 'fillet' and 'cutlet' only count
+    together with the kind of meat (so "anchovy fillets" is no beef fillet); "chicken stock" does not
+    make a steak a chicken dish.
+- **How it was tested:** with `AppTest` and the real API, on a copy of `wine_dine.db` (the real database
+  was not used):
+  - before/after comparison: the three wines and "why" texts for Lasagne, Grilled steak and
+    Cheeseburger are the same as before; Grilled steak and Cheeseburger show the same doneness choice and
+    core temperature as before.
+  - saved Lasagne (MealDB), Caprese salad (own) and Steak Diane (MealDB): My favorites shows all three
+    with their own name, photo, recipe and grocery list, the "why" text, and the doneness choice for
+    Steak Diane; recommendations work (only own dishes); Remove works for all three.
+  - doneness: Beef Wellington, Steak Diane, lamb chops and leg of lamb → choice; Beef Bourguignon,
+    Spaghetti Bolognese and all chicken and pork dishes → no choice; Aussie Burgers → only the core
+    temperature of 70 °C, well done selected (like our Cheeseburger). `find_doneness_meat()` was also run
+    on all MealDB dishes of the categories Beef, Lamb, Goat, Pork and Miscellaneous.
+  - servings: "Beef Banh Mi Bowls" → "(serves 4)", Lasagne → "(servings not given)".
+  - similar dish for whole cuts: Beef Wellington and Steak Diane → Grilled steak, Chilli ginger lamb
+    chops and Leg of Lamb Armenian-Style → Rack of lamb; Lasagne (Lasagna), Aussie Burgers (Grilled steak,
+    from TF-IDF) and Chicken Handi (Chicken tikka masala) unchanged.
+- **Known limits:**
+  - The doneness rules are word rules: a few dishes with thin or long-cooked meat still get a choice
+    (e.g. "Picadillo de Vainicas", "Matambre a la Pizza"), and minced meat of lamb counts as beef
+    (the core temperature for well done is the same, 70 °C).
+  - Very few MealDB recipes say for how many people they are, so most show "(servings not given)".
+  - The wines of a MealDB dish are those of our similar dish, so the "why" text can describe our dish
+    (e.g. Beef Wellington gets the "why" texts of our Grilled steak, such as "a juicy, charred steak").
+  - Removing a favorite does not remove the dish from `mealdb_dishes` (it is only overwritten when
+    it is saved again); this does not change what the user sees.
+- **What we checked / changed:** [We saved a MealDB dish (Beef Wellington) and one of our own dishes (Caprese salad), checked that both appear in My favorites with their own photo and recipe, and removed them again. We checked that Beef Wellington shows the doneness choice and the core temperature, and that Lasagne shows "servings not given". We asked the AI to match steak and lamb dishes to our Grilled steak and Rack of lamb, so the wine explanation fits the dish.]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)
