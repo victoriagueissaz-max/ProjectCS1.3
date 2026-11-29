@@ -867,6 +867,243 @@ def fits_allergies(dish, allergies, other_allergies):
     return True
 
 
+# ---------- TheMealDB: dishes that are not in our own list ----------------
+# AI-generated (Claude) - see AI_USE_LOG.md entry 33
+
+# the free test key of TheMealDB is "1" (recommended by our professor)
+MEALDB_URL = 'https://www.themealdb.com/api/json/v1/1/'
+
+# words in the ingredients that show an allergen (simple guess, see find_allergens)
+ALLERGEN_WORDS = {
+    'gluten': ['flour', 'bread', 'pasta', 'spaghetti', 'noodle', 'wheat', 'barley', 'rye',
+               'couscous', 'pastry', 'tortilla', 'biscuit', 'semolina', 'macaroni', 'lasagne',
+               'penne', 'fettuccine', 'linguine', 'tagliatelle', 'bulgur', 'beer'],
+    'lactose': ['milk', 'cream', 'butter', 'cheese', 'yogurt', 'yoghurt', 'parmesan', 'mozzarella',
+                'cheddar', 'feta', 'ghee', 'mascarpone', 'ricotta', 'creme fraiche', 'brie', 'gruyere',
+                'parmigiano', 'pecorino'],
+    'eggs': ['egg', 'mayonnaise'],
+    'nuts': ['almond', 'walnut', 'hazelnut', 'pecan', 'cashew', 'pistachio', 'peanut',
+             'pine nut', 'macadamia', 'brazil nut', 'praline'],
+    'fish': ['fish', 'salmon', 'tuna', 'cod', 'anchov', 'sardine', 'mackerel', 'haddock',
+             'trout', 'herring', 'halibut', 'sea bass', 'tilapia', 'monkfish'],
+    'shellfish': ['prawn', 'shrimp', 'crab', 'lobster', 'mussel', 'clam', 'oyster', 'scallop',
+                  'squid', 'crayfish', 'langoustine'],
+    'soy': ['soy', 'tofu', 'edamame', 'miso', 'tempeh'],
+}
+
+# words in the ingredients that show meat or fish (for the diet, see find_diet)
+MEAT_WORDS = ['beef', 'chicken', 'pork', 'lamb', 'bacon', 'ham', 'sausage', 'mince', 'turkey',
+              'duck', 'chorizo', 'pancetta', 'prosciutto', 'veal', 'venison', 'rabbit', 'mutton',
+              'goat', 'quail', 'pheasant', 'liver', 'kidney']
+# words that start like a meat word but are no meat: we remove them before the check
+# ('minced garlic' is not 'mince', 'kidney beans' are no kidney, 'goat cheese' is no goat)
+NOT_MEAT_WORDS = ['minced', 'kidney bean', 'goat cheese', 'goats cheese', "goat's cheese",
+                  'goat milk', 'goats milk', "goat's milk"]
+# 'anchov' finds 'anchovy' and 'anchovies'
+FISH_WORDS = ['fish', 'salmon', 'tuna', 'cod', 'prawn', 'shrimp', 'anchov', 'mussel', 'clam',
+              'crab', 'squid', 'shellfish', 'lobster', 'oyster', 'scallop', 'octopus']
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_mealdb(text):
+    """Ask TheMealDB for a dish name and return the first meal found (a dictionary) or None.
+
+    If the request fails, this function raises an error on purpose:
+    st.cache_data does not store a result when the function raises,
+    so a short MealDB outage does not block a dish for 24 hours.
+    "Nothing found" is a correct answer of MealDB, so it is stored like a result.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # ask the API, e.g. .../search.php?s=lasagne (requests puts the text safely into the URL)
+    response = requests.get(MEALDB_URL + 'search.php', params={'s': text}, timeout=10)
+    response.raise_for_status()      # an error if MealDB answers e.g. "500 server error"
+
+    # MealDB answers {"meals": [...]} or {"meals": null} if it knows no dish with this name
+    meals = response.json()['meals']
+    if not meals:
+        return None
+    return meals[0]
+
+
+def search_mealdb(text):
+    """Return the first meal TheMealDB finds for a text, or None (nothing found or no connection).
+
+    The app never crashes here: every error of the request is caught.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # the same text with other spaces at the start or end is the same search (one cache entry)
+    text = text.strip()
+    if text == '':
+        return None
+    try:
+        return fetch_mealdb(text)
+    except Exception:
+        # no internet, timeout, wrong answer ... -> we simply do not use MealDB this time
+        return None
+
+
+def contains_word_start(text, words):
+    """Return True if one of the words is found at the start of a word of the text.
+
+    We only look at the start of words: otherwise 'egg' would be found in
+    'Parmigiano-Reggiano' and 'fish' in 'shellfish'. 'prawn' still finds 'prawns'.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # signs between words become spaces, and a space at the start for the first word
+    text = text.lower()
+    for sign in ';,-()/':
+        text = text.replace(sign, ' ')
+    text = ' ' + text
+
+    for word in words:
+        if ' ' + word in text:
+            return True
+    return False
+
+
+def find_allergens(ingredients):
+    """Guess the allergens of a dish from the names of its ingredients, e.g. 'gluten;lactose'."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    found = []
+    for allergen in ALLERGEN_WORDS:
+        if contains_word_start(ingredients, ALLERGEN_WORDS[allergen]):
+            found.append(allergen)
+    return ';'.join(found)
+
+
+def find_diet(category, ingredients):
+    """Guess the diet of a MealDB dish ('meat', 'fish' or 'vegetarian').
+
+    MealDB has no diet field. Some categories tell us the diet directly (e.g. 'Beef');
+    for the others (Dessert, Pasta, Side, ...) we look for meat and fish words in the ingredients.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # step 1: categories that tell us the diet
+    if category in ['Vegetarian', 'Vegan']:
+        return 'vegetarian'
+    if category == 'Seafood':
+        return 'fish'
+    if category in ['Beef', 'Chicken', 'Lamb', 'Pork', 'Goat']:
+        return 'meat'
+
+    # step 2: all other categories: we look at the ingredients
+    # first we remove the words that only look like meat (NOT_MEAT_WORDS, e.g. 'minced garlic')
+    text = ingredients.lower()
+    for sign in ';,-()/':
+        text = text.replace(sign, ' ')
+    text = ' ' + text + ' '
+    for word in NOT_MEAT_WORDS:
+        text = text.replace(' ' + word, ' ')
+    if contains_word_start(text, MEAT_WORDS):
+        return 'meat'
+    if contains_word_start(text, FISH_WORDS):
+        return 'fish'
+    return 'vegetarian'
+
+
+def mealdb_to_dish(meal):
+    """Turn a meal of TheMealDB into a row with the same fields as our dishes table.
+
+    So show_dish_photo, dish_facts and show_recipe work for it without any change.
+    The dish_id is set later by find_similar_own_dish.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # the ingredients: MealDB has 20 fields strIngredient1..20 and strMeasure1..20
+    ingredients = []
+    for number in range(1, 21):
+        ingredient = (meal.get(f'strIngredient{number}') or '').strip()
+        measure = (meal.get(f'strMeasure{number}') or '').strip()
+        if ingredient == '':
+            continue       # empty field: no ingredient here
+        ingredients.append(f'{measure} {ingredient}'.strip())
+    ingredients_text = ';'.join(ingredients)
+
+    # the recipe: one step per line, without empty lines and titles like "STEP 1"
+    steps = []
+    for line in (meal.get('strInstructions') or '').splitlines():
+        line = line.strip()
+        if line == '':
+            continue
+        if line.upper().startswith('STEP') and line[4:].strip().rstrip(':.').isdigit():
+            continue
+        # a ';' in the text would cut the step in two (show_recipe splits at ';')
+        steps.append(line.replace(';', ','))
+
+    # the course from the category of MealDB, the diet from the category and the ingredients
+    category = meal.get('strCategory') or ''
+    if category == 'Dessert':
+        course = 'dessert'
+    else:
+        course = 'main'
+    diet = find_diet(category, ingredients_text)
+
+    # dtype=object: the row mixes texts and numbers (like a row of our dishes table)
+    return pd.Series(dtype=object, data={
+        'dish_id': None,                # set by find_similar_own_dish
+        'dish': meal.get('strMeal') or '',
+        'course': course,
+        'diet': diet,
+        'cooking_time': None,           # MealDB does not give these three
+        'calories': None,
+        'protein': None,
+        'allergens': find_allergens(ingredients_text),
+        'ingredients': ingredients_text,
+        'recipe': ';'.join(steps),
+        'image_url': meal.get('strMealThumb') or '',
+        'source': 'mealdb',
+        'category': category,
+        'area': meal.get('strArea') or '',
+        'similar_dish': '',             # set by find_similar_own_dish
+    })
+
+
+def find_similar_own_dish(mealdb_dish):
+    """Find our own dish that is most similar to a MealDB dish and use its dish_id.
+
+    Then predict_match_score, get_top_wines_for_dish and find_bottles work for
+    the MealDB dish without any change (they choose the wines like for our dish).
+    Returns the MealDB dish with 'dish_id' and 'similar_dish' filled in.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    # step 1: only our dishes with the same course and diet
+    # (if there are none, the same course; if there are none either, all dishes)
+    candidates = DISHES[(DISHES['course'] == mealdb_dish['course']) & (DISHES['diet'] == mealdb_dish['diet'])]
+    if len(candidates) == 0:
+        candidates = DISHES[DISHES['course'] == mealdb_dish['course']]
+    if len(candidates) == 0:
+        candidates = DISHES
+
+    # step 2: one text per dish (name + ingredients), like in recommend_dishes
+    own_texts = candidates['dish'] + ' ' + candidates['ingredients'].str.replace(';', ' ')
+    mealdb_text = mealdb_dish['dish'] + ' ' + mealdb_dish['ingredients'].replace(';', ' ')
+
+    # step 3: TF-IDF + cosine similarity; the dish with the most similar words wins
+    vectorizer = TfidfVectorizer(stop_words=list(ENGLISH_STOP_WORDS) + KITCHEN_WORDS,
+                                 token_pattern=r'(?u)\b[^\W\d_]{3,}\b')
+    own_matrix = vectorizer.fit_transform(own_texts)
+    similarity = cosine_similarity(vectorizer.transform([mealdb_text]), own_matrix)[0]
+    best = candidates.iloc[int(np.argmax(similarity))]
+
+    # step 4: the MealDB dish gets the dish_id of our similar dish
+    mealdb_dish = mealdb_dish.copy()
+    mealdb_dish['dish_id'] = best['dish_id']
+    mealdb_dish['similar_dish'] = best['dish']
+    return mealdb_dish
+
+
+def find_own_dish_name(text):
+    """Return the name of our dish if the text is exactly one of our dishes (or None).
+
+    Upper and lower case and spaces at the start or end do not matter:
+    'caprese salad ' finds our 'Caprese salad'.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    for name in DISHES['dish']:
+        if name.lower() == text.strip().lower():
+            return name
+    return None
+
+
 def fits_preferences(dish, preferences, own_wish):
     """Return True if the dish fits the food preferences of the user."""
     # AI-generated (Claude) - see AI_USE_LOG.md entries 7 and 24
@@ -1283,6 +1520,10 @@ def show_dish_photo(dish, height):
 def dish_facts(dish):
     """Return a short line with the facts of a dish, e.g. 'Main · Meat · 25 min · 650 kcal'."""
     # AI-generated (Claude) - see AI_USE_LOG.md entry 7
+    # a MealDB dish has no cooking time, calories and protein: only course and diet
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+    if dish.get('source') == 'mealdb':
+        return f"{dish['course'].capitalize()} · {dish['diet'].capitalize()}"
     return (f"{dish['course'].capitalize()} · {dish['diet'].capitalize()} · "
             f"{dish['cooking_time']} min · {dish['calories']} kcal · {dish['protein']} g protein")
 
@@ -1798,7 +2039,29 @@ elif page == "I know what I'm cooking":
                                   width='stretch', on_click=choose_meal, args=[dish['dish']])
 
     if meal is not None:
-        dish = find_closest_dish(meal, my_dishes)
+        # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+        # step 1: is it exactly one of our dishes? (upper/lower case and outer spaces do not matter)
+        # step 2: if not, we ask TheMealDB
+        # step 3: if MealDB does not know it either, we look for the closest own dish (as before)
+        is_mealdb = False
+        own_name = find_own_dish_name(meal)
+        if own_name is not None:
+            meal = own_name
+            dish = find_closest_dish(meal, my_dishes)
+        else:
+            mealdb_meal = search_mealdb(meal)
+            if mealdb_meal is not None:
+                dish = find_similar_own_dish(mealdb_to_dish(mealdb_meal))
+                is_mealdb = True
+            else:
+                dish = find_closest_dish(meal, my_dishes)
+
+        # the keys of the buttons and fields must be different for a MealDB dish,
+        # because it has the same dish_id as our similar dish
+        if is_mealdb:
+            widget_key = f"cooking_mealdb_{dish['dish']}"
+        else:
+            widget_key = 'cooking'
 
         if dish is None:
             # maybe we know the dish, but the profile does not allow it
@@ -1808,7 +2071,24 @@ elif page == "I know what I'm cooking":
             else:
                 st.warning(f'Sorry, we do not know "{meal}" yet.')
         else:
-            if dish['dish'] != meal:
+            if is_mealdb:
+                # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+                st.caption(f'Recipe from TheMealDB · wines chosen like for our {dish["similar_dish"]}')
+
+                # the diet of the profile (like the "does not fit your profile" warning above)
+                if not fits_diet(dish, PROFILE['diet']):
+                    st.warning(f'"{dish["dish"]}" does not fit your profile '
+                               f'({describe_profile(PROFILE)}). You can change it under My profile.')
+
+                # the allergies of the profile: the allergens are only a guess for MealDB dishes
+                if len(PROFILE['allergies']) > 0 and not fits_allergies(dish, PROFILE['allergies'], ''):
+                    # only the allergies of the profile that the dish probably contains
+                    problems = [allergy for allergy in PROFILE['allergies']
+                                if allergy.lower() in dish['allergens'].split(';')]
+                    st.warning(f'"{dish["dish"]}" probably contains something you cannot eat '
+                               f'({", ".join(problems).lower()}). '
+                               f'Allergens are guessed from the ingredient names.')
+            elif dish['dish'] != meal:
                 st.caption(f'The closest dish to "{meal}" that we know is **{dish["dish"]}**.')
 
             st.space('small')
@@ -1821,7 +2101,7 @@ elif page == "I know what I'm cooking":
                 st.header(dish['dish'])
                 st.caption(dish_facts(dish))
                 with st.expander('Recipe & grocery list'):
-                    show_recipe(dish, 'cooking')
+                    show_recipe(dish, widget_key)
 
             # right side: the 3 best wines with their match bar
             with col_wines:
@@ -1844,8 +2124,12 @@ elif page == "I know what I'm cooking":
                             st.subheader(bottle['title'])
                             show_match_bar(score)
                             show_wine_details(bottle, wine_type, dish)
-                            if st.button('Save this pairing', icon=':material/favorite:',
-                                         key=f'save_{dish["dish_id"]}_{wine_type}', type='tertiary'):
+                            if is_mealdb:
+                                # AI-generated (Claude) - see AI_USE_LOG.md entry 33
+                                # favorites save the dish_id, which would be our similar dish
+                                st.caption('Saving is only possible for our own dishes.')
+                            elif st.button('Save this pairing', icon=':material/favorite:',
+                                           key=f'save_{dish["dish_id"]}_{wine_type}', type='tertiary'):
                                 save_favorite(dish, wine_type, bottle['title'], float(bottle['price']), score)
                                 st.success('Saved to your profile')
                     rank += 1
@@ -1854,7 +2138,7 @@ elif page == "I know what I'm cooking":
             st.divider()
             section_label('Your own bottle')
             st.subheader('Do you already have a wine in mind?')
-            my_wine = ask_for_wine('cooking', False)
+            my_wine = ask_for_wine(widget_key, False)
 
             if my_wine is not None:
                 my_score = predict_match_score(my_wine['wine_type'], dish)

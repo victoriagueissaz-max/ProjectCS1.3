@@ -125,6 +125,28 @@ kaggle_pairings (wine_type, food_item, ...)                                  –
 - **Our own tables** (`dishes.csv`, `pairings.csv`, `wine_styles.csv`) – drafted with AI based on
   common wine pairing rules and checked by our team (see `AI_USE_LOG.md`, entries 4 and 6).
   Calories and protein are rough estimates per portion.
+- **Other dishes** – from the free **[TheMealDB API](https://www.themealdb.com/api.php)** (test key "1"),
+  only as a fallback, see below.
+
+---
+
+## TheMealDB fallback
+
+On the page **"I know what I'm cooking"** users can type any dish, not only our 60:
+
+1. If the text is one of our dishes (upper/lower case does not matter), everything works as before.
+2. Otherwise the app asks TheMealDB (`search_mealdb()`). The first result is turned into a dish with
+   the same fields as ours (`mealdb_to_dish()`): photo, ingredients, recipe steps, course and diet
+   (from the category, or guessed from the ingredients) and guessed allergens.
+3. **The wines are chosen like for our most similar dish** (`find_similar_own_dish()`: same course and
+   diet, then the most similar name and ingredients with TF-IDF). The page shows
+   "Recipe from TheMealDB · wines chosen like for our …". We do **not** use `kaggle_pairings` for this.
+4. If MealDB does not know the dish either, the app shows our closest dish (as before).
+
+For MealDB dishes the app hides "Save this pairing" (a favorite would save our similar dish), and warns
+if the dish does not fit the diet or the allergies of the profile. The allergens are only guessed from
+the ingredient names. Successful MealDB answers are cached for 24 hours; failed requests are not cached,
+and without internet the app simply works without MealDB.
 
 ---
 

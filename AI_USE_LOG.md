@@ -541,6 +541,56 @@ Claude Code desktop app.
   line between them.
 - **What we checked / changed:** [...]
 
+## Entry 33 – TheMealDB as a fallback on "I know what I'm cooking" (AI-generated code)
+
+- **Prompt (summary):** "Users can only find our 60 dishes. Add TheMealDB API (test key '1', as our
+  professor recommended) as a fallback, so users can type any dish. Our own dishes and our wine scoring
+  must keep working exactly as before. Do not use `kaggle_pairings` and do not change
+  `predict_match_score` (the ML teammate replaces it on the branch `ml-model`). Choose the wines like for
+  the most similar own dish. Also warn about the diet and the allergies of the profile, do not cache
+  failed requests, and find our own dishes no matter the upper/lower case."
+- **What the AI changed:**
+  - New: `fetch_mealdb()` (cached for 24 hours with `st.cache_data`; raises an error if the request
+    fails, so failures are not cached) and `search_mealdb()` (catches every error and returns `None`,
+    so the app never crashes without internet).
+  - New: `mealdb_to_dish()` turns a MealDB meal into a row with the same fields as our dishes table
+    (ingredients "measure ingredient", recipe steps from the lines of the instructions, course from the
+    MealDB category). `find_allergens()` guesses the allergens with a simple word list
+    (`ALLERGEN_WORDS`).
+  - New: `find_diet()`: Vegetarian/Vegan → vegetarian, Seafood → fish, Beef/Chicken/Lamb/Pork/Goat → meat;
+    for all other categories (Dessert, Pasta, Side, Starter, Breakfast, Miscellaneous) the ingredients
+    decide: a meat word (`MEAT_WORDS`) → meat, else a fish word (`FISH_WORDS`) → fish, else vegetarian.
+  - New: `contains_word_start()`: the words are only found at the start of a word ('egg' is not found in
+    'Parmigiano-Reggiano'), used for the allergens and the diet.
+  - New: `find_similar_own_dish()`: among our dishes with the same course and diet, the one with the
+    most similar name and ingredients (TF-IDF + cosine similarity, like `recommend_dishes()`).
+    The MealDB dish gets its `dish_id`, so `predict_match_score()`, `get_top_wines_for_dish()` and
+    `find_bottles()` work without any change.
+  - New: `find_own_dish_name()`: "caprese salad " still finds our "Caprese salad".
+  - `dish_facts()`: for a MealDB dish only course and diet (no cooking time, calories, protein).
+  - Page "I know what I'm cooking": own dish → as before; otherwise MealDB first, with the caption
+    "Recipe from TheMealDB · wines chosen like for our …"; if MealDB finds nothing → the closest own
+    dish as before. For MealDB dishes: no "Save this pairing" (it would save our similar dish), a diet
+    warning (`fits_diet`), an allergy warning ("Allergens are guessed from the ingredient names") and
+    own keys for the buttons and fields.
+- **How it was tested:** with `AppTest` and the real API: "Caprese salad" and "  caprese SALAD " (our
+  dish, as before), "Lasagne", "Arrabiata", "Sticky Toffee Pudding", "Teriyaki Chicken Casserole" (MealDB),
+  "xyzqq tomato" (closest own dish) and "xyzqqq" (warning). With a vegetarian profile without gluten and
+  eggs: diet warning for "Lasagne", no diet warning for "Sticky Toffee Pudding" (now vegetarian), allergy
+  warnings. `find_diet()` checked with example ingredients (e.g. "minced garlic" → vegetarian,
+  "beef mince" → meat, "anchovies" → fish). Without internet (simulated): `None`, no crash, and the next
+  request asks MealDB again.
+- **Known limits:** MealDB has no diet field, so for categories like Dessert, Pasta or Side the diet is
+  only guessed from the ingredient names, and the allergens are only a guess too. A meat or fish ingredient
+  that is not in our word lists is missed (e.g. "wild boar", "game" or "eel" counts as vegetarian; for this
+  reason we added shellfish, lobster, oyster, scallop and octopus to `FISH_WORDS` and venison, rabbit,
+  mutton, goat, quail, pheasant, liver and kidney to `MEAT_WORDS`), and a word that only starts like one of
+  our words is wrongly found (e.g. "hamburger buns" → meat). Before the meat check we remove the words in
+  `NOT_MEAT_WORDS` ("minced", "kidney beans", "goat cheese", "goat milk" and their spellings), so
+  "minced garlic", "kidney beans" and "goat's cheese" do not count as meat. "Nothing found" answers of
+  MealDB are cached for 24 hours like successful results; only failed requests are not cached.
+- **What we checked / changed:** [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)
