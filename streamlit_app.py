@@ -34,6 +34,7 @@ import time                     # to wait a moment between two requests to Wikip
 import requests                 # to ask the Wikipedia API for the dish photos
 import base64                   # to put our own pictures (hero image, logo) into the home page
 import numpy as np              # calculations with lists of numbers (for the recommendations)
+import re                       # to find "serves 4" in the MealDB recipes (AI-generated, see AI_USE_LOG.md entry 34)
 # machine learning (scikit-learn): turn texts into numbers and compare them
 from sklearn.feature_extraction.text import TfidfVectorizer, ENGLISH_STOP_WORDS
 from sklearn.metrics.pairwise import cosine_similarity
@@ -351,6 +352,33 @@ DB.execute("""CREATE TABLE IF NOT EXISTS profile (
                   allergies TEXT,
                   avoid TEXT,
                   goals TEXT
+              )""")
+DB.commit()
+
+# the mealdb_dishes table holds the TheMealDB dishes the user saved as a favorite
+# (same columns as the dishes table, plus where the dish comes from and our similar dish).
+# Like the profile table, 'IF NOT EXISTS' also works with a database that was built before.
+# AI-generated (Claude) - see AI_USE_LOG.md entry 34
+DB.execute("""CREATE TABLE IF NOT EXISTS mealdb_dishes (
+                  dish_id INTEGER PRIMARY KEY,
+                  dish TEXT,
+                  course TEXT,
+                  diet TEXT,
+                  cooking_time INTEGER,
+                  calories INTEGER,
+                  protein INTEGER,
+                  allergens TEXT,
+                  occasion TEXT,
+                  wiki_page TEXT,
+                  ingredients TEXT,
+                  recipe TEXT,
+                  image_url TEXT,
+                  source TEXT,
+                  category TEXT,
+                  area TEXT,
+                  similar_dish TEXT,
+                  similar_dish_id INTEGER,
+                  servings TEXT
               )""")
 DB.commit()
 
@@ -1005,7 +1033,8 @@ def mealdb_to_dish(meal):
     """Turn a meal of TheMealDB into a row with the same fields as our dishes table.
 
     So show_dish_photo, dish_facts and show_recipe work for it without any change.
-    The dish_id is set later by find_similar_own_dish.
+    The dish gets its own dish_id: 100000 + the id of MealDB (our own dishes have small ids,
+    so they never clash). Our similar dish is set later by find_similar_own_dish.
     """
     # AI-generated (Claude) - see AI_USE_LOG.md entry 33
     # the ingredients: MealDB has 20 fields strIngredient1..20 and strMeasure1..20
@@ -1037,9 +1066,14 @@ def mealdb_to_dish(meal):
         course = 'main'
     diet = find_diet(category, ingredients_text)
 
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    # our own dish_id for the MealDB dish (so it can be saved as a favorite)
+    id_meal = int(meal.get('idMeal') or 0)
+
     # dtype=object: the row mixes texts and numbers (like a row of our dishes table)
     return pd.Series(dtype=object, data={
-        'dish_id': None,                # set by find_similar_own_dish
+        'dish_id': 100000 + id_meal,
+        'idMeal': id_meal,
         'dish': meal.get('strMeal') or '',
         'course': course,
         'diet': diet,
@@ -1047,6 +1081,8 @@ def mealdb_to_dish(meal):
         'calories': None,
         'protein': None,
         'allergens': find_allergens(ingredients_text),
+        'occasion': '',                 # not given by MealDB (same columns as our dishes table)
+        'wiki_page': '',
         'ingredients': ingredients_text,
         'recipe': ';'.join(steps),
         'image_url': meal.get('strMealThumb') or '',
@@ -1054,15 +1090,36 @@ def mealdb_to_dish(meal):
         'category': category,
         'area': meal.get('strArea') or '',
         'similar_dish': '',             # set by find_similar_own_dish
+        'similar_dish_id': None,        # set by find_similar_own_dish
+        'servings': find_servings(meal.get('strInstructions') or ''),
     })
 
 
-def find_similar_own_dish(mealdb_dish):
-    """Find our own dish that is most similar to a MealDB dish and use its dish_id.
+def find_servings(instructions):
+    """Find for how many people a MealDB recipe is, e.g. '4' or '4-6' ('' if the recipe does not say it).
 
-    Then predict_match_score, get_top_wines_for_dish and find_bottles work for
+    We look for 'serves 4', 'serves 4-6', 'for 4 people' and '4 servings' (upper or lower case).
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    # (\d+) is a number; the part in (?: ... )? is an optional second number, e.g. '-6' or 'to 6'
+    number = r'(\d+)(?:\s*(?:-|–|to)\s*(\d+))?'
+    patterns = [r'serves\s+' + number, r'for\s+' + number + r'\s+people', number + r'\s+servings']
+    for pattern in patterns:
+        found = re.search(pattern, instructions, re.IGNORECASE)
+        if found:
+            if found.group(2):
+                return f'{found.group(1)}-{found.group(2)}'
+            return found.group(1)
+    return ''
+
+
+def find_similar_own_dish(mealdb_dish):
+    """Find our own dish that is most similar to a MealDB dish.
+
+    Its dish_id is stored in 'similar_dish_id'; wine_dish() uses it, so that
+    predict_match_score, get_top_wines_for_dish and find_bottles work for
     the MealDB dish without any change (they choose the wines like for our dish).
-    Returns the MealDB dish with 'dish_id' and 'similar_dish' filled in.
+    Returns the MealDB dish with 'similar_dish_id' and 'similar_dish' filled in.
     """
     # AI-generated (Claude) - see AI_USE_LOG.md entry 33
     # step 1: only our dishes with the same course and diet
@@ -1084,11 +1141,112 @@ def find_similar_own_dish(mealdb_dish):
     similarity = cosine_similarity(vectorizer.transform([mealdb_text]), own_matrix)[0]
     best = candidates.iloc[int(np.argmax(similarity))]
 
-    # step 4: the MealDB dish gets the dish_id of our similar dish
+    # step 3b: a whole cut of meat (e.g. a steak, not minced): our dish with the doneness choice
+    # and the same kind of meat wins (beef -> Grilled steak, lamb -> Rack of lamb, ...)
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    doneness_meat = find_doneness_meat(mealdb_dish)
+    if doneness_meat is not None and not doneness_meat[2]:
+        for name in DONENESS_DISHES:
+            if DONENESS_DISHES[name][0] == doneness_meat[0] and name not in MINCED_MEAT_DISHES:
+                same_meat = DISHES[DISHES['dish'] == name]
+                if len(same_meat) > 0:
+                    best = same_meat.iloc[0]
+                break
+
+    # step 4: the MealDB dish remembers our similar dish (its own dish_id stays)
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 33 and 34
     mealdb_dish = mealdb_dish.copy()
-    mealdb_dish['dish_id'] = best['dish_id']
+    mealdb_dish['similar_dish_id'] = int(best['dish_id'])
     mealdb_dish['similar_dish'] = best['dish']
     return mealdb_dish
+
+
+def wine_dish(dish):
+    """Return the dish the wines are chosen for.
+
+    Our own dish: the dish itself. A MealDB dish: a copy with the dish_id of our
+    similar dish, so predict_match_score, get_top_wines_for_dish, get_why_text and
+    find_bottles use our pairing table without any change. The name stays the MealDB name.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    if dish.get('source') != 'mealdb':
+        return dish
+    copy = dish.copy()
+    copy['dish_id'] = int(dish['similar_dish_id'])
+    return copy
+
+
+def find_doneness_meat(dish):
+    """For a MealDB dish: can the user choose how the meat is cooked?
+
+    Returns (kind of meat, doneness selected at the start, is_minced), e.g. ('beef', 'Medium rare', False),
+    or None if there is no choice - the same rules as for our own dishes (DONENESS_DISHES):
+    only whole cuts of beef, lamb, veal or duck, no braised meat, no chicken or pork,
+    and minced meat (burgers) is always cooked well done.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    if dish['diet'] != 'meat':
+        return None
+
+    name = dish['dish'] + ' '
+    # the ingredients without stock and broth: 'chicken stock' in a steak recipe is no chicken dish
+    ingredients = ' ' + dish['ingredients'].lower().replace(';', ' ') + ' '
+    for word in ['chicken stock', 'chicken broth', 'chicken bouillon', 'beef stock', 'beef broth']:
+        ingredients = ingredients.replace(word, ' ')
+
+    # step 1: braised or slow-cooked meat is always cooked through - and, like for our
+    # own dishes, meat in pies, soups and thin strips (stir-fry, noodles) too
+    if contains_word_start(name, ['stew', 'curry', 'casserole', 'braise', 'slow', 'pot roast',
+                                  'tagine', 'bourguignon', 'pie', 'soup', 'stir fry', 'stroganoff',
+                                  'noodle', 'empanada', 'pho', 'shredded']):
+        return None
+    recipe = dish['recipe'].lower()
+    if 'slow cook' in recipe or 'slow-cook' in recipe:
+        return None
+    # meat that simmers for hours is braised (e.g. Ropa Vieja)
+    if 'simmer' in recipe and 'hour' in recipe:
+        return None
+    # breaded meat (e.g. Milanesa) is always cooked through, like a schnitzel
+    if contains_word_start(ingredients, ['breadcrumb', 'bread crumb']):
+        return None
+
+    # step 2: the kind of meat - the name decides first, then the ingredients
+    kinds = ['beef', 'lamb', 'veal', 'duck']
+    other_meat = ['chicken', 'pork']
+    kind = None
+    for text in [name, ingredients]:
+        if contains_word_start(text, other_meat) and not contains_word_start(text, kinds):
+            return None            # the main meat is chicken or pork
+        for word in kinds:
+            if contains_word_start(text, [word]):
+                kind = word
+                break
+        if kind is not None:
+            break
+
+    # step 3: minced meat (burgers, meatballs): beef, always well done
+    # only the name decides: minced beef in a sauce (e.g. Spaghetti Bolognese) has no choice,
+    # like our own Lasagna. 'hamburger' and 'cheeseburger' do not start with 'burger'.
+    if contains_word_start(name, ['mince', 'burger', 'hamburger', 'cheeseburger', 'meatball']):
+        return ('beef', 'Well done', True)
+
+    # step 4: a whole cut of meat (e.g. a steak or a rack of lamb), in the name or in one ingredient
+    # 'fillet' and 'cutlet' only together with the kind of meat ('beef fillet', not 'anchovy fillets')
+    cuts = ['steak', 'sirloin', 'ribeye', 'rib eye', 'tenderloin', 'rump', 'rack of lamb',
+            'lamb chop', 'leg of lamb', 'duck breast']
+    has_cut = False
+    for text in [name] + dish['ingredients'].split(';'):
+        if contains_word_start(text, cuts):
+            has_cut = True
+        if contains_word_start(text, ['fillet', 'cutlet']) and contains_word_start(text, kinds):
+            has_cut = True
+    if not has_cut:
+        return None
+    if kind is None:
+        kind = 'beef'              # e.g. 'Steak Diane': a steak without the word 'beef'
+    if kind == 'veal':
+        return ('veal', 'Medium', False)
+    return (kind, 'Medium rare', False)
 
 
 def find_own_dish_name(text):
@@ -1328,8 +1486,11 @@ def recommend_dishes(saved, profile, how_many, already_shown):
     dish_matrix = vectorizer.fit_transform(dish_texts)
 
     is_saved = DISHES['dish_id'].isin(saved['dish_id']).values
-    if is_saved.sum() > 0:
-        my_taste = np.asarray(dish_matrix[is_saved].mean(axis=0))
+    # the taste: a saved MealDB dish counts like our similar dish (similar_dish_id;
+    # for our own dishes it is the dish itself). AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    is_in_taste = DISHES['dish_id'].isin(saved['similar_dish_id']).values
+    if is_in_taste.sum() > 0:
+        my_taste = np.asarray(dish_matrix[is_in_taste].mean(axis=0))
         similarity = cosine_similarity(my_taste, dish_matrix)[0]
     else:
         # nothing saved yet: a random order that stays the same for the whole day
@@ -1416,6 +1577,29 @@ def save_favorite(dish, wine_type, wine_name, price, score):
     # (numpy.int64) that SQLite does not understand - int() makes it a normal number
 
     # commit() makes the change permanent in the database file
+    connection.commit()
+    connection.close()
+
+
+def save_mealdb_dish(dish):
+    """Save a TheMealDB dish in the table mealdb_dishes, so a favorite can show it later.
+
+    INSERT OR REPLACE: if the dish is already there (same dish_id), it is overwritten.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    # like save_favorite: our own short connection (also works in the pop-up window)
+    columns = ['dish_id', 'dish', 'course', 'diet', 'cooking_time', 'calories', 'protein', 'allergens',
+               'occasion', 'wiki_page', 'ingredients', 'recipe', 'image_url', 'source', 'category', 'area',
+               'similar_dish', 'similar_dish_id', 'servings']
+    values = [dish[column] for column in columns]
+    values[0] = int(dish['dish_id'])                 # numpy number -> normal number (see save_favorite)
+    values[17] = int(dish['similar_dish_id'])
+
+    connection = sqlite3.connect(DATABASE_FILE)
+    cursor = connection.cursor()
+    # one ? per column, e.g. 'INSERT OR REPLACE INTO mealdb_dishes (dish_id, dish, ...) VALUES (?, ?, ...)'
+    cursor.execute(f"""INSERT OR REPLACE INTO mealdb_dishes ({', '.join(columns)})
+                       VALUES ({', '.join(['?'] * len(columns))})""", values)
     connection.commit()
     connection.close()
 
@@ -1538,7 +1722,32 @@ def show_recipe(dish, key):
     # AI-generated (Claude) - see AI_USE_LOG.md entries 7 and 25
     recipe = dish['recipe']
 
-    if dish['dish'] in DONENESS_DISHES:
+    # a MealDB dish: find_doneness_meat decides if there is a choice - with the same
+    # buttons and the same core temperature line as for our own dishes, above the steps
+    # (MealDB recipes have no {core} and {pull} placeholders)
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 34
+    is_mealdb = dish.get('source') == 'mealdb'
+    doneness_meat = None
+    if is_mealdb:
+        doneness_meat = find_doneness_meat(dish)
+
+    if doneness_meat is not None:
+        meat, usual_doneness, is_minced = doneness_meat
+        doneness = st.segmented_control('How do you like your meat?', DONENESS_OPTIONS,
+                                        default=usual_doneness, key=f"doneness_{key}_{dish['dish_id']}")
+        if doneness is None:        # the user clicked the selected button again
+            doneness = usual_doneness
+        core = CORE_TEMPERATURES[meat][doneness]
+        pull = core - 3             # the core temperature still rises by about 3 °C while the meat rests
+
+        if is_minced:
+            st.markdown(f'**Core temperature: {core} °C**')
+            if doneness != 'Well done':
+                st.caption('Minced meat is only safe to eat at 70 °C.')
+        else:
+            st.markdown(f'**Core temperature: {core} °C** · take the meat off the heat at {pull} °C')
+
+    elif not is_mealdb and dish['dish'] in DONENESS_DISHES:
         meat, usual_doneness = DONENESS_DISHES[dish['dish']]
         doneness = st.segmented_control('How do you like your meat?', DONENESS_OPTIONS,
                                         default=usual_doneness, key=f"doneness_{key}_{dish['dish_id']}")
@@ -1560,7 +1769,13 @@ def show_recipe(dish, key):
     col_steps, col_groceries = st.columns(2, gap='large')
 
     with col_steps:
-        st.markdown('**Recipe** *(serves 4)*')
+        # MealDB dishes: the number of people from the recipe (AI-generated, see AI_USE_LOG.md entry 34)
+        if not is_mealdb:
+            st.markdown('**Recipe** *(serves 4)*')
+        elif dish['servings'] != '' and not pd.isna(dish['servings']):
+            st.markdown(f"**Recipe** *(serves {dish['servings']})*")
+        else:
+            st.markdown('**Recipe** *(servings not given)*')
         # the steps are stored as one text separated by ';' - we split them
         # and write them as a numbered list (markdown: '1. ...', '2. ...')
         steps_text = ''
@@ -2057,7 +2272,8 @@ elif page == "I know what I'm cooking":
                 dish = find_closest_dish(meal, my_dishes)
 
         # the keys of the buttons and fields must be different for a MealDB dish,
-        # because it has the same dish_id as our similar dish
+        # so they do not clash with our own dishes
+        # (the wines are chosen for wine_dish(dish): for a MealDB dish our similar dish)
         if is_mealdb:
             widget_key = f"cooking_mealdb_{dish['dish']}"
         else:
@@ -2106,13 +2322,14 @@ elif page == "I know what I'm cooking":
             # right side: the 3 best wines with their match bar
             with col_wines:
                 section_label('Our three wines for this dish')
-                top_wines = get_top_wines_for_dish(dish, 3)
+                # wine_dish(dish): for a MealDB dish the wines of our similar dish (AI-generated, see AI_USE_LOG.md entry 34)
+                top_wines = get_top_wines_for_dish(wine_dish(dish), 3)
 
                 rank = 1
                 for index, wine in top_wines.iterrows():
                     wine_type = wine['wine_type']
                     score = wine['score']
-                    bottle = find_best_bottle(wine_type, max_price, dish)
+                    bottle = find_best_bottle(wine_type, max_price, wine_dish(dish))
 
                     with st.container(border=True):
                         st.markdown(f'<p class="eyebrow">{rank} · {wine_type}</p>', unsafe_allow_html=True)
@@ -2123,13 +2340,13 @@ elif page == "I know what I'm cooking":
                         else:
                             st.subheader(bottle['title'])
                             show_match_bar(score)
-                            show_wine_details(bottle, wine_type, dish)
-                            if is_mealdb:
-                                # AI-generated (Claude) - see AI_USE_LOG.md entry 33
-                                # favorites save the dish_id, which would be our similar dish
-                                st.caption('Saving is only possible for our own dishes.')
-                            elif st.button('Save this pairing', icon=':material/favorite:',
-                                           key=f'save_{dish["dish_id"]}_{wine_type}', type='tertiary'):
+                            show_wine_details(bottle, wine_type, wine_dish(dish))
+                            if st.button('Save this pairing', icon=':material/favorite:',
+                                         key=f'save_{dish["dish_id"]}_{wine_type}', type='tertiary'):
+                                # a MealDB dish is first saved in the table mealdb_dishes
+                                # (AI-generated, see AI_USE_LOG.md entry 34)
+                                if is_mealdb:
+                                    save_mealdb_dish(dish)
                                 save_favorite(dish, wine_type, bottle['title'], float(bottle['price']), score)
                                 st.success('Saved to your profile')
                     rank += 1
@@ -2141,12 +2358,12 @@ elif page == "I know what I'm cooking":
             my_wine = ask_for_wine(widget_key, False)
 
             if my_wine is not None:
-                my_score = predict_match_score(my_wine['wine_type'], dish)
+                my_score = predict_match_score(my_wine['wine_type'], wine_dish(dish))
                 with st.container(border=True):
                     st.markdown(f"<p class='eyebrow'>{my_wine['wine_type']}</p>", unsafe_allow_html=True)
                     st.subheader(my_wine['name'])
                     show_match_bar(my_score)
-                    st.markdown(f"**Why:** {get_why_text(my_wine['wine_type'], dish)}")
+                    st.markdown(f"**Why:** {get_why_text(my_wine['wine_type'], wine_dish(dish))}")
 
 
 # ===========================================================================
@@ -2445,12 +2662,26 @@ elif page == 'My profile':
 
     # JOIN: we need the saved pairing AND the information about its dish
     # (read first, because the recommendations and the favorites both need it)
-    saved = pd.read_sql("""
-                SELECT favorites.saved_id, favorites.wine_type, favorites.wine_name,
-                       favorites.price, favorites.score, favorites.saved_on, dishes.*
+    # UNION ALL: our own dishes (table dishes) and the TheMealDB dishes (table mealdb_dishes)
+    # in one table with the same columns. For our own dishes, similar_dish_id is the dish itself.
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 7 and 34
+    DISH_COLUMNS = ('dish_id, dish, course, diet, cooking_time, calories, protein, allergens, '
+                    'occasion, wiki_page, ingredients, recipe, image_url')
+    FAVORITE_COLUMNS = ('favorites.saved_id, favorites.wine_type, favorites.wine_name, '
+                        'favorites.price, favorites.score, favorites.saved_on')
+    saved = pd.read_sql(f"""
+                SELECT {FAVORITE_COLUMNS},
+                       {', '.join('dishes.' + c.strip() for c in DISH_COLUMNS.split(','))},
+                       'own' AS source, dishes.dish_id AS similar_dish_id, '' AS servings
                 FROM favorites
                 INNER JOIN dishes ON dishes.dish_id = favorites.dish_id
-                ORDER BY favorites.saved_id DESC
+                UNION ALL
+                SELECT {FAVORITE_COLUMNS},
+                       {', '.join('mealdb_dishes.' + c.strip() for c in DISH_COLUMNS.split(','))},
+                       mealdb_dishes.source, mealdb_dishes.similar_dish_id, mealdb_dishes.servings
+                FROM favorites
+                INNER JOIN mealdb_dishes ON mealdb_dishes.dish_id = favorites.dish_id
+                ORDER BY saved_id DESC
                 """, DB)
 
     # ----- the three boxes next to each other ---------------------------------
@@ -2645,7 +2876,8 @@ elif page == 'My profile':
                         with col_match:
                             section_label('Match score')
                             show_match_bar(item['score'])
-                            st.markdown(f"**Why it matches:** {get_why_text(item['wine_type'], item)}")
+                            # wine_dish: for a MealDB dish our similar dish (AI-generated, see AI_USE_LOG.md entry 34)
+                            st.markdown(f"**Why it matches:** {get_why_text(item['wine_type'], wine_dish(item))}")
 
                         st.divider()
                         show_recipe(item, f"fav_{item['saved_id']}")

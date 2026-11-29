@@ -103,6 +103,8 @@ wines (title, variety, country, province, winery, points, price, description)
 
 favorites (saved_id, dish_id, wine_type, wine_name, price, score, saved_on)  – filled by the users
 profile (profile_id, diet, allergies, avoid, goals)                          – the user's dietary restrictions (avoid and goals are no longer used)
+mealdb_dishes (dish_id, ... same columns as dishes ..., source, category,
+               area, similar_dish, similar_dish_id, servings)                – TheMealDB dishes the user saved
 kaggle_pairings (wine_type, food_item, ...)                                  – cleaned Kaggle data, for the ML model
 ```
 
@@ -143,10 +145,28 @@ On the page **"I know what I'm cooking"** users can type any dish, not only our 
    "Recipe from TheMealDB · wines chosen like for our …". We do **not** use `kaggle_pairings` for this.
 4. If MealDB does not know the dish either, the app shows our closest dish (as before).
 
-For MealDB dishes the app hides "Save this pairing" (a favorite would save our similar dish), and warns
-if the dish does not fit the diet or the allergies of the profile. The allergens are only guessed from
-the ingredient names. Successful MealDB answers are cached for 24 hours; failed requests are not cached,
-and without internet the app simply works without MealDB.
+A MealDB dish works like our own dishes:
+
+- **Save this pairing:** the dish is first stored in the table `mealdb_dishes` (its own `dish_id` =
+  100000 + the MealDB id, so it never clashes with our dishes), then the favorite is saved as usual.
+  *My favorites* shows the MealDB dish with its own name, photo, recipe and grocery list. The
+  recommendations still only suggest our 60 dishes; a saved MealDB dish counts like its similar own
+  dish for the user's taste (`similar_dish_id`).
+- **The wines:** for a whole cut of meat (e.g. Beef Wellington) the similar dish is our dish with the same
+  meat and a doneness choice (e.g. Grilled steak). `wine_dish()` gives the scoring functions a copy of the
+  dish with the id of our similar dish, so `predict_match_score()`, `get_top_wines_for_dish()`, `get_why_text()` and
+  `find_bottles()` are unchanged.
+- **Doneness of the meat:** `find_doneness_meat()` decides with the same rules as for our own dishes
+  (only whole cuts of beef, lamb, veal or duck; no braised meat, pies, stir-fries or breaded meat;
+  no chicken or pork; burgers and meatballs always well done). The same buttons and core temperature
+  are shown above the recipe steps.
+- **Servings:** the recipe shows "(serves N)" if the MealDB instructions say it (e.g. "serves 4"),
+  otherwise "(servings not given)".
+- **Warnings:** the app warns if the dish does not fit the diet or the allergies of the profile.
+  The diet and the allergens are only guessed from the ingredient names.
+
+Successful MealDB answers are cached for 24 hours; failed requests are not cached, and without internet
+the app simply works without MealDB.
 
 ---
 
