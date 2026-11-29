@@ -749,6 +749,63 @@ Claude Code desktop app.
 
 ---
 
+## Entry 36 – Better choice of the Unsplash photos (AI-generated code)
+
+- **Prompt (summary):** "Some Unsplash photos are wrong because we always take the first search result
+  (Eggplant parmigiana shows spaghetti, Spaghetti alle vongole shows spaghetti with tomato sauce). Still
+  one request per dish: ask for 10 results and choose the one whose description and tags contain the most
+  important words of the dish name or search text. New search texts for four dishes. Photos chosen with
+  the old rule must be fetched again, but spread out, because we only have 50 requests per hour."
+- **What the AI changed:**
+  - `fetch_unsplash()` asks for `per_page=10` (still one request) and gets the dish name as a second
+    value. New `choose_best_photo()`: counts for every result how many important words are in its
+    `alt_description`, `description` and tag titles; the result with the most words wins (with the same
+    number, the earlier one); no word at all → the first result, as before. The words come from new
+    `get_important_words()` / `get_words()` / `simple_singular()`: lower case, simple plurals ("clams" →
+    "clam", "tomatoes" → "tomato", "berries" → "berry"), without `ENGLISH_STOP_WORDS` (already used for
+    TF-IDF) and a few more words in `PHOTO_IGNORE_WORDS` ("food", "alle", "au", "la", "di" ...).
+  - New `PHOTO_QUERIES`: Eggplant parmigiana → "eggplant parmesan baked", Spaghetti alle vongole →
+    "spaghetti clams", Coq au vin → "chicken red wine stew", Gravlax → "cured salmon dill".
+  - `photo_cache` stores the search text with the version of the choice in front
+    (`PHOTO_CHOICE_VERSION = 'v2:'`, no new column, so old databases keep working; photo ids from
+    `PHOTO_IDS` without it, because there is nothing to choose). New `get_photo_cache_key()` and
+    `get_photo_cache_state()`: a stored photo is "current", "stale" (same search text, chosen with the
+    old rule) or "changed" (another search text or id). `read_photo_cache()` now reads the photo of a
+    dish with its search text.
+  - `get_dish_photo()`: "current" → no request; "changed" or missing → asked at once (as before);
+    "stale" → the old photo is shown, and a new one is fetched only for 3 dishes per session
+    (`STALE_FETCHES_PER_SESSION`, counted in `st.session_state`; not counted without a key or during the
+    403 pause). If the new request fails, the old photo stays and is not overwritten.
+  - New `unsplash_is_available()` (key and 403 pause, used by `ask_unsplash()` and `get_dish_photo()`);
+    `ask_unsplash()` passes several values. `trigger_unsplash_download()` also sends the
+    `download_location` of a stale photo (it was shown), not of a "changed" one.
+  - README: section *Dish photos* explains the choice and the refetch.
+- **How it was tested:** with `AppTest` on copies of `wine_dine.db` (the real database was not used);
+  Unsplash was simulated with `unittest.mock` (no real key):
+  - choice: "spaghetti with clams" wins over "spaghetti with tomato sauce"; tags count (also when the
+    description is empty); case and plurals do not matter; no matching word → first result; same number of
+    words → the earlier result; "food", "with", "and", "alle" are ignored. Spaghetti alle vongole on the
+    page: one request with per_page 10, the clam photo and its credit are shown, stored as
+    "v2:spaghetti clams".
+  - refetch: a copy of the database with old rows for all dishes. "I already have a wine" (10 dishes)
+    fetched 3 stale photos per session and showed the old photo for the others (sessions 1–4: 7, 4, 1, 0
+    old photos; session 5: no request); more clicks in the same session made no more requests; Gravlax
+    (old text "Gravlax food") was fetched at once; Zürcher Geschnetzeltes (photo id) was not fetched again;
+    saving a dish with a stale photo sent its `download_location`.
+  - a 403 during a stale fetch: one request, then the pause; all 10 old photos still shown, no row
+    changed. Without a key: the old photos are shown, no request.
+  - all tests of entry 35 again (no key, simulated answer, 403, no photo found, photo ids, new database).
+    The wines, scores, "why" texts and best bottles of all 60 dishes and the MealDB dishes are unchanged.
+- **Known limits:**
+  - Words that are in every result (e.g. "spaghetti") count as much as the words that matter
+    (e.g. "clams"): a photo described as "pasta with clams" ties with "spaghetti with tomato sauce", and
+    then the earlier one wins. The search texts in `PHOTO_QUERIES` help here.
+  - Many Unsplash descriptions are short or missing; then the first result is taken as before.
+  - Until all old photos are fetched again (3 per session), some dishes still show their old photo.
+- **What we checked / changed:** [...]
+
+---
+
 ## Reflection for the video (to fill in at the end of the project)
 
 - **What worked well with AI:** [...]
