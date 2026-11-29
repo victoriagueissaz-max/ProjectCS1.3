@@ -660,6 +660,95 @@ Claude Code desktop app.
 
 ---
 
+## Entry 35 – Dish photos from Unsplash, loaded live (AI-generated code)
+
+- **Prompt (summary):** "Our professor said our use of the Wikipedia API is not good: all photos are
+  fetched once when the database is built, so the API is not used dynamically. Replace it with the
+  Unsplash API, asked at the moment a dish is shown, for our 60 dishes and for TheMealDB dishes. Same
+  layout and photo sizes, plus the photo credit Unsplash requires. Follow the Unsplash rules
+  (hotlinking, credit with utm links, download_location when a pairing is saved, 50 requests per hour)
+  and keep the Access Key secret (public repository, key only in `st.secrets`). Show the best 10
+  dishes instead of 50 on 'I already have a wine'."
+- **What the AI changed:**
+  - Removed the Wikipedia photo code (`get_image_urls()`, `get_file_url()`, `add_dish_images()`,
+    `CHOSEN_PHOTOS`, `WIKIPEDIA_API`, the call in `build_database()` and `import time`). `dishes.csv`
+    is unchanged (the column `wiki_page` stays). New databases have no `image_url` column in `dishes`;
+    old databases keep it, but it is no longer read. The database build now needs no internet.
+  - New `get_unsplash_key()`: reads `UNSPLASH_ACCESS_KEY` with `st.secrets.get()` inside try/except, so
+    the app also runs without a secrets file. `.streamlit/secrets.toml` was added to `.gitignore`.
+  - New `fetch_unsplash()` / `search_unsplash_photo()`: `GET /search/photos` (per_page 5, landscape,
+    content_filter high, headers `Authorization: Client-ID …` and `Accept-Version: v1`, timeout 10),
+    same pattern as `fetch_mealdb()`: a found photo is cached for 24 hours with `st.cache_data`; a failure
+    (403 rate limit, no photo, no internet) raises, so it is not cached.
+  - Pause after a rate limit (added after our review): after a 403, `search_unsplash_photo()` stores
+    the time until which it waits in `st.session_state['unsplash_pause_until']` and does not ask
+    Unsplash again for 15 minutes in this session (`UNSPLASH_PAUSE_SECONDS`; `import time` is used again);
+    the dishes meanwhile use their fallback. "No photo found" and other errors do not pause.
+  - New table `photo_cache` (`CREATE TABLE IF NOT EXISTS`, like the profile table) with the photo, its
+    credit, the search text and the date. New `get_dish_photo()`: `photo_cache` → Unsplash (a found photo
+    is stored) → for TheMealDB dishes their TheMealDB photo ("Photo: TheMealDB"), for our own dishes no
+    photo. A photo stored with another search text counts as not stored, so changing `PHOTO_QUERIES`
+    gets a new photo.
+  - New dictionary `PHOTO_QUERIES` with better search texts for 7 dishes (e.g. "Rack of lamb" →
+    "roasted rack of lamb"). After our check of the real photos we changed two of them: "Ossobuco"
+    (showed burning charcoal) → "braised veal shank tomato sauce", "Zürcher Geschnetzeltes" (showed a
+    pork chop) → "creamy mushroom sauce sliced meat rösti".
+  - New dictionary `PHOTO_IDS` {dish name: Unsplash photo id} (for now one photo, for Zürcher Geschnetzeltes) to choose one photo
+    ourselves. For these dishes `get_dish_photo()` asks `GET /photos/<id>` live instead of searching
+    (new `fetch_unsplash_photo_by_id()` / `get_unsplash_photo_by_id()`, same key, headers, 24-hour
+    cache, `photo_cache`, 403 pause and fallback). The id is stored as the search text in `photo_cache`,
+    so a changed id asks again. The search and the photo request share `ask_unsplash()` (key check,
+    pause, try/except) and `unsplash_photo_to_dict()`.
+  - `show_dish_photo()` uses `get_dish_photo()` and shows a small credit line under every photo
+    ("Photo by *name* on Unsplash", both linked with `utm_source=wine_and_dine&utm_medium=referral`).
+    Same photo heights as before. New CSS class `photo-credit` and `import html` (the name of the
+    photographer is written safely into the page).
+  - `save_favorite()` calls the new `trigger_unsplash_download()`: for a dish with a stored Unsplash
+    photo it reads the key in the main thread and sends the request to `download_location` in a
+    background thread (`import threading`), inside try/except, so saving never waits or fails.
+  - My profile: the favorites query no longer reads `dishes.image_url` (our dishes get `''`, TheMealDB
+    dishes keep their TheMealDB photo from `mealdb_dishes.image_url`).
+  - "I already have a wine": the best 10 dishes instead of 50 (the 720 px box stays).
+  - Texts: home page band "60" → "60+" dishes with recipes and the "Our data" text "60 own dishes with
+    recipes plus any recipe from TheMealDB, 26 grape varieties. Recipes from TheMealDB and dish photos
+    from Unsplash are loaded live." instead of "60 dishes with recipes ... Dish photos: Wikipedia" (users
+    can find more than our 60 dishes since TheMealDB; the README already says this where it describes
+    what users can find), "a few seconds" instead of
+    "about 30 seconds" for the first start, README (new section *Dish photos*).
+- **How it was tested:** with `AppTest` on copies of `wine_dine.db` (the real database was not used);
+  Unsplash was simulated with `unittest.mock` (no real key), TheMealDB was the real API:
+  - without a key: the app starts, our dishes show no photo, Beef Wellington shows its TheMealDB photo
+    with "Photo: TheMealDB" (also in My favorites), no request to Unsplash, nothing crashes.
+  - simulated answer: photo (with its ixid) and credit with utm links appear, the answer is stored in
+    `photo_cache`, the second start makes no request; a changed search text asks again; saving sends one
+    request to `download_location` in a background thread; "I already have a wine" made at most 10
+    requests and 0 the second time.
+  - simulated 403 and "no photo found": fallback as described, nothing stored, no crash.
+  - pause: after a simulated 403 the pause is 15 minutes; in the same session Beef Wellington (TheMealDB
+    photo) and "I already have a wine" (10 dishes) make no request; with the pause moved into the past
+    the app asks again; a new session asks again. After "no photo found" there is no pause (the next view
+    asks again).
+  - `PHOTO_IDS` (filled only in a copy of the app for the test): Ossobuco asks `GET /photos/<id>` and
+    makes no search; photo and credit appear, the id is stored as the search text, the second start makes
+    no request, saving sends its `download_location`, a changed id asks again; a 403 sets the pause and
+    the fallback is used, nothing stored; a wrong id (404) shows no photo, no pause, nothing stored.
+    Zürcher Geschnetzeltes searches with its new text.
+  - a new database built from scratch (1 s on our laptop, same number of rows as before, no Wikipedia
+    request) works with saving and My favorites.
+  - "I already have a wine" shows 10 dishes, best match first. The three wines, scores, "why" texts and
+    best bottles of all 60 dishes, and the similar dish, doneness and servings of Lasagne and Beef
+    Wellington, are the same as before.
+- **Known limits:**
+  - With the demo key (50 requests per hour), the first visits can use up the limit; until every dish is
+    in `photo_cache`, some of our dishes have no photo for a while.
+  - The pause is only per session: another user (or a reload of the browser tab) asks Unsplash again
+    after a 403. "No photo found" is asked again on every view of that dish (it is not stored).
+  - The first photo Unsplash finds is not always the right dish; it can be fixed with `PHOTO_QUERIES`.
+  - On Streamlit Community Cloud the database (and so `photo_cache`) is rebuilt when the app restarts.
+- **What we checked / changed:** [We tested the app without a key (no crash, MealDB photos as fallback) and with our own key (Unsplash photos with photographer credit). We checked the photos of the special dishes ourselves: Ossobuco showed charcoal, so we changed its search text, and for Zürcher Geschnetzeltes the search found nothing, so we chose a photo on unsplash.com ourselves (PHOTO_IDS). We asked the AI to read the key before the background thread, to store the search text so we can fix bad photos later, and to pause requests for 15 minutes after the rate limit is reached. We checked that the wines are unchanged and that "I already have a wine" shows 10 dishes. We also changed "60 dishes" on the home page to "60+" and shortened the "Our data" text, because users can now find TheMealDB recipes too.]
+
+---
+
 ## Reflection for the video (to fill in at the end of the project)
 
 - **What worked well with AI:** [...]
