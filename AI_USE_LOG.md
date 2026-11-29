@@ -589,7 +589,7 @@ Claude Code desktop app.
   `NOT_MEAT_WORDS` ("minced", "kidney beans", "goat cheese", "goat milk" and their spellings), so
   "minced garlic", "kidney beans" and "goat's cheese" do not count as meat. "Nothing found" answers of
   MealDB are cached for 24 hours like successful results; only failed requests are not cached.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** [We tested the page with our own dishes (Caprese salad works as before), with MealDB dishes (Lasagne, Beef Wellington, Sticky Toffee Pudding) and with a nonsense input (the old warning appears, no crash). We asked the AI to guess the diet from the ingredients instead of only the category, so desserts and pasta are no longer counted as meat, and to add more meat and fish words (e.g. shellfish, lobster, venison, rabbit) so vegetarians get correct warnings. We also asked it not to use the Kaggle pairing data, because our team decided earlier not to use it for recommendations.]
 
 ## Entry 34 – MealDB dishes as favorites, doneness of the meat and servings (AI-generated code)
 
@@ -656,7 +656,7 @@ Claude Code desktop app.
     (e.g. Beef Wellington gets the "why" texts of our Grilled steak, such as "a juicy, charred steak").
   - Removing a favorite does not remove the dish from `mealdb_dishes` (it is only overwritten when
     it is saved again); this does not change what the user sees.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** [We saved a MealDB dish (Beef Wellington) and one of our own dishes (Caprese salad), checked that both appear in My favorites with their own photo and recipe, and removed them again. We checked that Beef Wellington shows the doneness choice and the core temperature, and that Lasagne shows "servings not given". We asked the AI to match steak and lamb dishes to our Grilled steak and Rack of lamb, so the wine explanation fits the dish.]
 
 ---
 
