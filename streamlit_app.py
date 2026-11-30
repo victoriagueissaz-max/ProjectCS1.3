@@ -1485,6 +1485,18 @@ UNSPLASH_UTM = 'utm_source=wine_and_dine&utm_medium=referral'
 # again for 15 minutes in this session - the dishes use their fallback meanwhile
 UNSPLASH_PAUSE_SECONDS = 15 * 60
 
+# AI-generated (Claude) - see AI_USE_LOG.md entry 36
+# the way we choose a photo from the search results. It is stored in front of the search text
+# in photo_cache (e.g. 'v2:roasted rack of lamb'). A photo stored without it was chosen with an
+# older way (always the first result) and is fetched again - but only 3 per session (see below),
+# because we only have 50 requests per hour.
+PHOTO_CHOICE_VERSION = 'v2:'
+STALE_FETCHES_PER_SESSION = 3
+
+# words that do not help to recognise a dish in a photo description (for choose_best_photo)
+# ENGLISH_STOP_WORDS (from scikit-learn) has 'with', 'and', 'the' ...; we add a few more
+PHOTO_IGNORE_WORDS = ENGLISH_STOP_WORDS | {'food', 'alle', 'alla', 'al', 'au', 'la', 'le', 'di', 'de', 'del'}
+
 # for some dishes the search text "<dish name> food" finds bad photos (e.g. raw meat,
 # a different dish or no food at all). For these dishes we write a better search text.
 # If a photo looks wrong, change its text here: the app then asks Unsplash again.
@@ -1496,6 +1508,11 @@ PHOTO_QUERIES = {
     'Ossobuco': 'braised veal shank tomato sauce',              # 'osso buco' showed burning charcoal
     'Zürcher Geschnetzeltes': 'creamy mushroom sauce sliced meat rösti',   # showed a pork chop
     'Raclette': 'raclette cheese potatoes',                     # otherwise often the machine only
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    'Eggplant parmigiana': 'eggplant parmesan baked',           # showed spaghetti
+    'Spaghetti alle vongole': 'spaghetti clams',                # showed spaghetti with tomato sauce
+    'Coq au vin': 'chicken red wine stew',                      # French name
+    'Gravlax': 'cured salmon dill',                             # rare name -> few photos
 }
 
 # if no search text finds a good photo, we can choose one photo ourselves:
@@ -1524,16 +1541,18 @@ def get_unsplash_key():
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def fetch_unsplash(query):
-    """Ask Unsplash for photos of a search text and return the first one (a dictionary).
+def fetch_unsplash(query, dish_name=''):
+    """Ask Unsplash for photos of a search text and return the best one (a dictionary).
 
-    Like fetch_mealdb: st.cache_data does not store a result when the function raises,
-    so a failure (no photo, 403 = the 50 requests of this hour are used up, no internet)
-    is tried again later. A photo that was found is stored for 24 hours.
+    The best one: the photo whose description fits the dish name and the search text best
+    (choose_best_photo). Like fetch_mealdb: st.cache_data does not store a result when the
+    function raises, so a failure (no photo, 403 = the 50 requests of this hour are used up,
+    no internet) is tried again later. A photo that was found is stored for 24 hours.
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 35
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
     # step 1: ask the API (the key goes in the header, never into the address)
-    parameters = {'query': query, 'per_page': 5, 'orientation': 'landscape', 'content_filter': 'high'}
+    # 10 photos in ONE request, so we can choose the best one
+    parameters = {'query': query, 'per_page': 10, 'orientation': 'landscape', 'content_filter': 'high'}
     headers = {'Authorization': 'Client-ID ' + get_unsplash_key(), 'Accept-Version': 'v1'}
     response = requests.get(UNSPLASH_URL, params=parameters, headers=headers, timeout=10)
     response.raise_for_status()     # an error if Unsplash answers e.g. "403 rate limit exceeded"
@@ -1543,8 +1562,58 @@ def fetch_unsplash(query):
     if len(results) == 0:
         raise ValueError('Unsplash found no photo')
 
-    # step 3: keep only what we need from the first photo
-    return unsplash_photo_to_dict(results[0])
+    # step 3: choose the photo that fits the dish best and keep only what we need from it
+    words = get_important_words(dish_name + ' ' + query)
+    return unsplash_photo_to_dict(choose_best_photo(results, words))
+
+
+def simple_singular(word):
+    """Turn a simple English plural into the singular, e.g. 'clams' -> 'clam', 'tomatoes' -> 'tomato'."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    if word.endswith('ies') and len(word) > 4:
+        return word[:-3] + 'y'                     # berries -> berry
+    if word.endswith(('oes', 'ches', 'shes', 'xes', 'sses')):
+        return word[:-2]                           # tomatoes -> tomato, dishes -> dish
+    if word.endswith('s') and not word.endswith('ss') and len(word) > 3:
+        return word[:-1]                           # clams -> clam (but not 'glass')
+    return word
+
+
+def get_words(text):
+    """Return the words of a text as a set: lower case and in the singular."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    # [^\W\d_]+ means: one or more letters (also letters like é or ü), no numbers
+    return {simple_singular(word) for word in re.findall(r'[^\W\d_]+', text.lower())}
+
+
+def get_important_words(text):
+    """Return the words of a dish name or search text that help to recognise the dish."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    return {word for word in get_words(text) if word not in PHOTO_IGNORE_WORDS}
+
+
+def choose_best_photo(results, words):
+    """Choose from the search results the photo whose description has the most of our words.
+
+    We look at alt_description, description and the tags (if Unsplash sends them).
+    If two photos have the same number of words, the earlier one (Unsplash's order) wins.
+    If no photo has any of our words, we take the first one (like before).
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    best_photo = results[0]
+    best_count = 0
+    for photo in results:
+        # step 1: all texts that describe this photo, in one text
+        texts = [photo.get('alt_description') or '', photo.get('description') or '']
+        for tag in photo.get('tags') or []:
+            texts.append(tag.get('title') or '')
+        # step 2: how many of our words does it contain?
+        count = len(words & get_words(' '.join(texts)))
+        # step 3: only a photo with MORE words replaces the best one so far
+        if count > best_count:
+            best_photo = photo
+            best_count = count
+    return best_photo
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
@@ -1575,14 +1644,15 @@ def unsplash_photo_to_dict(photo):
     }
 
 
-def search_unsplash_photo(query):
-    """Return the first Unsplash photo for a search text (a dictionary), or None.
+def search_unsplash_photo(query, dish_name=''):
+    """Return the best Unsplash photo for a search text (a dictionary), or None.
 
+    dish_name helps to choose the best of the results (see choose_best_photo).
     None means: no key, no photo found, rate limit (403), no internet or any other error.
     After a 403, Unsplash is not asked again for 15 minutes in this session.
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 35
-    return ask_unsplash(fetch_unsplash, query)
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
+    return ask_unsplash(fetch_unsplash, query, dish_name)
 
 
 def get_unsplash_photo_by_id(photo_id):
@@ -1591,24 +1661,31 @@ def get_unsplash_photo_by_id(photo_id):
     return ask_unsplash(fetch_unsplash_photo_by_id, photo_id)
 
 
-def ask_unsplash(fetch_function, value):
+def unsplash_is_available():
+    """True if we may ask Unsplash now: we have a key and there is no pause after a 403."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
+    # without a key we do not even try (the app works without photos of Unsplash)
+    if get_unsplash_key() is None:
+        return False
+    # a 403 less than 15 minutes ago in this session -> no request, the fallback is used
+    # (st.session_state remembers the time until which we wait, time.time() is "now" in seconds)
+    return time.time() >= st.session_state.get('unsplash_pause_until', 0)
+
+
+def ask_unsplash(fetch_function, *values):
     """Call fetch_unsplash or fetch_unsplash_photo_by_id safely: return its photo, or None.
 
     Checks the key and the 15-minute pause after a 403 before asking Unsplash.
+    *values: the values for fetch_function (e.g. the search text and the dish name).
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 35
-    # step 1: without a key we do not even try (the app works without photos of Unsplash)
-    if get_unsplash_key() is None:
-        return None
-
-    # step 2: a 403 less than 15 minutes ago in this session -> no request, the fallback is used
-    # (st.session_state remembers the time until which we wait, time.time() is "now" in seconds)
-    if time.time() < st.session_state.get('unsplash_pause_until', 0):
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
+    # step 1 and 2: no key or a pause after a 403 -> we do not ask
+    if not unsplash_is_available():
         return None
 
     # step 3: ask Unsplash
     try:
-        return fetch_function(value)
+        return fetch_function(*values)
     except requests.HTTPError as error:
         # 403 = rate limit: pause for 15 minutes. Other errors and "no photo found" do not pause.
         if error.response is not None and error.response.status_code == 403:
@@ -1631,23 +1708,51 @@ def get_photo_search_text(dish):
     return PHOTO_QUERIES.get(dish['dish'], dish['dish'] + ' food')
 
 
-def read_photo_cache(dish_id, search_text):
-    """Return the stored Unsplash photo of a dish (a dictionary), or None if it is not stored.
+def get_photo_cache_key(dish):
+    """Return what we store as search_text in photo_cache for a dish.
 
-    A photo stored with another search text counts as not stored, so a changed
-    PHOTO_QUERIES text gets a new photo.
+    A search: PHOTO_CHOICE_VERSION + the search text (e.g. 'v2:roasted rack of lamb'),
+    so a photo chosen with an older way can be recognised. A photo id: only the id
+    (there is nothing to choose, so the version does not matter).
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 35
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    if dish['dish'] in PHOTO_IDS:
+        return PHOTO_IDS[dish['dish']]
+    return PHOTO_CHOICE_VERSION + get_photo_search_text(dish)
+
+
+def read_photo_cache(dish_id):
+    """Return the stored Unsplash photo of a dish (a dictionary with its search_text), or None."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
     # like save_favorite: our own short connection (also works in the pop-up window)
     connection = sqlite3.connect(DATABASE_FILE)
-    row = connection.execute("""SELECT image_url, photographer, photographer_url, photo_url, download_location
-                                FROM photo_cache WHERE dish_id = ? AND search_text = ?""",
-                             (dish_id, search_text)).fetchone()
+    row = connection.execute("""SELECT image_url, photographer, photographer_url, photo_url, download_location,
+                                       search_text
+                                FROM photo_cache WHERE dish_id = ?""", (dish_id,)).fetchone()
     connection.close()
     if row is None:
         return None
     return {'image_url': row[0], 'photographer': row[1], 'photographer_url': row[2],
-            'photo_url': row[3], 'download_location': row[4], 'source': 'unsplash'}
+            'photo_url': row[3], 'download_location': row[4], 'search_text': row[5], 'source': 'unsplash'}
+
+
+def get_photo_cache_state(dish, stored):
+    """Compare the stored photo of a dish with what we would ask Unsplash today.
+
+    'missing': no photo stored.
+    'current': stored with the same search text (or id) and the current way of choosing.
+    'stale':   same search text, but chosen with an older way (always the first result):
+               we may show it, and fetch a new one when there are requests left.
+    'changed': another search text or id: the old photo is not shown, we ask again.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 36
+    if stored is None:
+        return 'missing'
+    if stored['search_text'] == get_photo_cache_key(dish):
+        return 'current'
+    if dish['dish'] not in PHOTO_IDS and stored['search_text'] == get_photo_search_text(dish):
+        return 'stale'
+    return 'changed'
 
 
 def get_dish_photo(dish):
@@ -1656,28 +1761,38 @@ def get_dish_photo(dish):
     The one function every page uses. The dictionary has image_url and source
     ('unsplash' or 'mealdb'); an Unsplash photo also has the photographer and its links.
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 35
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 35 and 36
     dish_id = int(dish['dish_id'])
     search_text = get_photo_search_text(dish)
 
-    # step 1: did we already store a photo of this dish (with the same search text)?
-    photo = read_photo_cache(dish_id, search_text)
-    if photo is not None:
-        return photo
+    # step 1: did we already store a photo of this dish (same search text, current way of choosing)?
+    stored = read_photo_cache(dish_id)
+    state = get_photo_cache_state(dish, stored)
+    if state == 'current':
+        return stored
 
-    # step 2: ask Unsplash and store a photo that was found, so the dish never needs a request again
+    # step 2: a photo chosen with the older way: we fetch a new one only for 3 dishes per
+    # session, so not all dishes are fetched again at once (50 requests per hour).
+    # The other dishes show their old photo until a later visit.
+    if state == 'stale':
+        fetched = st.session_state.get('stale_photo_fetches', 0)
+        if fetched >= STALE_FETCHES_PER_SESSION or not unsplash_is_available():
+            return stored
+        st.session_state['stale_photo_fetches'] = fetched + 1
+
+    # step 3: ask Unsplash and store a photo that was found, so the dish never needs a request again
     # (a dish in PHOTO_IDS: exactly this photo, otherwise a search)
     if dish['dish'] in PHOTO_IDS:
         photo = get_unsplash_photo_by_id(search_text)
     else:
-        photo = search_unsplash_photo(search_text)
+        photo = search_unsplash_photo(search_text, dish['dish'])
     if photo is not None:
         connection = sqlite3.connect(DATABASE_FILE)
         # INSERT OR REPLACE: an old photo of this dish (other search text) is overwritten
         connection.execute("""INSERT OR REPLACE INTO photo_cache (dish_id, search_text, image_url, photographer,
                                   photographer_url, photo_url, download_location, saved_on)
                               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                           (dish_id, search_text, photo['image_url'], photo['photographer'],
+                           (dish_id, get_photo_cache_key(dish), photo['image_url'], photo['photographer'],
                             photo['photographer_url'], photo['photo_url'], photo['download_location'],
                             date.today().strftime('%d.%m.%Y')))
         connection.commit()
@@ -1686,7 +1801,10 @@ def get_dish_photo(dish):
         photo['source'] = 'unsplash'
         return photo
 
-    # step 3: no answer of Unsplash (nothing is stored, so we try again later)
+    # step 4: no answer of Unsplash (nothing is stored, so we try again later)
+    # a stale photo is still better than none: we keep showing it (AI-generated, see AI_USE_LOG.md entry 36)
+    if state == 'stale':
+        return stored
     # a TheMealDB dish has its own photo of TheMealDB, our own dishes then have no photo
     mealdb_photo = dish.get('image_url')
     if dish.get('source') == 'mealdb' and isinstance(mealdb_photo, str) and mealdb_photo != '':
@@ -1722,11 +1840,14 @@ def trigger_unsplash_download(dish):
     """
     # AI-generated (Claude) - see AI_USE_LOG.md entry 35
     try:
-        # step 1: the stored photo of the dish (the photo the user saw) - no new search
-        photo = read_photo_cache(int(dish['dish_id']), get_photo_search_text(dish))
+        # step 1: the stored photo of the dish (the photo the user saw) - no new search.
+        # A current or stale photo was shown; a 'changed' one was not (AI-generated, see AI_USE_LOG.md entry 36)
+        photo = read_photo_cache(int(dish['dish_id']))
+        if get_photo_cache_state(dish, photo) not in ['current', 'stale']:
+            return
         # step 2: the key is read here, in the main thread (st.secrets does not work in the thread)
         key = get_unsplash_key()
-        if photo is None or key is None:
+        if key is None:
             return
         # step 3: send the request in a background thread, so the app does not wait for the answer
         thread = threading.Thread(target=send_download_request,

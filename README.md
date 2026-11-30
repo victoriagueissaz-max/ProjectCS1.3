@@ -190,7 +190,10 @@ a dish is shown (`get_dish_photo()`, used by every page through `show_dish_photo
    100000+ id.
 2. **Unsplash** – otherwise `search_unsplash_photo()` searches `GET /search/photos` for
    "<dish name> food" (or a better text from the dictionary `PHOTO_QUERIES`, e.g. "roasted rack of lamb")
-   and takes the first landscape photo. A photo that was found is stored in `photo_cache`, so the dish
+   and gets 10 landscape photos in one request. It takes the photo whose description (and tags) contain
+   the most important words of the dish name and search text (`choose_best_photo()`; words like "food",
+   "with", "and" do not count, "clams" counts like "clam"); if no photo has any of these words, the
+   first one. A photo that was found is stored in `photo_cache`, so the dish
    never needs a request again. If a photo looks wrong, change its text in `PHOTO_QUERIES`: because the
    search text is stored too, the app then asks Unsplash again for this dish.
    If no search text finds a good photo, choose one photo yourself in the dictionary `PHOTO_IDS`
@@ -198,6 +201,10 @@ a dish is shown (`get_dish_photo()`, used by every page through `show_dish_photo
    (`GET /photos/<id>`, same rules, the id is stored in `photo_cache` like a search text).
    **How to find the id:** open the photo on unsplash.com; the id is the last part of its address,
    after the last `-` (e.g. `https://unsplash.com/photos/a-plate-of-pasta-AbC123xYz` → `AbC123xYz`).
+   **Photos chosen the old way:** the search text is stored with a version in front (`v2:…`). A photo
+   stored without it was chosen with the old rule (always the first result). It is still shown, but
+   fetched again - only 3 such dishes per session, so the 50 requests per hour are not used up at once.
+   If this fails (e.g. rate limit), the old photo stays.
 3. **No answer** (no key, rate limit, nothing found, no internet) – TheMealDB dishes show their
    TheMealDB photo ("Photo: TheMealDB"), our own dishes show no photo. Nothing is stored, so the app
    tries again later.
