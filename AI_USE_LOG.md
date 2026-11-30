@@ -802,7 +802,7 @@ Claude Code desktop app.
     then the earlier one wins. The search texts in `PHOTO_QUERIES` help here.
   - Many Unsplash descriptions are short or missing; then the first result is taken as before.
   - Until all old photos are fetched again (3 per session), some dishes still show their old photo.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** [On the live website we found wrong photos (Eggplant parmigiana showed spaghetti, Spaghetti alle vongole showed tomato sauce) and dishes without a photo (Coq au vin, Gravlax), partly because we had used up the 50 requests per hour while testing. We asked the AI to choose the best matching photo from 10 results instead of the first one, gave four dishes clearer search texts, and asked it to refresh the old photos slowly (3 per visit) so the rate limit is not used up. We checked the four dishes again with our real key.]
 
 ---
 
