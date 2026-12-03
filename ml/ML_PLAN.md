@@ -33,7 +33,8 @@ Stand: 26.11.2026. Diese Datei gehört in den Ordner `ml/` des Repos `ProjectCS1
 - Score für die App: Wahrscheinlichkeit aus `predict_proba` × 100 = Match-Score 1–100
 
 ## Vorabtest (80/20-Split, bereinigte Daten)
-> ⚠️ Nicht überprüft (27.11.2026): Für diese Zahlen gibt es keinen Code im Repo, die Quelle ist unklar. Sie werden in der Präsentation nicht verwendet und in Schritt 4 mit eigenem Code neu berechnet. Überprüft ist bisher nur die Baseline: 6'862 von 10'603 Zeilen sind «nicht gut» (65 %).
+> ⚠️ Nicht überprüft (27.11.2026): Für diese Zahlen gab es keinen Code im Repo, die Quelle ist unklar. Sie werden in der Präsentation nicht verwendet und in Schritt 4 mit eigenem Code neu berechnet. Überprüft ist bisher nur die Baseline: 6'862 von 10'603 Zeilen sind «nicht gut» (65 %).
+> ✅ Nachgerechnet (04.12.2026, `train_model.py`): 69.5 % / 81.3 % Accuracy, AUC 0.795 / 0.846, Baseline 64.7 %. Für die Präsentation gelten diese Zahlen (siehe `RESULTS.md`).
 
 - Nur einzelne Features: 71 % Accuracy, AUC 0.79
 - Mit Kombinations-Feature (Weinsorte × Food-Kategorie): 81 % Accuracy, AUC 0.84
@@ -41,6 +42,8 @@ Stand: 26.11.2026. Diese Datei gehört in den Ordner `ml/` des Repos `ProjectCS1
 - Grund für das Kombinations-Feature: Logistic Regression ist linear und kann Wechselwirkungen (Tannin passt zu Red Meat, nicht zu Seafood) sonst nicht lernen.
 
 ## Schritte
+Stand 04.12.2026: Schritte 1–6 und 8 sind umgesetzt, Ergebnisse in `ml/RESULTS.md`. Offen: Prüfung von `dish_categories.csv` (14 Gerichte mit CHECK) und Schritt 7 (Einbau, Julia und Victoria).
+
 1. Daten verstehen: `ml/01_explore_data.py`
 2. Features mit KI erstellen und prüfen: `ml/wine_features.csv` (Säure, Tannin, Süsse, Körper pro Weinsorte) und `ml/dish_categories.csv` (Food-Kategorie für jedes der 60 Gerichte)
    - Befund 27.11. (`01_explore_data.py`, Abschnitt 3): Nach der Bereinigung bleiben nur 8 Food-Kategorien (Acidic, Red Meat, Seafood, Dessert, Creamy, Poultry, Pork, Spicy). Spicy hat nur 98 Zeilen. Cheese, Vegetarian, Salty Snack und Smoky BBQ fehlen ganz. Die Gerichte dürfen nur diesen 8 Kategorien zugeordnet werden.
@@ -48,6 +51,7 @@ Stand: 26.11.2026. Diese Datei gehört in den Ordner `ml/` des Repos `ProjectCS1
 3. Label festlegen (4–5 = gut)
 4. Trainieren mit Train/Test-Split, Kennzahlen (Accuracy, Confusion Matrix, Vergleich mit Baseline)
 5. Benchmark gegen Sommeliers: wie oft ist der Sommelier-Wein in den Top 3 des Modells? Vergleich mit den alten Regeln und mit Zufall
+   - Befund 04.12.: Ein Vergleich mit den alten Regeln ist zirkulär (sie verwenden `pairings.csv` direkt), darum nur Vergleich mit Zufall und zwischen den Modellen.
 6. Speichern: `ml/pairing_model.joblib` und `ml/ml_scores.csv` (Score pro Gericht × Weinsorte)
 7. Einbau: `predict_match_score()` liest `ml_scores.csv` (machen Julia und Victoria)
 8. Visualisierung (Confusion Matrix, Treffer gegen Sommeliers, Feature-Gewichte) und Eintrag in `AI_USE_LOG.md`

@@ -578,6 +578,23 @@ Claude Code desktop app.
     shows the old value, e.g. "was 2"). Example: the AI gave Port medium tannin and acidity, Wine
     Folly says high tannins and medium-high acidity.
 
+## Entry 35 – ML steps 2b to 8: dish categories, training, benchmark, charts (AI-generated code and data)
+
+- **Prompt (summary):** "Commit and then continue with step 2b, run all the steps so that I can
+  show it to my professor tomorrow and ask for help."
+- **What the AI did:**
+  - `ml/dish_categories.csv`: 1–2 of the 8 remaining food categories for each of the 60 dishes,
+    based on the ingredients (not on the sommelier wines); the Kaggle category where Kaggle has
+    the same dish. 14 dishes are marked "CHECK".
+  - `ml/train_model.py`: label (score 4–5 = good), 80/20 train/test split, logistic regression with
+    three feature sets compared on the same split; saves `ml/pairing_model.joblib`.
+  - `ml/benchmark.py`: ranks the 26 wines for every dish and counts how many of the 180 sommelier
+    wines are in the model's top 3, compared with random guessing; saves `ml/ml_scores.csv`.
+  - `ml/make_charts.py`: confusion matrix, benchmark and feature weights (`ml/charts/`).
+  - `ml/RESULTS.md`: summary of all results, limitations and questions for the professor.
+  - Found and fixed a bug in its own earlier work: notes with commas had broken `ml/wine_features.csv`.
+- **What we checked / changed:** `ml/dish_categories.csv` is not checked yet. [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)
