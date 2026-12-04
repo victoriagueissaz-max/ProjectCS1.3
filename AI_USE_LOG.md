@@ -865,6 +865,19 @@ Claude Code desktop app.
 
 ---
 
+## Entry 40 – Beta switch: the match score from our ML model in the app (AI-generated code)
+
+- **Prompt (summary):** "We hand in two versions: our main version keeps the existing
+  predict_match_score, and a test/beta version uses our machine learning results - one app with a
+  beta switch, and in the beta version for all places where predict_match_score is used."
+- **What the AI did:** in `streamlit_app.py` it added the sidebar switch "Beta: machine learning
+  score" (off by default) and the functions `ml_beta_is_on()`, `get_ml_dish_id()`,
+  `predict_ml_match_score()` and `get_ml_why_text()`. `predict_match_score()` checks the switch,
+  so every page uses the model when it is on. Scores are read from `ml/ml_scores.csv` and rescaled
+  per dish (best wine = 100); desserts keep the sommelier table; equal scores are sorted by the
+  sommelier table; MealDB dishes use `similar_dish_id`. Tested all pages with and without the switch.
+- **What we checked / changed:** [...]
+
 ## Reflection for the video (to fill in at the end of the project)
 
 - **What worked well with AI:** [...]
