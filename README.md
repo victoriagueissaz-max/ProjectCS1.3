@@ -85,7 +85,7 @@ Both are set in `.streamlit/config.toml`:
 | 2 | Data from an API / database | **Database:** all data comes from the SQLite database `wine_dine.db` (≈70,000 real wines, 60 dishes, 180 pairings), read with SQL (`SELECT`, `JOIN`, `GROUP BY`, `LIKE`) and written with `INSERT` / `DELETE` (saved pairings). **APIs:** the app asks the **Unsplash API** for a dish photo at the moment the dish is shown, and **TheMealDB API** for dishes that are not in our list |
 | 3 | Data visualization | The **match bars** (1–100, from dark green to orange) and "Where does the best wine come from?" (% of top wines per country) |
 | 4 | User interaction | Search bar with suggestions, wine search by name, year and producer, "In the mood for" buttons, pop-up window with recipe, four-question planner with "Generate again", saving and removing pairings, a profile with dietary restrictions (diet, allergies) that filters every page |
-| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth (see *Machine learning: the match score*). Until it is built in, `predict_match_score()` still uses simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
+| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth: the model puts **20.0 %** of the sommelier wines into its top 3 for their dish, **almost twice as often as random guessing (11.5 %)**; it is weakest for desserts (see *Machine learning: the match score*). Until it is built in, `predict_match_score()` still uses simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
 | 6 | Documented code | Every function has a docstring and every block has comments |
 
 ---
@@ -307,8 +307,10 @@ are in [`ml/RESULTS.md`](ml/RESULTS.md).
   For a dish with two food categories the score is the average of both.
 - **Test set (80/20 split):** 79.1 % accuracy (baseline "always not good": 64.7 %), AUC 0.856.
 - **Benchmark:** our sommelier pairings (`pairings.csv`) are the ground truth, not training data.
-  20.0 % of the 180 sommelier wines are in the model's top 3 for their dish (random: 11.5 %);
-  for desserts none, because the synthetic data rates Port with desserts as bad.
+  20.0 % of the 180 sommelier wines are in the model's top 3 for their dish, almost twice as
+  often as random guessing (11.5 %). In 47 % of the dishes at least one sommelier wine is in the
+  top 3 (random: 32 %). For desserts there is no hit, because the synthetic data rates Port with
+  desserts as bad.
 
 | Script | Step |
 |--------|------|
