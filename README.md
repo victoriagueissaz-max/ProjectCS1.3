@@ -310,7 +310,8 @@ are in [`ml/RESULTS.md`](ml/RESULTS.md).
   20.0 % of the 180 sommelier wines are in the model's top 3 for their dish, almost twice as
   often as random guessing (11.5 %). In 47 % of the dishes at least one sommelier wine is in the
   top 3 (random: 32 %). For desserts there is no hit, because the synthetic data rates Port with
-  desserts as bad.
+  desserts as bad. Without the desserts it is 24.0 % (36 of 150): the model does not hit more,
+  only the 30 dessert pairings without a hit are left out, so our main figure stays 20.0 %.
 
 | Script | Step |
 |--------|------|
