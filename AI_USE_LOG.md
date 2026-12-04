@@ -863,6 +863,23 @@ Claude Code desktop app.
   Pizza Margherita + Creamy. Benchmark after the check: 20.0 % of the sommelier wines in the top 3
   (random 11.5 %). [...]
 
+## Entry 40 – Beta switch: the match score from our ML model in the app (AI-generated code)
+
+- **Prompt (summary):** "We hand in two versions: our main version keeps the existing
+  predict_match_score, and a test/beta version uses our machine learning results - one app with a
+  beta switch, and in the beta version for all places where predict_match_score is used."
+- **What the AI did:** in `streamlit_app.py` it added the sidebar switch "Beta: machine learning
+  score" (off by default) and the functions `ml_beta_is_on()`, `get_ml_dish_id()`,
+  `predict_ml_match_score()` and `get_ml_why_text()`. `predict_match_score()` checks the switch,
+  so every page uses the model when it is on. Scores are read from `ml/ml_scores.csv` and shown as they
+  are (probability x 100) as a probability ("45 % · Possibly a good match") with their own limits for
+  the colours and words of the match bar (Very likely from 70 %, Likely 55, Possibly 40, Unlikely 25,
+  Very unlikely 10); desserts keep the sommelier table; wines with the same taste features
+  (same score) are grouped and the top 3 shows one wine per group (sommelier table first, then the
+  average Wine Enthusiast rating), the "why" text names the other wines of the group; MealDB dishes
+  use `similar_dish_id`. Tested all pages with and without the switch.
+- **What we checked / changed:** [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)

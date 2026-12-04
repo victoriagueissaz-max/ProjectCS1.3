@@ -311,6 +311,35 @@ for index, row in styles_table.iterrows():
     }
 WINE_TYPES = list(WINE_STYLES.keys())
 
+# BETA: the results of our machine learning model (folder ml/)
+# AI-generated (Claude) - see AI_USE_LOG.md entry 40
+# The model (a logistic regression) is trained outside the app with ml/train_model.py
+# and ml/benchmark.py. The app does not train anything: it only reads the results.
+ML_FOLDER = os.path.join(APP_FOLDER, 'ml')
+ML_FILES = ['ml_scores.csv', 'wine_features.csv', 'dish_categories.csv']
+# if a file is missing, the beta switch is simply switched off
+ML_AVAILABLE = all(os.path.exists(os.path.join(ML_FOLDER, name)) for name in ML_FILES)
+if ML_AVAILABLE:
+    # the score (1-100) of every dish x wine type: dish_id, dish, wine_type, score
+    ML_SCORES = pd.read_csv(os.path.join(ML_FOLDER, 'ml_scores.csv'))
+    # body, acidity, tannin, sweetness ... of every wine type (for the "why" text)
+    ML_WINE_FEATURES = pd.read_csv(os.path.join(ML_FOLDER, 'wine_features.csv')).set_index('wine_type')
+    # the food categories of every dish (for the "why" text)
+    ML_DISH_CATEGORIES = pd.read_csv(os.path.join(ML_FOLDER, 'dish_categories.csv')).set_index('dish_id')
+
+    # wines with exactly the same taste features are the same wine for our model
+    # (e.g. Albariño, Chenin Blanc, Grüner Veltliner, Pinot Grigio, Sauvignon Blanc),
+    # so they always get the same score - we call them a "taste group"
+    ML_TASTE_GROUPS = {}
+    for wine_type, wine in ML_WINE_FEATURES.iterrows():
+        ML_TASTE_GROUPS[wine_type] = (f"{wine['color']}/{wine['sparkling']}/{wine['body']}/"
+                                      f"{wine['acidity']}/{wine['tannin']}/{wine['sweetness']}")
+
+    # the average Wine Enthusiast rating of every wine type: decides which wine of a
+    # taste group is shown (if our sommelier table does not decide it)
+    ratings_table = pd.read_sql('SELECT variety, AVG(points) AS rating FROM wines GROUP BY variety', DB)
+    WINE_RATINGS = dict(zip(ratings_table['variety'], ratings_table['rating']))
+
 # famous wine names and the grape variety they are made from
 # (people often write "Prosecco" or "Barolo" instead of the grape name)
 WINE_NICKNAMES = {
@@ -552,7 +581,13 @@ def predict_match_score(wine_type, dish):
     3. Dry wines taste sour next to sweet desserts, so they lose points there.
     """
     # AI-generated (Claude) - see AI_USE_LOG.md entry 7
-    # TODO (ML teammate): replace these rules with the prediction of the trained model
+
+    # BETA switch on: the score of our machine learning model (AI-generated, see AI_USE_LOG.md entry 40)
+    # desserts keep these rules: for desserts the training data of the model is known to be wrong
+    if uses_ml_score(dish):
+        ml_score = predict_ml_match_score(wine_type, dish)
+        if ml_score is not None:
+            return ml_score
 
     # the (usually three) wines of our pairing table for this dish
     dish_pairings = PAIRINGS[PAIRINGS['dish_id'] == dish['dish_id']]
@@ -588,53 +623,172 @@ def predict_match_score(wine_type, dish):
     return int(max(best_score, 5))
 
 
-def get_match_color(score):
-    """Return the colour of the match bar: dark green for a perfect match, orange for no match."""
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 7
-    if score >= 90:
+def ml_beta_is_on():
+    """BETA: True if the user switched on 'Beta: machine learning score' in the sidebar."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    return ML_AVAILABLE and st.session_state.get('ml_beta', False)
+
+
+def get_ml_dish_id(dish):
+    """BETA: the dish_id under which our model knows a dish.
+
+    Our own dishes: their dish_id. A MealDB dish (dish_id over 100000): the dish_id of
+    our most similar dish (similar_dish_id), because the model only knows our 60 dishes.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    if dish['dish_id'] in ML_DISH_CATEGORIES.index:
+        return dish['dish_id']
+    if 'similar_dish_id' in dish and pd.notna(dish['similar_dish_id']):
+        return int(dish['similar_dish_id'])
+    return None
+
+
+def uses_ml_score(dish):
+    """BETA: True if the match scores for this dish come from our model.
+
+    That is the case when the beta switch is on, the dish is not a dessert
+    (for desserts we keep our sommelier table) and the model knows the dish.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    return ml_beta_is_on() and dish['course'] != 'dessert' and get_ml_dish_id(dish) is not None
+
+
+def predict_ml_match_score(wine_type, dish):
+    """BETA: the match score of our machine learning model, from 1 to 100.
+
+    The scores come from ml/ml_scores.csv (our logistic regression, see ml/RESULTS.md):
+    the probability of a good pairing x 100. They go up to about 80, so the match bar
+    uses its own limits for them (see get_match_color).
+    Returns None if the model does not know the dish or the wine.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    # the scores of all wine types for this dish
+    dish_scores = ML_SCORES[ML_SCORES['dish_id'] == get_ml_dish_id(dish)]
+    my_row = dish_scores[dish_scores['wine_type'] == wine_type]
+    if len(my_row) == 0:
+        return None
+    return int(my_row['score'].iloc[0])
+
+
+def get_ml_why_text(wine_type, dish):
+    """BETA: a short explanation for a wine that our model picked, from its taste features."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    # the food categories the model used for this dish, e.g. 'creamy and pork'
+    categories = ML_DISH_CATEGORIES.loc[get_ml_dish_id(dish)]
+    food = categories['category_1'].lower()
+    if isinstance(categories['category_2'], str):
+        food = food + ' and ' + categories['category_2'].lower()
+
+    # the taste features of the wine in words (our scale is 1 to 3)
+    wine = ML_WINE_FEATURES.loc[wine_type]
+    body_words = {1: 'light', 2: 'medium', 3: 'full'}
+    level_words = {1: 'low', 2: 'medium', 3: 'high'}
+    return (f'Picked by our machine learning model (beta) for {food} dishes: '
+            f"{body_words[wine['body']]} body, {level_words[wine['acidity']]} acidity "
+            f"and {level_words[wine['tannin']]} tannin.")
+
+
+# the lower limits of the six levels of the match bar (Perfect, Great, Good, Fair, Weak)
+# our match rules: the scores of our sommelier table are about 80 to 95
+MATCH_LIMITS = [90, 80, 70, 55, 40]
+# BETA: the scores of our model are probabilities x 100 and go up to about 80
+# (the best wine per dish has 29 to 83, half of them 65 or more) - AI_USE_LOG.md entry 40
+ML_MATCH_LIMITS = [70, 55, 40, 25, 10]
+
+
+def get_ml_same_taste_text(wine_type):
+    """BETA: name the wines that are the same wine for our model (same taste group), or ''."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    others = []
+    for other in WINE_TYPES:
+        if other != wine_type and ML_TASTE_GROUPS.get(other) == ML_TASTE_GROUPS.get(wine_type):
+            others.append(other)
+    if len(others) == 0:
+        return ''
+    return ' Tastes the same to our model: ' + ', '.join(others) + '.'
+
+
+def get_match_color(score, ml=False):
+    """Return the colour of the match bar: dark green for a perfect match, orange for no match.
+
+    ml=True: the score comes from our machine learning model (BETA), so other limits.
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 7 (ml: entry 40)
+    if ml:
+        limits = ML_MATCH_LIMITS
+    else:
+        limits = MATCH_LIMITS
+    if score >= limits[0]:
         return '#1F4D2B'    # dark green
-    elif score >= 80:
+    elif score >= limits[1]:
         return '#2F6B3A'    # green
-    elif score >= 70:
+    elif score >= limits[2]:
         return '#5B8C3E'    # light green
-    elif score >= 55:
+    elif score >= limits[3]:
         return '#A3AE45'    # olive (yellow-green)
-    elif score >= 40:
+    elif score >= limits[4]:
         return '#E0A030'    # light orange
     else:
         return '#D2691E'    # orange
 
 
-def get_match_label(score):
-    """Return a short word that describes the score."""
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 7
-    if score >= 90:
+def get_match_label(score, ml=False):
+    """Return a short word that describes the score (ml=True: a score of our model, BETA)."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 7 (ml: entry 40)
+    if ml:
+        # BETA: the score of our model is a probability, so we describe it as one
+        # (a probability of 70 % is a very good pick, but not a 'perfect' match)
+        limits = ML_MATCH_LIMITS
+        if score >= limits[0]:
+            return 'Very likely a good match'
+        elif score >= limits[1]:
+            return 'Likely a good match'
+        elif score >= limits[2]:
+            return 'Possibly a good match'
+        elif score >= limits[3]:
+            return 'Unlikely to be a good match'
+        elif score >= limits[4]:
+            return 'Very unlikely'
+        else:
+            return 'Not a match'
+
+    limits = MATCH_LIMITS
+    if score >= limits[0]:
         return 'Perfect match'
-    elif score >= 80:
+    elif score >= limits[1]:
         return 'Great match'
-    elif score >= 70:
+    elif score >= limits[2]:
         return 'Good match'
-    elif score >= 55:
+    elif score >= limits[3]:
         return 'Fair match'
-    elif score >= 40:
+    elif score >= limits[4]:
         return 'Weak match'
     else:
         return 'Not a match'
 
 
-def show_match_bar(score):
-    """Show a bar from 1 to 100 that is filled up to the score."""
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 7
+def show_match_bar(score, dish=None):
+    """Show a bar from 1 to 100 that is filled up to the score.
+
+    dish: the dish the score belongs to - so we know if the score comes from our model (BETA).
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 7 (dish: entry 40)
     # we write the bar in HTML (the language of web pages):
     # a grey box (bar-background) with a coloured box inside (bar-fill)
     # whose width is the score in percent
-    color = get_match_color(score)
-    label = get_match_label(score)
+    ml = dish is not None and uses_ml_score(dish)
+    color = get_match_color(score, ml)
+    label = get_match_label(score, ml)
+    # BETA: the score of our model is a probability, e.g. '45 %' instead of '45 / 100'
+    if ml:
+        score_text = f'{score} %'
+    else:
+        score_text = f'{score} / 100'
     st.markdown(f"""
         <div class="bar-background">
             <div class="bar-fill" style="width: {score}%; background: {color};"></div>
         </div>
-        <p class="bar-text" style="color: {color};"><b>{score} / 100</b> &nbsp;·&nbsp; {label}</p>
+        <p class="bar-text" style="color: {color};"><b>{score_text}</b> &nbsp;·&nbsp; {label}</p>
         """, unsafe_allow_html=True)
 
 
@@ -647,7 +801,24 @@ def get_top_wines_for_dish(dish, how_many):
         scores.append(predict_match_score(wine_type, dish))
 
     table = pd.DataFrame({'wine_type': WINE_TYPES, 'score': scores})
-    table = table.sort_values('score', ascending=False)
+    # BETA (AI-generated, see AI_USE_LOG.md entry 40)
+    if uses_ml_score(dish):
+        # wines of the same taste group have exactly the same score. So that the top 3 shows
+        # three different wines (and not the first ones in the alphabet), every taste group
+        # is represented by ONE wine: first the wine of our sommelier table, otherwise the
+        # wine with the best average rating from Wine Enthusiast
+        sommelier = PAIRINGS[PAIRINGS['dish_id'] == dish['dish_id']].set_index('wine_type')['score']
+        table['sommelier_score'] = table['wine_type'].map(sommelier).fillna(0)
+        table['rating'] = table['wine_type'].map(WINE_RATINGS).fillna(0)
+        table['taste_group'] = table['wine_type'].map(ML_TASTE_GROUPS)
+        table = table.sort_values(['score', 'sommelier_score', 'rating'], ascending=False)
+        # 0 for the representative of its group, 1, 2, ... for the other wines of the group
+        table['place_in_group'] = table.groupby('taste_group').cumcount()
+        # the representatives first (best first), the other wines of the groups after them
+        table = table.sort_values(['place_in_group', 'score', 'sommelier_score', 'rating'],
+                                  ascending=[True, False, False, False])
+    else:
+        table = table.sort_values('score', ascending=False)
     return table.head(how_many)
 
 
@@ -655,6 +826,11 @@ def get_why_text(wine_type, dish):
     """Return the explanation why a wine type goes (or does not go) with a dish."""
     # AI-generated (Claude) - see AI_USE_LOG.md entry 7
     dish_pairings = PAIRINGS[PAIRINGS['dish_id'] == dish['dish_id']]
+
+    # BETA: not one of our sommelier wines, so the model picked it (desserts use our table)
+    # (AI-generated, see AI_USE_LOG.md entry 40)
+    if uses_ml_score(dish) and wine_type not in dish_pairings['wine_type'].values:
+        return get_ml_why_text(wine_type, dish) + get_ml_same_taste_text(wine_type)
 
     # if the wine is in our pairing table, we have a written explanation
     for index, pairing in dish_pairings.iterrows():
@@ -2200,7 +2376,7 @@ def open_dish_window(dish, wine_type, wine_name, price, score):
         show_dish_photo(dish, 300)
     with col_text:
         section_label(f'With your {wine_type}')
-        show_match_bar(score)
+        show_match_bar(score, dish)
         st.markdown(f"**Taste:** {WINE_STYLES[wine_type]['taste'].capitalize()}.")
         st.markdown(f"**Why it matches:** {get_why_text(wine_type, dish)}")
 
@@ -2315,6 +2491,16 @@ with st.sidebar.expander('Our data'):
 
 with st.sidebar.expander('Please enjoy responsibly'):
     st.markdown('Wine & Dine is for adults of legal drinking age.')
+
+# BETA switch: our machine learning model instead of the match rules (off by default)
+# AI-generated (Claude) - see AI_USE_LOG.md entry 40
+st.sidebar.toggle('Beta: machine learning score', key='ml_beta', disabled=not ML_AVAILABLE,
+                  help='Test version: all match scores come from our own logistic regression '
+                       '(trained on 10,600 wine and food pairings, see ml/RESULTS.md). '
+                       'Desserts keep our sommelier table.')
+if ml_beta_is_on():
+    st.sidebar.caption('Beta is on: the match scores come from our machine learning model. '
+                       'The score is the probability of a good pairing according to the model.')
 
 
 # the nutrition requirements of the user - every page filters with them
@@ -2654,11 +2840,11 @@ elif page == "I know what I'm cooking":
                         st.markdown(f'<p class="eyebrow">{rank} · {wine_type}</p>', unsafe_allow_html=True)
                         if bottle is None:
                             st.subheader(wine_type)
-                            show_match_bar(score)
+                            show_match_bar(score, wine_dish(dish))
                             st.caption(f'No {wine_type} in our database within your budget - try a higher one.')
                         else:
                             st.subheader(bottle['title'])
-                            show_match_bar(score)
+                            show_match_bar(score, wine_dish(dish))
                             show_wine_details(bottle, wine_type, wine_dish(dish))
                             if st.button('Save this pairing', icon=':material/favorite:',
                                          key=f'save_{dish["dish_id"]}_{wine_type}', type='tertiary'):
@@ -2681,7 +2867,7 @@ elif page == "I know what I'm cooking":
                 with st.container(border=True):
                     st.markdown(f"<p class='eyebrow'>{my_wine['wine_type']}</p>", unsafe_allow_html=True)
                     st.subheader(my_wine['name'])
-                    show_match_bar(my_score)
+                    show_match_bar(my_score, wine_dish(dish))
                     st.markdown(f"**Why:** {get_why_text(my_wine['wine_type'], wine_dish(dish))}")
 
 
@@ -2745,7 +2931,7 @@ elif page == 'I already have a wine':
                             st.markdown(f"**{dish['dish']}**")
                             st.caption(dish_facts(dish))
                         with col_bar:
-                            show_match_bar(dish['score'])
+                            show_match_bar(dish['score'], dish)
                         with col_button:
                             # every button needs its own key, otherwise streamlit mixes them up
                             if st.button('Open', key=f"open_{dish['dish_id']}", icon=':material/menu_book:'):
@@ -2936,7 +3122,7 @@ elif page == 'Effortless evening':
                 st.warning('We found no wine within your budget. Try a higher one.')
             else:
                 st.header(bottle['title'])
-                show_match_bar(score)
+                show_match_bar(score, dish)
                 st.caption(f"{wine_type} · {bottle['province']}, {bottle['country']} · "
                            f"{get_vintage(bottle['title'])} · {bottle['winery']}")
                 with st.expander('Tasting notes & why it matches'):
@@ -3122,7 +3308,7 @@ elif page == 'My profile':
                                     st.markdown(f"**{bottle['title']}**")
                                     st.caption(f"{bottle['province']}, {bottle['country']} · "
                                                f"{bottle['points']} points · CHF {bottle['price']:.0f}")
-                                show_match_bar(wine['score'])
+                                show_match_bar(wine['score'], dish)
                                 if bottle is not None:
                                     # is this dish with this bottle already in the favorites?
                                     is_saved = ((saved['dish_id'] == meal['dish_id'])
@@ -3198,7 +3384,7 @@ elif page == 'My profile':
                         # the match score - how well this wine goes with this dish - and why
                         with col_match:
                             section_label('Match score')
-                            show_match_bar(item['score'])
+                            show_match_bar(item['score'], wine_dish(item))
                             # wine_dish: for a MealDB dish our similar dish (AI-generated, see AI_USE_LOG.md entry 34)
                             st.markdown(f"**Why it matches:** {get_why_text(item['wine_type'], wine_dish(item))}")
 

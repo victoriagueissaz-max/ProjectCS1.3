@@ -85,7 +85,7 @@ Both are set in `.streamlit/config.toml`:
 | 2 | Data from an API / database | **Database:** all data comes from the SQLite database `wine_dine.db` (≈70,000 real wines, 60 dishes, 180 pairings), read with SQL (`SELECT`, `JOIN`, `GROUP BY`, `LIKE`) and written with `INSERT` / `DELETE` (saved pairings). **APIs:** the app asks the **Unsplash API** for a dish photo at the moment the dish is shown, and **TheMealDB API** for dishes that are not in our list |
 | 3 | Data visualization | The **match bars** (1–100, from dark green to orange) and "Where does the best wine come from?" (% of top wines per country) |
 | 4 | User interaction | Search bar with suggestions, wine search by name, year and producer, "In the mood for" buttons, pop-up window with recipe, four-question planner with "Generate again", saving and removing pairings, a profile with dietary restrictions (diet, allergies) that filters every page |
-| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth: the model puts **20.0 %** of the sommelier wines into its top 3 for their dish, **almost twice as often as random guessing (11.5 %)**; it is weakest for desserts (see *Machine learning: the match score*). Until it is built in, `predict_match_score()` still uses simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
+| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth: the model puts **20.0 %** of the sommelier wines into its top 3 for their dish, **almost twice as often as random guessing (11.5 %)**; it is weakest for desserts (see *Machine learning: the match score*). In the app it runs as a **beta version**: the switch *Beta: machine learning score* in the sidebar (off by default) makes every match score come from the model; switched off, the app uses our sommelier table and simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
 | 6 | Documented code | Every function has a docstring and every block has comments |
 
 ---
@@ -322,12 +322,24 @@ are in [`ml/RESULTS.md`](ml/RESULTS.md).
 Run them from the repository folder, e.g. `python3 ml/train_model.py` (`make_charts.py` also needs
 `matplotlib`, which the app itself does not need).
 
-**Building it into the app (still to do):** `predict_match_score(wine_type, dish)` in
-`streamlit_app.py` is called everywhere a match score is shown; `dish` is one row of the `dishes`
-table (a TheMealDB dish arrives with the `dish_id` of our most similar dish, see `wine_dish()`).
-Replace its body with a lookup in `ml/ml_scores.csv` (`dish_id`, `wine_type` → `score`).
-Two things to decide while doing it: the scores range from 1 to 83, so the colours of
-`get_match_color()` (dark green from 90) need new limits or the scores need rescaling per dish.
+**In the app: two versions in one.** Our main version for users keeps the match rules
+(our sommelier table plus similar colour and body). The switch **Beta: machine learning score** in
+the sidebar (off by default) shows our development version, where every match score comes from
+the model. `predict_match_score()` checks the switch, so all pages use the model at once:
+- the app only **reads** `ml/ml_scores.csv`; it does not train anything
+- the bar shows the model's real score as a **probability** (e.g. "45 % · Possibly a good match")
+  with its own limits: *Very likely* from 70 %, *Likely* 55 %, *Possibly* 40 %, *Unlikely* 25 %,
+  *Very unlikely* 10 % (our rules keep "Perfect match" from 90 etc.)
+- **desserts** keep the sommelier table, because the training data is wrong for desserts
+- wines with exactly the same taste features (e.g. Albariño, Chenin Blanc, Grüner Veltliner,
+  Pinot Grigio, Sauvignon Blanc) are the same wine for the model and always get the same score
+  (26 wine types, 16 different taste profiles). So the top 3 shows **one wine per taste group**:
+  the wine of our sommelier table, otherwise the one with the best average Wine Enthusiast rating
+  (not simply the first in the alphabet). This changes only what the app shows; the model and the
+  benchmark stay the same
+- a wine that only the model picked gets a short explanation from its taste features, and the
+  wines that taste the same to the model are named
+- a TheMealDB dish uses the scores of our most similar dish (`similar_dish_id`)
 
 ---
 
