@@ -1,61 +1,61 @@
 dish_id,dish,category_1,category_2,note
-1,Caprese salad,Acidic,,Kaggle: caprese salad = Acidic
-2,Oysters Rockefeller,Seafood,Creamy,Kaggle: oysters = Seafood; butter sauce
-3,Bruschetta,Acidic,,tomatoes
-4,Warm goat cheese salad,Acidic,Creamy,vinegar dressing; soft goat cheese
-5,Prawn cocktail,Seafood,Creamy,mayonnaise sauce
-6,Gazpacho,Acidic,,Kaggle: gazpacho = Acidic
-7,Charcuterie board,Pork,,Kaggle: Salty Snack (removed); cured ham and salami
-8,Cream of mushroom soup,Creamy,,Kaggle: cream of mushroom soup = Creamy
-9,Beef carpaccio,Red Meat,Acidic,raw beef with lemon
-10,Ceviche,Seafood,Acidic,fish marinated in lime
-11,Vegetable spring rolls,Spicy,,CHECK: Vegetarian removed; sweet chili sauce as closest category
-12,Hummus with flatbread,Acidic,Creamy,lemon; creamy tahini
-13,Gravlax,Seafood,,salmon
-14,French onion soup,Creamy,,CHECK: Cheese removed; rich soup with gruyère
-15,Burrata with tomatoes,Creamy,Acidic,burrata; tomatoes
-16,Pumpkin soup,Creamy,,coconut milk
-17,Garlic prawns,Seafood,,Kaggle: shrimp scampi = Seafood
-18,Vitello tonnato,Creamy,Seafood,CHECK: no veal category; tuna mayonnaise sauce
-19,Grilled steak,Red Meat,,Kaggle: grilled ribeye = Red Meat
-20,Rack of lamb,Red Meat,,Kaggle: roast lamb = Red Meat
-21,Beef bourguignon,Red Meat,,Kaggle: beef stew = Red Meat
-22,Cheeseburger,Red Meat,,Kaggle: grilled burger = Smoky BBQ (removed); beef
-23,Fish and chips,Seafood,,
-24,Spaghetti alle vongole,Seafood,,clams
-25,Pasta al pomodoro,Acidic,,tomato sauce
-26,Mushroom risotto,Creamy,,CHECK: Kaggle: mushroom risotto = Vegetarian (removed); butter and parmesan
-27,Pizza Margherita,Acidic,,tomato sauce
-28,Roast chicken,Poultry,,Kaggle: roast chicken with herbs = Poultry
-29,Duck à l'orange,Poultry,,Kaggle: duck à l'orange = Poultry
-30,Thai green curry with tofu,Spicy,Creamy,Kaggle: Thai curry = Spicy; coconut milk
-31,Chickpea curry,Spicy,,curry powder
-32,Pork chops with apples,Pork,,Kaggle: pork tenderloin = Pork
-33,Mac and cheese,Creamy,,CHECK: Kaggle: mac and cheese = Cheese (removed)
-34,Stir-fried tofu with vegetables,Spicy,,CHECK: Kaggle: stir-fried tofu = Vegetarian (removed); no good category left - ginger and soy as closest
-35,Cheese fondue,Creamy,,CHECK: Kaggle: fondue = Cheese (removed)
-36,Wiener schnitzel,Pork,,CHECK: no veal category; light meat - Pork as closest
-37,Paella,Seafood,,
-38,Spaghetti carbonara,Creamy,Pork,Kaggle: carbonara = Creamy and Pork
-39,Lasagna,Red Meat,Acidic,beef and tomato sauce
-40,Eggplant parmigiana,Acidic,Creamy,tomato sauce; mozzarella
-41,Pad thai,Spicy,Acidic,CHECK: tamarind and lime; usually only mildly spicy
-42,Coq au vin,Poultry,,chicken in red wine
-43,Ratatouille,Acidic,,CHECK: Vegetarian removed; tomatoes
-44,Sushi platter,Seafood,,
-45,Zürcher Geschnetzeltes,Creamy,,CHECK: no veal category; cream sauce
-46,Raclette,Creamy,,CHECK: Cheese removed
-47,Moules-frites,Seafood,,
-48,Pasta alla Norma,Acidic,,tomato sauce
-49,Ossobuco,Red Meat,,CHECK: braised veal - Red Meat as closest
-50,Chicken tikka masala,Poultry,Spicy,Kaggle: chicken curry = Poultry; spices
-51,Chocolate mousse,Dessert,,Kaggle: chocolate mousse = Dessert
-52,Lemon tart,Dessert,,Kaggle: lemon tart = Dessert
-53,Cheesecake,Dessert,,Kaggle: cheesecake = Dessert
-54,Fruit sorbet with berries,Dessert,,Kaggle: sorbet = Dessert
-55,Cheese platter,Creamy,,CHECK: Kaggle: cheese platter = Cheese (removed)
-56,Tiramisu,Dessert,,
-57,Crème brûlée,Dessert,,
-58,Apple strudel,Dessert,,
-59,Panna cotta,Dessert,,
-60,Tarte Tatin,Dessert,,
+1,Caprese salad,Acidic,,checked: Kaggle: caprese salad = Acidic
+2,Oysters Rockefeller,Seafood,Creamy,checked: Kaggle: oysters = Seafood; butter sauce
+3,Bruschetta,Acidic,,checked: tomatoes
+4,Warm goat cheese salad,Acidic,Creamy,checked: vinegar dressing; soft goat cheese
+5,Prawn cocktail,Seafood,Creamy,checked: mayonnaise sauce
+6,Gazpacho,Acidic,,checked: Kaggle: gazpacho = Acidic
+7,Charcuterie board,Pork,,checked: Kaggle: Salty Snack (removed); cured ham and salami
+8,Cream of mushroom soup,Creamy,,checked: Kaggle: cream of mushroom soup = Creamy
+9,Beef carpaccio,Red Meat,Acidic,checked: raw beef with lemon
+10,Ceviche,Seafood,Acidic,checked: fish marinated in lime
+11,Vegetable spring rolls,Spicy,,checked: Vegetarian removed; sweet chili sauce as closest category
+12,Hummus with flatbread,Acidic,Creamy,checked: lemon; creamy tahini
+13,Gravlax,Seafood,,checked: salmon
+14,French onion soup,Creamy,,checked: Cheese removed; rich soup with gruyère
+15,Burrata with tomatoes,Creamy,Acidic,checked: burrata; tomatoes
+16,Pumpkin soup,Creamy,,checked: coconut milk
+17,Garlic prawns,Seafood,,checked: Kaggle: shrimp scampi = Seafood
+18,Vitello tonnato,Creamy,Seafood,checked: no veal category; tuna mayonnaise sauce
+19,Grilled steak,Red Meat,,checked: Kaggle: grilled ribeye = Red Meat
+20,Rack of lamb,Red Meat,,checked: Kaggle: roast lamb = Red Meat
+21,Beef bourguignon,Red Meat,,checked: Kaggle: beef stew = Red Meat
+22,Cheeseburger,Red Meat,,checked: Kaggle: grilled burger = Smoky BBQ (removed); beef
+23,Fish and chips,Seafood,,checked
+24,Spaghetti alle vongole,Seafood,,checked: clams
+25,Pasta al pomodoro,Acidic,,checked: tomato sauce
+26,Mushroom risotto,Creamy,,checked: Kaggle: mushroom risotto = Vegetarian (removed); butter and parmesan
+27,Pizza Margherita,Acidic,Creamy,checked: tomato sauce; Creamy added for mozzarella (like Eggplant parmigiana)
+28,Roast chicken,Poultry,,checked: Kaggle: roast chicken with herbs = Poultry
+29,Duck à l'orange,Poultry,,checked: Kaggle: duck à l'orange = Poultry
+30,Thai green curry with tofu,Spicy,Creamy,checked: Kaggle: Thai curry = Spicy; coconut milk
+31,Chickpea curry,Spicy,,checked: curry powder
+32,Pork chops with apples,Pork,,checked: Kaggle: pork tenderloin = Pork
+33,Mac and cheese,Creamy,,checked: Kaggle: mac and cheese = Cheese (removed)
+34,Stir-fried tofu with vegetables,Spicy,,checked: Kaggle: stir-fried tofu = Vegetarian (removed); no good category left - ginger and soy as closest
+35,Cheese fondue,Creamy,Acidic,checked: Kaggle: fondue = Cheese (removed); Acidic added for white wine and kirsch (classic light crisp white)
+36,Wiener schnitzel,Poultry,Acidic,checked: no veal category; light tender meat closer to Poultry (was Pork); Acidic for the lemon
+37,Paella,Seafood,,checked
+38,Spaghetti carbonara,Creamy,Pork,checked: Kaggle: carbonara = Creamy and Pork
+39,Lasagna,Red Meat,Acidic,checked: beef and tomato sauce
+40,Eggplant parmigiana,Acidic,Creamy,checked: tomato sauce; mozzarella
+41,Pad thai,Spicy,Acidic,checked: tamarind and lime; usually only mildly spicy
+42,Coq au vin,Poultry,,checked: chicken in red wine
+43,Ratatouille,Acidic,,checked: Vegetarian removed; tomatoes
+44,Sushi platter,Seafood,,checked
+45,Zürcher Geschnetzeltes,Creamy,,checked: no veal category; cream sauce
+46,Raclette,Creamy,Acidic,checked: Cheese removed; Acidic added for cornichons and pickled onions (classic light crisp white)
+47,Moules-frites,Seafood,,checked
+48,Pasta alla Norma,Acidic,,checked: tomato sauce
+49,Ossobuco,Red Meat,,checked: braised veal - Red Meat as closest
+50,Chicken tikka masala,Poultry,Spicy,checked: Kaggle: chicken curry = Poultry; spices
+51,Chocolate mousse,Dessert,,checked: Kaggle: chocolate mousse = Dessert
+52,Lemon tart,Dessert,,checked: Kaggle: lemon tart = Dessert
+53,Cheesecake,Dessert,,checked: Kaggle: cheesecake = Dessert
+54,Fruit sorbet with berries,Dessert,,checked: Kaggle: sorbet = Dessert
+55,Cheese platter,Creamy,,checked: Kaggle: cheese platter = Cheese (removed)
+56,Tiramisu,Dessert,,checked
+57,Crème brûlée,Dessert,,checked
+58,Apple strudel,Dessert,,checked
+59,Panna cotta,Dessert,,checked
+60,Tarte Tatin,Dessert,,checked

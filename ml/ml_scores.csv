@@ -675,32 +675,32 @@ dish_id,dish,wine_type,score
 26,Mushroom risotto,Syrah,1
 26,Mushroom risotto,Tempranillo,1
 26,Mushroom risotto,Zinfandel,1
-27,Pizza Margherita,Barbera,75
-27,Pizza Margherita,Cabernet Sauvignon,72
-27,Pizza Margherita,Nebbiolo,72
-27,Pizza Margherita,Sangiovese,72
-27,Pizza Margherita,Tempranillo,72
-27,Pizza Margherita,Albariño,70
-27,Pizza Margherita,Chenin Blanc,70
-27,Pizza Margherita,Grüner Veltliner,70
-27,Pizza Margherita,Pinot Grigio,70
-27,Pizza Margherita,Sauvignon Blanc,70
-27,Pizza Margherita,Pinot Noir,69
-27,Pizza Margherita,Champagne Blend,66
-27,Pizza Margherita,Glera,66
-27,Pizza Margherita,Sparkling Blend,66
-27,Pizza Margherita,Gamay,62
-27,Pizza Margherita,Chardonnay,60
-27,Pizza Margherita,Grenache,57
-27,Pizza Margherita,Merlot,56
-27,Pizza Margherita,Syrah,56
-27,Pizza Margherita,Rosé,53
-27,Pizza Margherita,Riesling,52
-27,Pizza Margherita,Malbec,40
-27,Pizza Margherita,Zinfandel,38
-27,Pizza Margherita,Port,36
-27,Pizza Margherita,Gewürztraminer,25
-27,Pizza Margherita,Moscato,17
+27,Pizza Margherita,Chardonnay,44
+27,Pizza Margherita,Barbera,41
+27,Pizza Margherita,Albariño,37
+27,Pizza Margherita,Chenin Blanc,37
+27,Pizza Margherita,Grüner Veltliner,37
+27,Pizza Margherita,Pinot Grigio,37
+27,Pizza Margherita,Sauvignon Blanc,37
+27,Pizza Margherita,Cabernet Sauvignon,36
+27,Pizza Margherita,Nebbiolo,36
+27,Pizza Margherita,Sangiovese,36
+27,Pizza Margherita,Tempranillo,36
+27,Pizza Margherita,Champagne Blend,35
+27,Pizza Margherita,Glera,35
+27,Pizza Margherita,Pinot Noir,35
+27,Pizza Margherita,Sparkling Blend,35
+27,Pizza Margherita,Gamay,31
+27,Pizza Margherita,Rosé,30
+27,Pizza Margherita,Grenache,29
+27,Pizza Margherita,Merlot,28
+27,Pizza Margherita,Syrah,28
+27,Pizza Margherita,Riesling,27
+27,Pizza Margherita,Gewürztraminer,24
+27,Pizza Margherita,Malbec,21
+27,Pizza Margherita,Zinfandel,19
+27,Pizza Margherita,Port,18
+27,Pizza Margherita,Moscato,9
 28,Roast chicken,Barbera,83
 28,Roast chicken,Chardonnay,62
 28,Roast chicken,Pinot Noir,62
@@ -883,58 +883,58 @@ dish_id,dish,wine_type,score
 34,Stir-fried tofu with vegetables,Port,1
 34,Stir-fried tofu with vegetables,Syrah,1
 34,Stir-fried tofu with vegetables,Zinfandel,1
-35,Cheese fondue,Chardonnay,29
-35,Cheese fondue,Gewürztraminer,22
-35,Cheese fondue,Barbera,8
-35,Cheese fondue,Rosé,8
-35,Cheese fondue,Albariño,5
-35,Cheese fondue,Chenin Blanc,5
-35,Cheese fondue,Grüner Veltliner,5
-35,Cheese fondue,Pinot Grigio,5
-35,Cheese fondue,Sauvignon Blanc,5
-35,Cheese fondue,Champagne Blend,4
-35,Cheese fondue,Glera,4
-35,Cheese fondue,Sparkling Blend,4
-35,Cheese fondue,Malbec,3
-35,Cheese fondue,Grenache,2
-35,Cheese fondue,Pinot Noir,2
-35,Cheese fondue,Riesling,2
-35,Cheese fondue,Cabernet Sauvignon,1
-35,Cheese fondue,Gamay,1
-35,Cheese fondue,Merlot,1
-35,Cheese fondue,Moscato,1
-35,Cheese fondue,Nebbiolo,1
-35,Cheese fondue,Port,1
-35,Cheese fondue,Sangiovese,1
-35,Cheese fondue,Syrah,1
-35,Cheese fondue,Tempranillo,1
-35,Cheese fondue,Zinfandel,1
-36,Wiener schnitzel,Chardonnay,62
-36,Wiener schnitzel,Gewürztraminer,53
-36,Wiener schnitzel,Barbera,50
-36,Wiener schnitzel,Albariño,48
-36,Wiener schnitzel,Chenin Blanc,48
-36,Wiener schnitzel,Grüner Veltliner,48
-36,Wiener schnitzel,Pinot Grigio,48
-36,Wiener schnitzel,Sauvignon Blanc,48
-36,Wiener schnitzel,Rosé,45
-36,Wiener schnitzel,Champagne Blend,44
-36,Wiener schnitzel,Glera,44
-36,Wiener schnitzel,Sparkling Blend,44
-36,Wiener schnitzel,Riesling,41
-36,Wiener schnitzel,Grenache,40
-36,Wiener schnitzel,Malbec,38
-36,Wiener schnitzel,Cabernet Sauvignon,36
-36,Wiener schnitzel,Nebbiolo,36
-36,Wiener schnitzel,Sangiovese,36
-36,Wiener schnitzel,Tempranillo,36
-36,Wiener schnitzel,Pinot Noir,34
+35,Cheese fondue,Chardonnay,44
+35,Cheese fondue,Barbera,41
+35,Cheese fondue,Albariño,37
+35,Cheese fondue,Chenin Blanc,37
+35,Cheese fondue,Grüner Veltliner,37
+35,Cheese fondue,Pinot Grigio,37
+35,Cheese fondue,Sauvignon Blanc,37
+35,Cheese fondue,Cabernet Sauvignon,36
+35,Cheese fondue,Nebbiolo,36
+35,Cheese fondue,Sangiovese,36
+35,Cheese fondue,Tempranillo,36
+35,Cheese fondue,Champagne Blend,35
+35,Cheese fondue,Glera,35
+35,Cheese fondue,Pinot Noir,35
+35,Cheese fondue,Sparkling Blend,35
+35,Cheese fondue,Gamay,31
+35,Cheese fondue,Rosé,30
+35,Cheese fondue,Grenache,29
+35,Cheese fondue,Merlot,28
+35,Cheese fondue,Syrah,28
+35,Cheese fondue,Riesling,27
+35,Cheese fondue,Gewürztraminer,24
+35,Cheese fondue,Malbec,21
+35,Cheese fondue,Zinfandel,19
+35,Cheese fondue,Port,18
+35,Cheese fondue,Moscato,9
+36,Wiener schnitzel,Barbera,79
+36,Wiener schnitzel,Albariño,65
+36,Wiener schnitzel,Chenin Blanc,65
+36,Wiener schnitzel,Grüner Veltliner,65
+36,Wiener schnitzel,Pinot Grigio,65
+36,Wiener schnitzel,Pinot Noir,65
+36,Wiener schnitzel,Sauvignon Blanc,65
+36,Wiener schnitzel,Champagne Blend,61
+36,Wiener schnitzel,Chardonnay,61
+36,Wiener schnitzel,Glera,61
+36,Wiener schnitzel,Sparkling Blend,61
+36,Wiener schnitzel,Cabernet Sauvignon,49
+36,Wiener schnitzel,Gamay,49
+36,Wiener schnitzel,Nebbiolo,49
+36,Wiener schnitzel,Sangiovese,49
+36,Wiener schnitzel,Tempranillo,49
+36,Wiener schnitzel,Grenache,44
+36,Wiener schnitzel,Rosé,44
 36,Wiener schnitzel,Merlot,33
 36,Wiener schnitzel,Syrah,33
-36,Wiener schnitzel,Zinfandel,31
-36,Wiener schnitzel,Moscato,29
-36,Wiener schnitzel,Port,25
-36,Wiener schnitzel,Gamay,21
+36,Wiener schnitzel,Riesling,28
+36,Wiener schnitzel,Malbec,27
+36,Wiener schnitzel,Zinfandel,21
+36,Wiener schnitzel,Port,18
+36,Wiener schnitzel,Gewürztraminer,13
+36,Wiener schnitzel,Moscato,8
 37,Paella,Albariño,65
 37,Paella,Champagne Blend,65
 37,Paella,Chenin Blanc,65
@@ -1169,32 +1169,32 @@ dish_id,dish,wine_type,score
 45,Zürcher Geschnetzeltes,Syrah,1
 45,Zürcher Geschnetzeltes,Tempranillo,1
 45,Zürcher Geschnetzeltes,Zinfandel,1
-46,Raclette,Chardonnay,29
-46,Raclette,Gewürztraminer,22
-46,Raclette,Barbera,8
-46,Raclette,Rosé,8
-46,Raclette,Albariño,5
-46,Raclette,Chenin Blanc,5
-46,Raclette,Grüner Veltliner,5
-46,Raclette,Pinot Grigio,5
-46,Raclette,Sauvignon Blanc,5
-46,Raclette,Champagne Blend,4
-46,Raclette,Glera,4
-46,Raclette,Sparkling Blend,4
-46,Raclette,Malbec,3
-46,Raclette,Grenache,2
-46,Raclette,Pinot Noir,2
-46,Raclette,Riesling,2
-46,Raclette,Cabernet Sauvignon,1
-46,Raclette,Gamay,1
-46,Raclette,Merlot,1
-46,Raclette,Moscato,1
-46,Raclette,Nebbiolo,1
-46,Raclette,Port,1
-46,Raclette,Sangiovese,1
-46,Raclette,Syrah,1
-46,Raclette,Tempranillo,1
-46,Raclette,Zinfandel,1
+46,Raclette,Chardonnay,44
+46,Raclette,Barbera,41
+46,Raclette,Albariño,37
+46,Raclette,Chenin Blanc,37
+46,Raclette,Grüner Veltliner,37
+46,Raclette,Pinot Grigio,37
+46,Raclette,Sauvignon Blanc,37
+46,Raclette,Cabernet Sauvignon,36
+46,Raclette,Nebbiolo,36
+46,Raclette,Sangiovese,36
+46,Raclette,Tempranillo,36
+46,Raclette,Champagne Blend,35
+46,Raclette,Glera,35
+46,Raclette,Pinot Noir,35
+46,Raclette,Sparkling Blend,35
+46,Raclette,Gamay,31
+46,Raclette,Rosé,30
+46,Raclette,Grenache,29
+46,Raclette,Merlot,28
+46,Raclette,Syrah,28
+46,Raclette,Riesling,27
+46,Raclette,Gewürztraminer,24
+46,Raclette,Malbec,21
+46,Raclette,Zinfandel,19
+46,Raclette,Port,18
+46,Raclette,Moscato,9
 47,Moules-frites,Albariño,65
 47,Moules-frites,Champagne Blend,65
 47,Moules-frites,Chenin Blanc,65

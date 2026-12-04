@@ -593,7 +593,12 @@ Claude Code desktop app.
   - `ml/make_charts.py`: confusion matrix, benchmark and feature weights (`ml/charts/`).
   - `ml/RESULTS.md`: summary of all results, limitations and questions for the professor.
   - Found and fixed a bug in its own earlier work: notes with commas had broken `ml/wine_features.csv`.
-- **What we checked / changed:** `ml/dish_categories.csv` is not checked yet. [...]
+- **What we checked / changed:** we went through all 60 dish categories together (first the 14
+  uncertain ones, then the rest). Rule: Kaggle category if Kaggle has the dish, otherwise the main
+  ingredient, a second category only for a strong sauce; decided by the dish, not by the benchmark.
+  Changed: Cheese fondue and Raclette + Acidic, Wiener schnitzel Poultry + Acidic (was Pork),
+  Pizza Margherita + Creamy. Benchmark after the check: 20.0 % of the sommelier wines in the top 3
+  (random 11.5 %). [...]
 
 ---
 

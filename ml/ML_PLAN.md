@@ -42,7 +42,7 @@ Stand: 26.11.2026. Diese Datei gehört in den Ordner `ml/` des Repos `ProjectCS1
 - Grund für das Kombinations-Feature: Logistic Regression ist linear und kann Wechselwirkungen (Tannin passt zu Red Meat, nicht zu Seafood) sonst nicht lernen.
 
 ## Schritte
-Stand 04.12.2026: Schritte 1–6 und 8 sind umgesetzt, Ergebnisse in `ml/RESULTS.md`. Offen: Prüfung von `dish_categories.csv` (14 Gerichte mit CHECK) und Schritt 7 (Einbau, Julia und Victoria).
+Stand 04.12.2026: Schritte 1–6 und 8 sind umgesetzt, Ergebnisse in `ml/RESULTS.md`. `dish_categories.csv` ist gemeinsam geprüft. Offen: Schritt 7 (Einbau, Julia und Victoria).
 
 1. Daten verstehen: `ml/01_explore_data.py`
 2. Features mit KI erstellen und prüfen: `ml/wine_features.csv` (Säure, Tannin, Süsse, Körper pro Weinsorte) und `ml/dish_categories.csv` (Food-Kategorie für jedes der 60 Gerichte)

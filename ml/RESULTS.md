@@ -21,7 +21,7 @@ python3 ml/make_charts.py       # Schritt 8: Grafiken -> ml/charts/
 
 ## 2. Features
 - **Wein** (`wine_features.csv`, 33 Sorten): body, acidity, tannin, sweetness (je 1–3), sparkling (0/1), red (0/1). Die KI hat die Werte vorgeschlagen, sie wurden mit **Wine Folly** überprüft. 28 Werte bei 21 Weinen mussten korrigiert werden (Details in `AI_USE_LOG.md`, Entry 34).
-- **Gericht** (`dish_categories.csv`): 1–2 der 8 Food-Kategorien pro Gericht (Variante B, Score = Durchschnitt). Wo Kaggle das Gericht kennt, wurde die Kaggle-Kategorie übernommen. **⚠️ Diese Zuordnung ist ein KI-Vorschlag und noch nicht geprüft** (14 Gerichte sind mit CHECK markiert).
+- **Gericht** (`dish_categories.csv`): 1–2 der 8 Food-Kategorien pro Gericht (Variante B, Score = Durchschnitt). Wo Kaggle das Gericht kennt, wurde die Kaggle-Kategorie übernommen. Die KI hat die Zuordnung vorgeschlagen, wir haben sie gemeinsam geprüft. Geändert wurden 4 Gerichte: Fondue und Raclette + Acidic, Wiener Schnitzel Poultry + Acidic statt Pork, Pizza + Creamy.
 - **Warum Geschmacks-features statt Weinnamen?** 4 unserer 26 Weine (Glera, Moscato, Pinot Grigio, Sparkling Blend) kommen in Kaggle nicht vor. Über die Geschmacks-features kann das Modell sie trotzdem bewerten (generalization).
 - **Warum Kombinations-features (Geschmack × Food-Kategorie)?** Logistic Regression ist linear. Ohne Kombination kann sie nicht lernen, dass Tannin zu Red Meat passt, aber nicht zu Seafood.
 
@@ -45,29 +45,29 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 |---|---|---|---|---|
 | Zufall (berechnet) | 11.5 % | 31.9 % | 13.5 | 13.5 |
 | Weinname + Food-Kategorie | 5.0 % | 10.0 % | 13.7 | 13.5 |
-| Weinname × Food-Kategorie | 17.2 % | 43.3 % | 11.1 | 15.1 |
-| **Geschmack × Food-Kategorie (final)** | **20.6 %** | **48.3 %** | **10.1** | **9.1** |
+| Weinname × Food-Kategorie | 17.8 % | 45.0 % | 11.0 | 15.5 |
+| **Geschmack × Food-Kategorie (final)** | **20.0 %** | **46.7 %** | 10.3 | **9.1** |
 | final, nur 1 Kategorie pro Gericht (Variante A) | 17.8 % | 46.7 % | 10.2 | 9.3 |
-| final, trainiert **mit** den Platzhalter-Zeilen | 24.4 % | 55.0 % | 10.7 | 13.4 |
+| final, trainiert **mit** den Platzhalter-Zeilen | 23.9 % | 53.3 % | 10.8 | 13.2 |
 
 → `charts/benchmark.png`
 
 **Interpretation:**
-- Das finale Modell trifft etwa **1.8-mal so oft wie Zufall**, ist aber weit von den Sommeliers entfernt.
-- Die **höchste Test-Accuracy ist nicht das beste Modell**: Weinname × Food-Kategorie hat 81.3 % Accuracy, ist im Benchmark aber schlechter und kann die 4 unbekannten Weine nicht bewerten (Ø Rang 15.1, schlechter als Zufall).
-- Variante B (2 Kategorien) ist besser als Variante A.
-- **Desserts: 0 von 30 Sommelier-Weinen in den Top 3** (Vorspeisen 13 von 54, Hauptgänge 24 von 96). Port und Moscato landen ganz unten.
-- Mit 60 Gerichten gibt es nur **16 verschiedene Ranglisten**, weil Gerichte mit denselben Kategorien identische Scores bekommen.
+- Das finale Modell trifft etwa **1.7-mal so oft wie Zufall**, ist aber weit von den Sommeliers entfernt.
+- Die **höchste Test-Accuracy ist nicht das beste Modell**: Weinname × Food-Kategorie hat 81.3 % Accuracy, ist im Benchmark aber schlechter und kann die 4 unbekannten Weine nicht bewerten (Ø Rang 15.5, schlechter als Zufall).
+- Variante B (2 Kategorien) hat mehr Top-3-Treffer als Variante A (20.0 % gegen 17.8 %), der Ø Rang ist praktisch gleich (10.3 gegen 10.2).
+- **Desserts: 0 von 30 Sommelier-Weinen in den Top 3** (Vorspeisen 13 von 54, Hauptgänge 23 von 96). Port und Moscato landen ganz unten.
+- Mit 60 Gerichten gibt es nur **17 verschiedene Ranglisten**, weil Gerichte mit denselben Kategorien identische Scores bekommen.
 
 ## 5. Grenzen (ehrlich)
 1. **Die Trainingsdaten sind synthetisch und die Regeln grob.** Bei «Acidic» bewertet der Generator alle Weine gleich (~65 % gut), ausser vier «säurearmen» (0 %). Darum empfiehlt das Modell zu Caprese Rotweine.
 2. **Dessert:** Nur 7 Weine haben Dessert-Zeilen. Port ist dort immer «nicht gut», obwohl Wine Folly und die Sommeliers das Gegenteil sagen. Für Moscato (leicht und süss) gibt es kein ähnliches Beispiel.
 3. Die **Food-Kategorien** sind grob, und 14 Gerichte passen schlecht in die 8 verbleibenden Kategorien (Käse, vegetarisch).
-4. **Der Benchmark ist klein** (180 Pairings). Unterschiede von wenigen Prozentpunkten sind wenige Treffer (z. B. 20.6 % = 37 Treffer, 24.4 % = 44 Treffer).
+4. **Der Benchmark ist klein** (180 Pairings). Unterschiede von wenigen Prozentpunkten sind wenige Treffer (z. B. 20.0 % = 36 Treffer, 23.9 % = 43 Treffer).
 5. Die **alten Regeln** der App kann man nicht mit dem Benchmark vergleichen: Sie verwenden die Sommelier-Tabelle direkt und hätten automatisch 100 %.
 
 ## 6. Fragen an den Professor
-1. **Platzhalter-Zeilen:** Mit ihnen ist der Benchmark bei «Top 3» besser (24.4 % gegen 20.6 %), aber der Ø Rang ist schlechter. Ist das Entfernen trotzdem richtig? Wie entscheidet man das bei so kleinen Unterschieden?
+1. **Platzhalter-Zeilen:** Mit ihnen ist der Benchmark bei «Top 3» besser (23.9 % gegen 20.0 %), aber der Ø Rang ist schlechter (10.8 gegen 10.3). Ist das Entfernen trotzdem richtig? Wie entscheidet man das bei so kleinen Unterschieden?
 2. **Dessert-Problem:** Dürfen wir die Trainingsdaten korrigieren oder ergänzen (z. B. Port + Dessert)? Oder ist das ein Eingriff in die Daten, den man vermeiden sollte?
 3. **Auswahl des Modells:** Ist es richtig, das finale Modell nach dem Benchmark zu wählen (Geschmack × Food) und nicht nach der Test-Accuracy (Weinname × Food)? Besteht dabei die Gefahr, auf den Benchmark zu «overfitten»?
 4. **Skala:** Ist es in Ordnung, die features 1–3 als Zahlen zu behandeln (ordinal als numerisch)?
@@ -78,7 +78,7 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 |---|---|
 | `01_explore_data.py` | Schritt 1: Daten verstehen |
 | `wine_features.csv` | Geschmacks-features der 33 Weine, mit Quelle pro Wein |
-| `dish_categories.csv` | Food-Kategorien der 60 Gerichte (⚠️ noch nicht geprüft) |
+| `dish_categories.csv` | Food-Kategorien der 60 Gerichte (gemeinsam geprüft) |
 | `train_model.py` | Label, Split, Vergleich von 3 Feature-Sets, speichert `pairing_model.joblib` |
 | `benchmark.py` | Vergleich mit Sommeliers und Zufall, speichert `ml_scores.csv` und `benchmark_results.csv` |
 | `make_charts.py` | 3 Grafiken in `charts/` |
