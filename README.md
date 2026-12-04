@@ -327,8 +327,8 @@ Run them from the repository folder, e.g. `python3 ml/train_model.py` (`make_cha
 the sidebar (off by default) shows our development version, where every match score comes from
 the model. `predict_match_score()` checks the switch, so all pages use the model at once:
 - the app only **reads** `ml/ml_scores.csv`; it does not train anything
-- the scores are **rescaled per dish** (best wine = 100), so the colours and words of the match
-  bar still fit (the raw probabilities only go up to 83)
+- the bar shows the model's real score (probability × 100, up to 83) with **its own limits**:
+  Perfect match from 70, Great 55, Good 40, Fair 25, Weak 10 (our rules: 90, 80, 70, 55, 40)
 - **desserts** keep the sommelier table, because the training data is wrong for desserts
 - if several wines have exactly the same score, the wine of our sommelier table comes first
   (not simply the first in the alphabet)

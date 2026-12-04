@@ -871,8 +871,9 @@ Claude Code desktop app.
 - **What the AI did:** in `streamlit_app.py` it added the sidebar switch "Beta: machine learning
   score" (off by default) and the functions `ml_beta_is_on()`, `get_ml_dish_id()`,
   `predict_ml_match_score()` and `get_ml_why_text()`. `predict_match_score()` checks the switch,
-  so every page uses the model when it is on. Scores are read from `ml/ml_scores.csv` and rescaled
-  per dish (best wine = 100); desserts keep the sommelier table; equal scores are sorted by the
+  so every page uses the model when it is on. Scores are read from `ml/ml_scores.csv` and shown as they
+  are (probability x 100) with their own limits for the colours and words of the match bar (Perfect
+  from 70, Great 55, Good 40, Fair 25, Weak 10); desserts keep the sommelier table; equal scores are sorted by the
   sommelier table; MealDB dishes use `similar_dish_id`. Tested all pages with and without the switch.
 - **What we checked / changed:** [...]
 
