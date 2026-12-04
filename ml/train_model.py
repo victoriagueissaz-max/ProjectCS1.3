@@ -55,7 +55,7 @@ FEATURE_SETS = {
     'taste_x_food': 'taste features + food category + taste feature x food category',
 }
 
-# the feature set of our final model (chosen after comparing - see the README in ml/)
+# the feature set of our final model (chosen after comparing - see ml/RESULTS.md)
 FINAL_FEATURE_SET = 'taste_x_food'
 
 
