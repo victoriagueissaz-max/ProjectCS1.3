@@ -34,8 +34,8 @@ def train_on_training_set(data, feature_set, all_wine_types):
 def score_all_dishes(model, feature_set, all_wine_types, use_second_category=True):
     """Return a table with the match score (1-100) of every dish x every wine of our app.
 
-    use_second_category=False -> variant A: only category_1 of the dish
-    use_second_category=True  -> variant B: average of the predictions for category_1 and category_2
+    use_second_category=False -> 1 category per dish: only category_1
+    use_second_category=True  -> 2 categories per dish: average of the predictions for category_1 and category_2
     """
     wines = load_wine_features()
     app_wines = wines[wines['in_app'] == 'yes']
@@ -122,7 +122,7 @@ def main():
     print(f"{'':<58}{'':>8}{'with hit':>11}{'(1-26)':>9}{'top 3':>10}{'avg rank':>10}")
     print_results('Random guessing', random_guessing())
 
-    # 1. the three feature sets (variant B: up to two food categories per dish)
+    # 1. the three feature sets (up to 2 food categories per dish)
     all_results = {'random': random_guessing()}
     final_scores = None
     for feature_set, description in FEATURE_SETS.items():
@@ -135,11 +135,11 @@ def main():
             final_model = model
             final_scores = scores
 
-    # 2. variant A instead of B: only one food category per dish
+    # 2. the final model with only 1 food category per dish
     scores_a = score_all_dishes(final_model, FINAL_FEATURE_SET, all_wine_types,
                                 use_second_category=False)
-    all_results['variant_a'] = compare_with_sommeliers(scores_a)
-    print_results('final model, variant A (only 1 food category per dish)', all_results['variant_a'])
+    all_results['one_category'] = compare_with_sommeliers(scores_a)
+    print_results('final model, only 1 food category per dish', all_results['one_category'])
 
     # 3. trained WITH the artificial rows (to check that removing them was right)
     with_artificial = load_training_data(remove_artificial_rows=False)

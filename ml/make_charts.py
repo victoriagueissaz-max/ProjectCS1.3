@@ -66,7 +66,7 @@ def chart_benchmark():
         'names': 'Wine name + food category',
         'names_x_food': 'Wine name x food category',
         'taste_x_food': 'Taste x food category (final model)',
-        'variant_a': 'Final model, only 1 category per dish',
+        'one_category': 'Final model, only 1 category per dish',
         'with_artificial_rows': 'Final model, trained with artificial rows',
     }
     values = results.loc[list(names), 'sommelier wines in top 3'] * 100

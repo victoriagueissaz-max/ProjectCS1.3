@@ -21,7 +21,7 @@ python3 ml/make_charts.py       # Schritt 8: Grafiken -> ml/charts/
 
 ## 2. Features
 - **Wein** (`wine_features.csv`, 33 Sorten): body, acidity, tannin, sweetness (je 1–3), sparkling (0/1), red (0/1). Die KI hat die Werte vorgeschlagen, sie wurden mit **Wine Folly** überprüft. 28 Werte bei 21 Weinen mussten korrigiert werden (Details in `AI_USE_LOG.md`, Entry 34).
-- **Gericht** (`dish_categories.csv`): 1–2 der 8 Food-Kategorien pro Gericht (Variante B, Score = Durchschnitt). Wo Kaggle das Gericht kennt, wurde die Kaggle-Kategorie übernommen. Die KI hat die Zuordnung vorgeschlagen, wir haben sie gemeinsam geprüft. Geändert wurden 4 Gerichte: Fondue und Raclette + Acidic, Wiener Schnitzel Poultry + Acidic statt Pork, Pizza + Creamy.
+- **Gericht** (`dish_categories.csv`): 1–2 der 8 Food-Kategorien pro Gericht (bei 2 Kategorien ist der Score der Durchschnitt). Wo Kaggle das Gericht kennt, wurde die Kaggle-Kategorie übernommen. Die KI hat die Zuordnung vorgeschlagen, wir haben sie gemeinsam geprüft. Geändert wurden 4 Gerichte: Fondue und Raclette + Acidic, Wiener Schnitzel Poultry + Acidic statt Pork, Pizza + Creamy.
 - **Warum Geschmacks-features statt Weinnamen?** 4 unserer 26 Weine (Glera, Moscato, Pinot Grigio, Sparkling Blend) kommen in Kaggle nicht vor. Über die Geschmacks-features kann das Modell sie trotzdem bewerten (generalization).
 - **Warum Kombinations-features (Geschmack × Food-Kategorie)?** Logistic Regression ist linear. Ohne Kombination kann sie nicht lernen, dass Tannin zu Red Meat passt, aber nicht zu Seafood.
 
@@ -47,7 +47,7 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 | Weinname + Food-Kategorie | 5.0 % | 10.0 % | 13.7 | 13.5 |
 | Weinname × Food-Kategorie | 17.8 % | 45.0 % | 11.0 | 15.5 |
 | **Geschmack × Food-Kategorie (final)** | **20.0 %** | **46.7 %** | 10.3 | **9.1** |
-| final, nur 1 Kategorie pro Gericht (Variante A) | 17.8 % | 46.7 % | 10.2 | 9.3 |
+| final, nur 1 Kategorie pro Gericht | 17.8 % | 46.7 % | 10.2 | 9.3 |
 | final, trainiert **mit** den Platzhalter-Zeilen | 23.9 % | 53.3 % | 10.8 | 13.2 |
 
 → `charts/benchmark.png`
@@ -55,7 +55,7 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 **Interpretation:**
 - Das finale Modell trifft etwa **1.7-mal so oft wie Zufall**, ist aber weit von den Sommeliers entfernt.
 - Die **höchste Test-Accuracy ist nicht das beste Modell**: Weinname × Food-Kategorie hat 81.3 % Accuracy, ist im Benchmark aber schlechter und kann die 4 unbekannten Weine nicht bewerten (Ø Rang 15.5, schlechter als Zufall).
-- Variante B (2 Kategorien) hat mehr Top-3-Treffer als Variante A (20.0 % gegen 17.8 %), der Ø Rang ist praktisch gleich (10.3 gegen 10.2).
+- 2 Kategorien pro Gericht ergeben mehr Top-3-Treffer als 1 Kategorie (20.0 % gegen 17.8 %), der Ø Rang ist praktisch gleich (10.3 gegen 10.2).
 - **Desserts: 0 von 30 Sommelier-Weinen in den Top 3** (Vorspeisen 13 von 54, Hauptgänge 23 von 96). Port und Moscato landen ganz unten.
 - Mit 60 Gerichten gibt es nur **17 verschiedene Ranglisten**, weil Gerichte mit denselben Kategorien identische Scores bekommen.
 

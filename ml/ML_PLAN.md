@@ -47,7 +47,7 @@ Stand 04.12.2026: Schritte 1–6 und 8 sind umgesetzt, Ergebnisse in `ml/RESULTS
 1. Daten verstehen: `ml/01_explore_data.py`
 2. Features mit KI erstellen und prüfen: `ml/wine_features.csv` (Säure, Tannin, Süsse, Körper pro Weinsorte) und `ml/dish_categories.csv` (Food-Kategorie für jedes der 60 Gerichte)
    - Befund 27.11. (`01_explore_data.py`, Abschnitt 3): Nach der Bereinigung bleiben nur 8 Food-Kategorien (Acidic, Red Meat, Seafood, Dessert, Creamy, Poultry, Pork, Spicy). Spicy hat nur 98 Zeilen. Cheese, Vegetarian, Salty Snack und Smoky BBQ fehlen ganz. Die Gerichte dürfen nur diesen 8 Kategorien zugeordnet werden.
-   - Entscheid 27.11.: Variante B, also bis zu zwei Food-Kategorien pro Gericht; der Score ist der Durchschnitt beider Vorhersagen. Grund: Mit nur einer Kategorie hätten alle Gerichte einer Kategorie identische Scores. In Schritt 5 vergleichen wir B mit A (eine Kategorie).
+   - Entscheid 27.11.: bis zu 2 Food-Kategorien pro Gericht; der Score ist der Durchschnitt beider Vorhersagen. Grund: Mit nur einer Kategorie hätten alle Gerichte einer Kategorie identische Scores. In Schritt 5 vergleichen wir das mit 1 Kategorie pro Gericht.
 3. Label festlegen (4–5 = gut)
 4. Trainieren mit Train/Test-Split, Kennzahlen (Accuracy, Confusion Matrix, Vergleich mit Baseline)
 5. Benchmark gegen Sommeliers: wie oft ist der Sommelier-Wein in den Top 3 des Modells? Vergleich mit den alten Regeln und mit Zufall
