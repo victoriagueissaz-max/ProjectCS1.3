@@ -8,7 +8,7 @@
    **3 best real wines** with a match bar from 1 to 100, where they come from, how they taste and
    why they match. You can also check a bottle you already have.
 2. **I already have a wine** – type the name, year and producer of your wine, tell us what you
-   cannot eat and what you feel like, and get a ranked list of up to 50 dishes. Click a dish to see
+   cannot eat and what you feel like, and get a ranked list of up to 10 dishes. Click a dish to see
    why it matches, the recipe and the grocery list, and save it.
 3. **Effortless evening** – answer four questions (occasion, guests, budget, food wishes) and get one
    dish with the best wine, the recipe and the number of bottles. Don't like it? *Generate again.*
@@ -31,11 +31,14 @@ Group project for *Fundamentals and Methods of Computer Science*, HSG, autumn 20
    streamlit run streamlit_app.py
    ```
    The app opens in your browser at http://localhost:8501.
-   The first start takes about 30 seconds, because the app builds its database
-   (`wine_dine.db`) from the files in `data` (it needs internet for the dish photos).
+   The first start takes a few seconds, because the app builds its database
+   (`wine_dine.db`) from the files in `data`. The dish photos are not part of the database:
+   they are loaded live from Unsplash (see *Dish photos* below; without a key the app works
+   without our own photos).
 
 **Online** (Streamlit Community Cloud): share.streamlit.io → Create app → choose this GitHub
 repository, branch `main`, main file `streamlit_app.py` → Deploy.
+For the photos, add the Unsplash key under the app's **Settings → Secrets** (see *Dish photos* below).
 
 ---
 
@@ -46,6 +49,7 @@ repository, branch `main`, main file `streamlit_app.py` → Deploy.
 | `streamlit_app.py` | The whole web application (Streamlit) – it also builds the database the first time it starts |
 | `wine_dine.db` | The SQLite database the app reads from (built automatically, not uploaded to GitHub) |
 | `.streamlit/config.toml` | Colours and fonts of the app (the "theme") |
+| `.streamlit/secrets.toml` | Our Unsplash Access Key – **only on our laptops, never on GitHub** (it is in `.gitignore`) |
 | `data/winemag-data-130k-v2.csv.zip` | Wine reviews (source: Kaggle), zipped so it fits on GitHub |
 | `data/wine_food_pairings.csv` | Wine and food pairing scores (source: Kaggle) |
 | `data/dishes.csv` | Our 60 dishes with allergens, calories, protein, recipe and grocery list (our own table) |
@@ -77,7 +81,7 @@ Both are set in `.streamlit/config.toml`:
 | # | Requirement | How Wine & Dine does it |
 |---|-------------|-------------------------|
 | 1 | Clear problem | "Which wine goes with my dinner – and which dinner goes with my wine?" |
-| 2 | Data from an API / database | **Database:** all data comes from the SQLite database `wine_dine.db` (≈70,000 real wines, 60 dishes, 180 pairings), read with SQL (`SELECT`, `JOIN`, `GROUP BY`, `LIKE`) and written with `INSERT` / `DELETE` (saved pairings). **API:** the app gets the dish photos from the **Wikipedia API** when it builds its database |
+| 2 | Data from an API / database | **Database:** all data comes from the SQLite database `wine_dine.db` (≈70,000 real wines, 60 dishes, 180 pairings), read with SQL (`SELECT`, `JOIN`, `GROUP BY`, `LIKE`) and written with `INSERT` / `DELETE` (saved pairings). **APIs:** the app asks the **Unsplash API** for a dish photo at the moment the dish is shown, and **TheMealDB API** for dishes that are not in our list |
 | 3 | Data visualization | The **match bars** (1–100, from dark green to orange) and "Where does the best wine come from?" (% of top wines per country) |
 | 4 | User interaction | Search bar with suggestions, wine search by name, year and producer, "In the mood for" buttons, pop-up window with recipe, four-question planner with "Generate again", saving and removing pairings, a profile with dietary restrictions (diet, allergies) that filters every page |
 | 5 | Machine learning | **"Your next meal" on My profile** (scikit-learn, content-based recommendation): the ingredients of the 60 dishes and the tasting notes of all 70,000 wines are turned into numbers with **TF-IDF**. The user's taste is the average of their saved pairings; **cosine similarity** finds the five most similar dishes (within the dietary preferences) and, for each of their three best grapes, the bottle whose tasting note is closest to the saved wines. The match score `predict_match_score()` still uses simple rules |
@@ -89,7 +93,8 @@ Both are set in `.streamlit/config.toml`:
 
 ```
 dishes (dish_id, dish, course, diet, cooking_time, calories, protein, allergens,
-        occasion, wiki_page, ingredients, recipe, image_url)
+        occasion, wiki_page, ingredients, recipe)
+        (older databases still have a column image_url - it is no longer used)
    │ 1
    │ n
 pairings (dish_id, wine_type, score, why)
@@ -103,6 +108,11 @@ wines (title, variety, country, province, winery, points, price, description)
 
 favorites (saved_id, dish_id, wine_type, wine_name, price, score, saved_on)  – filled by the users
 profile (profile_id, diet, allergies, avoid, goals)                          – the user's dietary restrictions (avoid and goals are no longer used)
+mealdb_dishes (dish_id, ... same columns as dishes ..., source, category,
+               area, similar_dish, similar_dish_id, servings)                – TheMealDB dishes the user saved
+                                                                             (image_url = their TheMealDB photo)
+photo_cache (dish_id, search_text, image_url, photographer, photographer_url,
+             photo_url, download_location, saved_on)                         – the Unsplash photo of every dish already shown
 kaggle_pairings (wine_type, food_item, ...)                                  – cleaned Kaggle data, for the ML model
 ```
 
@@ -120,11 +130,110 @@ kaggle_pairings (wine_type, food_item, ...)                                  –
   almost the same for every wine. That is why we **do not use it for the recommendations**.
   We keep the ≈10,600 rows that give a real reason in the table `kaggle_pairings` for the
   machine learning part.
-- **Dish photos** – from the **Wikipedia API** (Wikimedia Commons, free licences). The app shows
-  "Photos: Wikipedia" as the source.
+- **Dish photos** – from the **[Unsplash API](https://unsplash.com/documentation)**, loaded live
+  while the app runs; for TheMealDB dishes the photo of TheMealDB if Unsplash has none. Under every
+  photo the app shows its credit ("Photo by … on Unsplash" or "Photo: TheMealDB"), see below.
 - **Our own tables** (`dishes.csv`, `pairings.csv`, `wine_styles.csv`) – drafted with AI based on
   common wine pairing rules and checked by our team (see `AI_USE_LOG.md`, entries 4 and 6).
   Calories and protein are rough estimates per portion.
+- **Other dishes** – from the free **[TheMealDB API](https://www.themealdb.com/api.php)** (test key "1"),
+  only as a fallback, see below.
+
+---
+
+## TheMealDB fallback
+
+On the page **"I know what I'm cooking"** users can type any dish, not only our 60:
+
+1. If the text is one of our dishes (upper/lower case does not matter), everything works as before.
+2. Otherwise the app asks TheMealDB (`search_mealdb()`). The first result is turned into a dish with
+   the same fields as ours (`mealdb_to_dish()`): photo, ingredients, recipe steps, course and diet
+   (from the category, or guessed from the ingredients) and guessed allergens.
+3. **The wines are chosen like for our most similar dish** (`find_similar_own_dish()`: same course and
+   diet, then the most similar name and ingredients with TF-IDF). The page shows
+   "Recipe from TheMealDB · wines chosen like for our …". We do **not** use `kaggle_pairings` for this.
+4. If MealDB does not know the dish either, the app shows our closest dish (as before).
+
+A MealDB dish works like our own dishes:
+
+- **Save this pairing:** the dish is first stored in the table `mealdb_dishes` (its own `dish_id` =
+  100000 + the MealDB id, so it never clashes with our dishes), then the favorite is saved as usual.
+  *My favorites* shows the MealDB dish with its own name, photo, recipe and grocery list. The
+  recommendations still only suggest our 60 dishes; a saved MealDB dish counts like its similar own
+  dish for the user's taste (`similar_dish_id`).
+- **The wines:** for a whole cut of meat (e.g. Beef Wellington) the similar dish is our dish with the same
+  meat and a doneness choice (e.g. Grilled steak). `wine_dish()` gives the scoring functions a copy of the
+  dish with the id of our similar dish, so `predict_match_score()`, `get_top_wines_for_dish()`, `get_why_text()` and
+  `find_bottles()` are unchanged.
+- **Doneness of the meat:** `find_doneness_meat()` decides with the same rules as for our own dishes
+  (only whole cuts of beef, lamb, veal or duck; no braised meat, pies, stir-fries or breaded meat;
+  no chicken or pork; burgers and meatballs always well done). The same buttons and core temperature
+  are shown above the recipe steps.
+- **Servings:** the recipe shows "(serves N)" if the MealDB instructions say it (e.g. "serves 4"),
+  otherwise "(servings not given)".
+- **Warnings:** the app warns if the dish does not fit the diet or the allergies of the profile.
+  The diet and the allergens are only guessed from the ingredient names.
+
+Successful MealDB answers are cached for 24 hours; failed requests are not cached, and without internet
+the app simply works without MealDB.
+
+---
+
+## Dish photos: Unsplash, loaded live
+
+**Why live?** Before, the app asked Wikipedia for all photos once, when it built its database, so
+the API was not really used while the app runs. Now the app asks the **Unsplash API** at the moment
+a dish is shown (`get_dish_photo()`, used by every page through `show_dish_photo()`):
+
+1. **`photo_cache`** – if this dish already has a photo in the table `photo_cache` (found with the same
+   search text), the app uses it: no request. Our dishes use their `dish_id`, TheMealDB dishes their
+   100000+ id.
+2. **Unsplash** – otherwise `search_unsplash_photo()` searches `GET /search/photos` for
+   "<dish name> food" (or a better text from the dictionary `PHOTO_QUERIES`, e.g. "roasted rack of lamb")
+   and gets 10 landscape photos in one request. It takes the photo whose description (and tags) contain
+   the most important words of the dish name and search text (`choose_best_photo()`; words like "food",
+   "with", "and" do not count, "clams" counts like "clam"); if no photo has any of these words, the
+   first one. A photo that was found is stored in `photo_cache`, so the dish
+   never needs a request again. If a photo looks wrong, change its text in `PHOTO_QUERIES`: because the
+   search text is stored too, the app then asks Unsplash again for this dish.
+   If no search text finds a good photo, choose one photo yourself in the dictionary `PHOTO_IDS`
+   (`{dish name: photo id}`): the app then asks Unsplash live for exactly this photo
+   (`GET /photos/<id>`, same rules, the id is stored in `photo_cache` like a search text).
+   **How to find the id:** open the photo on unsplash.com; the id is the last part of its address,
+   after the last `-` (e.g. `https://unsplash.com/photos/a-plate-of-pasta-AbC123xYz` → `AbC123xYz`).
+   **Photos chosen the old way:** the search text is stored with a version in front (`v2:…`). A photo
+   stored without it was chosen with the old rule (always the first result). It is still shown, but
+   fetched again - only 3 such dishes per session, so the 50 requests per hour are not used up at once.
+   If this fails (e.g. rate limit), the old photo stays.
+3. **No answer** (no key, rate limit, nothing found, no internet) – TheMealDB dishes show their
+   TheMealDB photo ("Photo: TheMealDB"), our own dishes show no photo. Nothing is stored, so the app
+   tries again later.
+
+**The Unsplash rules we follow:**
+- The photo is shown directly from the address Unsplash gives us (`images.unsplash.com`, "hotlinking").
+- Under every photo: "Photo by *photographer* on Unsplash", both linked, with
+  `?utm_source=wine_and_dine&utm_medium=referral` on the links.
+- When a user saves a pairing, the app tells Unsplash that the photo was used (a request to the photo's
+  `download_location`). This runs in the background and never slows down or stops saving.
+- **Limit:** with a demo key Unsplash allows **50 requests per hour** (loading the photos themselves does
+  not count). Thanks to `photo_cache` every dish needs at most one request; that is also why
+  "I already have a wine" shows the best 10 dishes. Until all dishes are in `photo_cache`, some dishes
+  may have no photo for a while if the 50 requests of an hour are used up. After such a rate limit
+  (403) the app does not ask Unsplash again for 15 minutes in this session and uses the fallback.
+
+**How to get a key:** create a free account at [unsplash.com/developers](https://unsplash.com/developers),
+click *New Application*, accept the guidelines and copy the **Access Key** (not the Secret key).
+
+**How to add the key** – the key is secret and our repository is public, so it is **never** written
+into `streamlit_app.py` or any other file on GitHub:
+- **On your laptop:** create the file `.streamlit/secrets.toml` (next to `config.toml`) with this one line:
+  ```toml
+  UNSPLASH_ACCESS_KEY = "your-access-key"
+  ```
+  This file is in `.gitignore`, so git never uploads it.
+- **On Streamlit Community Cloud:** open the app → *Settings* → *Secrets*, paste the same line and save.
+
+Without a key the app works as before, only without Unsplash photos.
 
 ---
 
@@ -138,9 +247,8 @@ user clicks or changes something** (this is how Streamlit works). In order:
    are built from it, so the app finds its data no matter from where it is started.
    **Building the database (only the first time)** – if `wine_dine.db` does not exist yet,
    `build_database()` reads the five CSV files with `pd.read_csv`, cleans them (drops wines
-   without price, keeps only our grape varieties, removes unreliable Kaggle rows), asks the
-   Wikipedia API for a photo of every dish (with `requests.get`, 30 dishes per request) and saves
-   each table into `wine_dine.db` with `to_sql`. It also creates an empty `favorites` table.
+   without price, keeps only our grape varieties, removes unreliable Kaggle rows) and saves
+   each table into `wine_dine.db` with `to_sql` (the dish photos are loaded live, see *Dish photos*). It also creates an empty `favorites` table.
    Then the app connects to the database – like in the week 7 demo.
 2. **Data for every page** – the small tables (dishes, pairings, wine styles) are read once.
    Lists and dictionaries hold the options (allergies, budgets, occasions) and famous wine names
@@ -156,7 +264,10 @@ user clicks or changes something** (this is how Streamlit works). In order:
    - `search_wines` / `find_wine_type_in_text` – recognise the wine the user typed
    - `find_closest_dish` – the dish that fits a free text best (counts matching words)
    - `fits_allergies` / `fits_preferences` / `filter_dishes` – the filters of page 2 and 3
-   - `save_favorite` – adds a row to the `favorites` table (`INSERT`)
+   - `save_favorite` – adds a row to the `favorites` table (`INSERT`) and tells Unsplash that the
+     photo was used (`trigger_unsplash_download`)
+   - `get_dish_photo` / `show_dish_photo` – the photo of a dish (`photo_cache`, Unsplash or TheMealDB)
+     with its credit line
    - `show_recipe`, `show_wine_details`, `ask_for_wine`, `open_dish_window` – pieces of the pages
    - `get_top_wines_by_country` – the data for the chart
 5. **Sidebar** – the name of the app and the page selection.

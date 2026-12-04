@@ -541,7 +541,270 @@ Claude Code desktop app.
   line between them.
 - **What we checked / changed:** [...]
 
-## Entry 33 – ML step 1: exploring the Kaggle pairing dataset (AI-generated code)
+## Entry 33 – TheMealDB as a fallback on "I know what I'm cooking" (AI-generated code)
+
+- **Prompt (summary):** "Users can only find our 60 dishes. Add TheMealDB API (test key '1', as our
+  professor recommended) as a fallback, so users can type any dish. Our own dishes and our wine scoring
+  must keep working exactly as before. Do not use `kaggle_pairings` and do not change
+  `predict_match_score` (the ML teammate replaces it on the branch `ml-model`). Choose the wines like for
+  the most similar own dish. Also warn about the diet and the allergies of the profile, do not cache
+  failed requests, and find our own dishes no matter the upper/lower case."
+- **What the AI changed:**
+  - New: `fetch_mealdb()` (cached for 24 hours with `st.cache_data`; raises an error if the request
+    fails, so failures are not cached) and `search_mealdb()` (catches every error and returns `None`,
+    so the app never crashes without internet).
+  - New: `mealdb_to_dish()` turns a MealDB meal into a row with the same fields as our dishes table
+    (ingredients "measure ingredient", recipe steps from the lines of the instructions, course from the
+    MealDB category). `find_allergens()` guesses the allergens with a simple word list
+    (`ALLERGEN_WORDS`).
+  - New: `find_diet()`: Vegetarian/Vegan → vegetarian, Seafood → fish, Beef/Chicken/Lamb/Pork/Goat → meat;
+    for all other categories (Dessert, Pasta, Side, Starter, Breakfast, Miscellaneous) the ingredients
+    decide: a meat word (`MEAT_WORDS`) → meat, else a fish word (`FISH_WORDS`) → fish, else vegetarian.
+  - New: `contains_word_start()`: the words are only found at the start of a word ('egg' is not found in
+    'Parmigiano-Reggiano'), used for the allergens and the diet.
+  - New: `find_similar_own_dish()`: among our dishes with the same course and diet, the one with the
+    most similar name and ingredients (TF-IDF + cosine similarity, like `recommend_dishes()`).
+    The MealDB dish gets its `dish_id`, so `predict_match_score()`, `get_top_wines_for_dish()` and
+    `find_bottles()` work without any change.
+  - New: `find_own_dish_name()`: "caprese salad " still finds our "Caprese salad".
+  - `dish_facts()`: for a MealDB dish only course and diet (no cooking time, calories, protein).
+  - Page "I know what I'm cooking": own dish → as before; otherwise MealDB first, with the caption
+    "Recipe from TheMealDB · wines chosen like for our …"; if MealDB finds nothing → the closest own
+    dish as before. For MealDB dishes: no "Save this pairing" (it would save our similar dish), a diet
+    warning (`fits_diet`), an allergy warning ("Allergens are guessed from the ingredient names") and
+    own keys for the buttons and fields.
+- **How it was tested:** with `AppTest` and the real API: "Caprese salad" and "  caprese SALAD " (our
+  dish, as before), "Lasagne", "Arrabiata", "Sticky Toffee Pudding", "Teriyaki Chicken Casserole" (MealDB),
+  "xyzqq tomato" (closest own dish) and "xyzqqq" (warning). With a vegetarian profile without gluten and
+  eggs: diet warning for "Lasagne", no diet warning for "Sticky Toffee Pudding" (now vegetarian), allergy
+  warnings. `find_diet()` checked with example ingredients (e.g. "minced garlic" → vegetarian,
+  "beef mince" → meat, "anchovies" → fish). Without internet (simulated): `None`, no crash, and the next
+  request asks MealDB again.
+- **Known limits:** MealDB has no diet field, so for categories like Dessert, Pasta or Side the diet is
+  only guessed from the ingredient names, and the allergens are only a guess too. A meat or fish ingredient
+  that is not in our word lists is missed (e.g. "wild boar", "game" or "eel" counts as vegetarian; for this
+  reason we added shellfish, lobster, oyster, scallop and octopus to `FISH_WORDS` and venison, rabbit,
+  mutton, goat, quail, pheasant, liver and kidney to `MEAT_WORDS`), and a word that only starts like one of
+  our words is wrongly found (e.g. "hamburger buns" → meat). Before the meat check we remove the words in
+  `NOT_MEAT_WORDS` ("minced", "kidney beans", "goat cheese", "goat milk" and their spellings), so
+  "minced garlic", "kidney beans" and "goat's cheese" do not count as meat. "Nothing found" answers of
+  MealDB are cached for 24 hours like successful results; only failed requests are not cached.
+- **What we checked / changed:** [We tested the page with our own dishes (Caprese salad works as before), with MealDB dishes (Lasagne, Beef Wellington, Sticky Toffee Pudding) and with a nonsense input (the old warning appears, no crash). We asked the AI to guess the diet from the ingredients instead of only the category, so desserts and pasta are no longer counted as meat, and to add more meat and fish words (e.g. shellfish, lobster, venison, rabbit) so vegetarians get correct warnings. We also asked it not to use the Kaggle pairing data, because our team decided earlier not to use it for recommendations.]
+
+## Entry 34 – MealDB dishes as favorites, doneness of the meat and servings (AI-generated code)
+
+- **Prompt (summary):** "MealDB dishes should be saved like our own dishes, in a new table
+  `mealdb_dishes`, without changing the dishes table, `predict_match_score` or the wines. My favorites
+  must show the MealDB dish, recommendations still only our 60 dishes. MealDB steaks should get the
+  same doneness choice as our own dishes (burgers only well done, like our Cheeseburger), and the recipe
+  should show the servings if MealDB gives them. A MealDB dish should feel the same to the user as our
+  own dishes."
+- **What the AI changed:**
+  - New table `mealdb_dishes` (created with `CREATE TABLE IF NOT EXISTS` at startup, like the profile
+    table): the columns of the dishes table plus source, category, area, similar_dish, similar_dish_id
+    and servings.
+  - `mealdb_to_dish()`: a MealDB dish now has its own `dish_id` = 100000 + idMeal (idMeal is kept), and
+    the new fields occasion, wiki_page, similar_dish_id and servings. `find_similar_own_dish()` now
+    stores our similar dish in `similar_dish_id` instead of overwriting `dish_id`.
+  - New `wine_dish()`: a copy of a MealDB dish with the id of our similar dish. It is passed to
+    `get_top_wines_for_dish()`, `find_best_bottle()`, `show_wine_details()`/`get_why_text()` and
+    `predict_match_score()`, so the wines are exactly the same as before (these functions are unchanged).
+  - "Save this pairing" is shown for MealDB dishes again: new `save_mealdb_dish()` (INSERT OR REPLACE
+    into `mealdb_dishes`), then `save_favorite()` as for our own dishes.
+  - My profile: the query of the favorites is a `UNION ALL` of the JOIN with `dishes` and a JOIN with
+    `mealdb_dishes` (same columns, own dishes get `source = 'own'` and `similar_dish_id = dish_id`).
+    `recommend_dishes()` uses `similar_dish_id` for the taste; only really saved own dishes are not
+    suggested again. The "why" text in My favorites uses `wine_dish()`.
+  - New `find_doneness_meat()` and a new branch in `show_recipe()` for MealDB dishes: the same buttons
+    and core temperature line as for our own dishes, above the steps. Our own dishes use
+    `DONENESS_DISHES` as before.
+  - `find_similar_own_dish()`: if `find_doneness_meat()` finds a whole cut (not minced), our dish with
+    the doneness choice and the same kind of meat is taken as the similar dish instead of the TF-IDF
+    result (beef → Grilled steak, lamb → Rack of lamb, duck → Duck à l'orange, veal → Vitello tonnato).
+    So a MealDB steak gets the wines of our steak.
+  - New `find_servings()` (with `re`, a new import): "serves 4", "serves 4-6", "for 4 people",
+    "4 servings". `show_recipe()` shows "(serves N)" or "(servings not given)" for MealDB dishes; our own
+    dishes keep "(serves 4)".
+  - Choices made so that MealDB dishes behave like our own (going beyond the prompt):
+    minced meat is only recognised from the dish name (minced beef in a Bolognese sauce gets no choice,
+    like our Lasagna); pies, soups, stir-fries, stroganoff, noodles, empanadas, pho, shredded meat,
+    breaded meat and meat that simmers for hours get no choice; 'fillet' and 'cutlet' only count
+    together with the kind of meat (so "anchovy fillets" is no beef fillet); "chicken stock" does not
+    make a steak a chicken dish.
+- **How it was tested:** with `AppTest` and the real API, on a copy of `wine_dine.db` (the real database
+  was not used):
+  - before/after comparison: the three wines and "why" texts for Lasagne, Grilled steak and
+    Cheeseburger are the same as before; Grilled steak and Cheeseburger show the same doneness choice and
+    core temperature as before.
+  - saved Lasagne (MealDB), Caprese salad (own) and Steak Diane (MealDB): My favorites shows all three
+    with their own name, photo, recipe and grocery list, the "why" text, and the doneness choice for
+    Steak Diane; recommendations work (only own dishes); Remove works for all three.
+  - doneness: Beef Wellington, Steak Diane, lamb chops and leg of lamb → choice; Beef Bourguignon,
+    Spaghetti Bolognese and all chicken and pork dishes → no choice; Aussie Burgers → only the core
+    temperature of 70 °C, well done selected (like our Cheeseburger). `find_doneness_meat()` was also run
+    on all MealDB dishes of the categories Beef, Lamb, Goat, Pork and Miscellaneous.
+  - servings: "Beef Banh Mi Bowls" → "(serves 4)", Lasagne → "(servings not given)".
+  - similar dish for whole cuts: Beef Wellington and Steak Diane → Grilled steak, Chilli ginger lamb
+    chops and Leg of Lamb Armenian-Style → Rack of lamb; Lasagne (Lasagna), Aussie Burgers (Grilled steak,
+    from TF-IDF) and Chicken Handi (Chicken tikka masala) unchanged.
+- **Known limits:**
+  - The doneness rules are word rules: a few dishes with thin or long-cooked meat still get a choice
+    (e.g. "Picadillo de Vainicas", "Matambre a la Pizza"), and minced meat of lamb counts as beef
+    (the core temperature for well done is the same, 70 °C).
+  - Very few MealDB recipes say for how many people they are, so most show "(servings not given)".
+  - The wines of a MealDB dish are those of our similar dish, so the "why" text can describe our dish
+    (e.g. Beef Wellington gets the "why" texts of our Grilled steak, such as "a juicy, charred steak").
+  - Removing a favorite does not remove the dish from `mealdb_dishes` (it is only overwritten when
+    it is saved again); this does not change what the user sees.
+- **What we checked / changed:** [We saved a MealDB dish (Beef Wellington) and one of our own dishes (Caprese salad), checked that both appear in My favorites with their own photo and recipe, and removed them again. We checked that Beef Wellington shows the doneness choice and the core temperature, and that Lasagne shows "servings not given". We asked the AI to match steak and lamb dishes to our Grilled steak and Rack of lamb, so the wine explanation fits the dish.]
+
+---
+
+## Entry 35 – Dish photos from Unsplash, loaded live (AI-generated code)
+
+- **Prompt (summary):** "Our professor said our use of the Wikipedia API is not good: all photos are
+  fetched once when the database is built, so the API is not used dynamically. Replace it with the
+  Unsplash API, asked at the moment a dish is shown, for our 60 dishes and for TheMealDB dishes. Same
+  layout and photo sizes, plus the photo credit Unsplash requires. Follow the Unsplash rules
+  (hotlinking, credit with utm links, download_location when a pairing is saved, 50 requests per hour)
+  and keep the Access Key secret (public repository, key only in `st.secrets`). Show the best 10
+  dishes instead of 50 on 'I already have a wine'."
+- **What the AI changed:**
+  - Removed the Wikipedia photo code (`get_image_urls()`, `get_file_url()`, `add_dish_images()`,
+    `CHOSEN_PHOTOS`, `WIKIPEDIA_API`, the call in `build_database()` and `import time`). `dishes.csv`
+    is unchanged (the column `wiki_page` stays). New databases have no `image_url` column in `dishes`;
+    old databases keep it, but it is no longer read. The database build now needs no internet.
+  - New `get_unsplash_key()`: reads `UNSPLASH_ACCESS_KEY` with `st.secrets.get()` inside try/except, so
+    the app also runs without a secrets file. `.streamlit/secrets.toml` was added to `.gitignore`.
+  - New `fetch_unsplash()` / `search_unsplash_photo()`: `GET /search/photos` (per_page 5, landscape,
+    content_filter high, headers `Authorization: Client-ID …` and `Accept-Version: v1`, timeout 10),
+    same pattern as `fetch_mealdb()`: a found photo is cached for 24 hours with `st.cache_data`; a failure
+    (403 rate limit, no photo, no internet) raises, so it is not cached.
+  - Pause after a rate limit (added after our review): after a 403, `search_unsplash_photo()` stores
+    the time until which it waits in `st.session_state['unsplash_pause_until']` and does not ask
+    Unsplash again for 15 minutes in this session (`UNSPLASH_PAUSE_SECONDS`; `import time` is used again);
+    the dishes meanwhile use their fallback. "No photo found" and other errors do not pause.
+  - New table `photo_cache` (`CREATE TABLE IF NOT EXISTS`, like the profile table) with the photo, its
+    credit, the search text and the date. New `get_dish_photo()`: `photo_cache` → Unsplash (a found photo
+    is stored) → for TheMealDB dishes their TheMealDB photo ("Photo: TheMealDB"), for our own dishes no
+    photo. A photo stored with another search text counts as not stored, so changing `PHOTO_QUERIES`
+    gets a new photo.
+  - New dictionary `PHOTO_QUERIES` with better search texts for 7 dishes (e.g. "Rack of lamb" →
+    "roasted rack of lamb"). After our check of the real photos we changed two of them: "Ossobuco"
+    (showed burning charcoal) → "braised veal shank tomato sauce", "Zürcher Geschnetzeltes" (showed a
+    pork chop) → "creamy mushroom sauce sliced meat rösti".
+  - New dictionary `PHOTO_IDS` {dish name: Unsplash photo id} (for now one photo, for Zürcher Geschnetzeltes) to choose one photo
+    ourselves. For these dishes `get_dish_photo()` asks `GET /photos/<id>` live instead of searching
+    (new `fetch_unsplash_photo_by_id()` / `get_unsplash_photo_by_id()`, same key, headers, 24-hour
+    cache, `photo_cache`, 403 pause and fallback). The id is stored as the search text in `photo_cache`,
+    so a changed id asks again. The search and the photo request share `ask_unsplash()` (key check,
+    pause, try/except) and `unsplash_photo_to_dict()`.
+  - `show_dish_photo()` uses `get_dish_photo()` and shows a small credit line under every photo
+    ("Photo by *name* on Unsplash", both linked with `utm_source=wine_and_dine&utm_medium=referral`).
+    Same photo heights as before. New CSS class `photo-credit` and `import html` (the name of the
+    photographer is written safely into the page).
+  - `save_favorite()` calls the new `trigger_unsplash_download()`: for a dish with a stored Unsplash
+    photo it reads the key in the main thread and sends the request to `download_location` in a
+    background thread (`import threading`), inside try/except, so saving never waits or fails.
+  - My profile: the favorites query no longer reads `dishes.image_url` (our dishes get `''`, TheMealDB
+    dishes keep their TheMealDB photo from `mealdb_dishes.image_url`).
+  - "I already have a wine": the best 10 dishes instead of 50 (the 720 px box stays).
+  - Texts: home page band "60" → "60+" dishes with recipes and the "Our data" text "60 own dishes with
+    recipes plus any recipe from TheMealDB, 26 grape varieties. Recipes from TheMealDB and dish photos
+    from Unsplash are loaded live." instead of "60 dishes with recipes ... Dish photos: Wikipedia" (users
+    can find more than our 60 dishes since TheMealDB; the README already says this where it describes
+    what users can find), "a few seconds" instead of
+    "about 30 seconds" for the first start, README (new section *Dish photos*).
+- **How it was tested:** with `AppTest` on copies of `wine_dine.db` (the real database was not used);
+  Unsplash was simulated with `unittest.mock` (no real key), TheMealDB was the real API:
+  - without a key: the app starts, our dishes show no photo, Beef Wellington shows its TheMealDB photo
+    with "Photo: TheMealDB" (also in My favorites), no request to Unsplash, nothing crashes.
+  - simulated answer: photo (with its ixid) and credit with utm links appear, the answer is stored in
+    `photo_cache`, the second start makes no request; a changed search text asks again; saving sends one
+    request to `download_location` in a background thread; "I already have a wine" made at most 10
+    requests and 0 the second time.
+  - simulated 403 and "no photo found": fallback as described, nothing stored, no crash.
+  - pause: after a simulated 403 the pause is 15 minutes; in the same session Beef Wellington (TheMealDB
+    photo) and "I already have a wine" (10 dishes) make no request; with the pause moved into the past
+    the app asks again; a new session asks again. After "no photo found" there is no pause (the next view
+    asks again).
+  - `PHOTO_IDS` (filled only in a copy of the app for the test): Ossobuco asks `GET /photos/<id>` and
+    makes no search; photo and credit appear, the id is stored as the search text, the second start makes
+    no request, saving sends its `download_location`, a changed id asks again; a 403 sets the pause and
+    the fallback is used, nothing stored; a wrong id (404) shows no photo, no pause, nothing stored.
+    Zürcher Geschnetzeltes searches with its new text.
+  - a new database built from scratch (1 s on our laptop, same number of rows as before, no Wikipedia
+    request) works with saving and My favorites.
+  - "I already have a wine" shows 10 dishes, best match first. The three wines, scores, "why" texts and
+    best bottles of all 60 dishes, and the similar dish, doneness and servings of Lasagne and Beef
+    Wellington, are the same as before.
+- **Known limits:**
+  - With the demo key (50 requests per hour), the first visits can use up the limit; until every dish is
+    in `photo_cache`, some of our dishes have no photo for a while.
+  - The pause is only per session: another user (or a reload of the browser tab) asks Unsplash again
+    after a 403. "No photo found" is asked again on every view of that dish (it is not stored).
+  - The first photo Unsplash finds is not always the right dish; it can be fixed with `PHOTO_QUERIES`.
+  - On Streamlit Community Cloud the database (and so `photo_cache`) is rebuilt when the app restarts.
+- **What we checked / changed:** [We tested the app without a key (no crash, MealDB photos as fallback) and with our own key (Unsplash photos with photographer credit). We checked the photos of the special dishes ourselves: Ossobuco showed charcoal, so we changed its search text, and for Zürcher Geschnetzeltes the search found nothing, so we chose a photo on unsplash.com ourselves (PHOTO_IDS). We asked the AI to read the key before the background thread, to store the search text so we can fix bad photos later, and to pause requests for 15 minutes after the rate limit is reached. We checked that the wines are unchanged and that "I already have a wine" shows 10 dishes. We also changed "60 dishes" on the home page to "60+" and shortened the "Our data" text, because users can now find TheMealDB recipes too.]
+
+---
+
+## Entry 36 – Better choice of the Unsplash photos (AI-generated code)
+
+- **Prompt (summary):** "Some Unsplash photos are wrong because we always take the first search result
+  (Eggplant parmigiana shows spaghetti, Spaghetti alle vongole shows spaghetti with tomato sauce). Still
+  one request per dish: ask for 10 results and choose the one whose description and tags contain the most
+  important words of the dish name or search text. New search texts for four dishes. Photos chosen with
+  the old rule must be fetched again, but spread out, because we only have 50 requests per hour."
+- **What the AI changed:**
+  - `fetch_unsplash()` asks for `per_page=10` (still one request) and gets the dish name as a second
+    value. New `choose_best_photo()`: counts for every result how many important words are in its
+    `alt_description`, `description` and tag titles; the result with the most words wins (with the same
+    number, the earlier one); no word at all → the first result, as before. The words come from new
+    `get_important_words()` / `get_words()` / `simple_singular()`: lower case, simple plurals ("clams" →
+    "clam", "tomatoes" → "tomato", "berries" → "berry"), without `ENGLISH_STOP_WORDS` (already used for
+    TF-IDF) and a few more words in `PHOTO_IGNORE_WORDS` ("food", "alle", "au", "la", "di" ...).
+  - New `PHOTO_QUERIES`: Eggplant parmigiana → "eggplant parmesan baked", Spaghetti alle vongole →
+    "spaghetti clams", Coq au vin → "chicken red wine stew", Gravlax → "cured salmon dill".
+  - `photo_cache` stores the search text with the version of the choice in front
+    (`PHOTO_CHOICE_VERSION = 'v2:'`, no new column, so old databases keep working; photo ids from
+    `PHOTO_IDS` without it, because there is nothing to choose). New `get_photo_cache_key()` and
+    `get_photo_cache_state()`: a stored photo is "current", "stale" (same search text, chosen with the
+    old rule) or "changed" (another search text or id). `read_photo_cache()` now reads the photo of a
+    dish with its search text.
+  - `get_dish_photo()`: "current" → no request; "changed" or missing → asked at once (as before);
+    "stale" → the old photo is shown, and a new one is fetched only for 3 dishes per session
+    (`STALE_FETCHES_PER_SESSION`, counted in `st.session_state`; not counted without a key or during the
+    403 pause). If the new request fails, the old photo stays and is not overwritten.
+  - New `unsplash_is_available()` (key and 403 pause, used by `ask_unsplash()` and `get_dish_photo()`);
+    `ask_unsplash()` passes several values. `trigger_unsplash_download()` also sends the
+    `download_location` of a stale photo (it was shown), not of a "changed" one.
+  - README: section *Dish photos* explains the choice and the refetch.
+- **How it was tested:** with `AppTest` on copies of `wine_dine.db` (the real database was not used);
+  Unsplash was simulated with `unittest.mock` (no real key):
+  - choice: "spaghetti with clams" wins over "spaghetti with tomato sauce"; tags count (also when the
+    description is empty); case and plurals do not matter; no matching word → first result; same number of
+    words → the earlier result; "food", "with", "and", "alle" are ignored. Spaghetti alle vongole on the
+    page: one request with per_page 10, the clam photo and its credit are shown, stored as
+    "v2:spaghetti clams".
+  - refetch: a copy of the database with old rows for all dishes. "I already have a wine" (10 dishes)
+    fetched 3 stale photos per session and showed the old photo for the others (sessions 1–4: 7, 4, 1, 0
+    old photos; session 5: no request); more clicks in the same session made no more requests; Gravlax
+    (old text "Gravlax food") was fetched at once; Zürcher Geschnetzeltes (photo id) was not fetched again;
+    saving a dish with a stale photo sent its `download_location`.
+  - a 403 during a stale fetch: one request, then the pause; all 10 old photos still shown, no row
+    changed. Without a key: the old photos are shown, no request.
+  - all tests of entry 35 again (no key, simulated answer, 403, no photo found, photo ids, new database).
+    The wines, scores, "why" texts and best bottles of all 60 dishes and the MealDB dishes are unchanged.
+- **Known limits:**
+  - Words that are in every result (e.g. "spaghetti") count as much as the words that matter
+    (e.g. "clams"): a photo described as "pasta with clams" ties with "spaghetti with tomato sauce", and
+    then the earlier one wins. The search texts in `PHOTO_QUERIES` help here.
+  - Many Unsplash descriptions are short or missing; then the first result is taken as before.
+  - Until all old photos are fetched again (3 per session), some dishes still show their old photo.
+- **What we checked / changed:** [On the live website we found wrong photos (Eggplant parmigiana showed spaghetti, Spaghetti alle vongole showed tomato sauce) and dishes without a photo (Coq au vin, Gravlax), partly because we had used up the 50 requests per hour while testing. We asked the AI to choose the best matching photo from 10 results instead of the first one, gave four dishes clearer search texts, and asked it to refresh the old photos slowly (3 per visit) so the rate limit is not used up. We checked the four dishes again with our real key.]
+
+## Entry 37 – ML step 1: exploring the Kaggle pairing dataset (AI-generated code)
 
 - **Prompt (summary):** "Read ml/ML_PLAN.md. We start with step 1. Explain in simple words what we do
   and why before writing code." Then section by section: overview, artificial rows, cleaning and
@@ -557,7 +820,7 @@ Claude Code desktop app.
   first version of `ml/ML_PLAN.md` ("Vorabtest") had no code behind them; we marked them as not
   verified and do not use them. [...]
 
-## Entry 34 – ML step 2a: taste features per wine type (AI-generated data, checked by us)
+## Entry 38 – ML step 2a: taste features per wine type (AI-generated data, checked by us)
 
 - **Prompt (summary):** "Create ml/wine_features.csv with acidity, tannin, sweetness, body and
   sparkling for every wine type." Then: "find a source" for the values we could not find ourselves.
@@ -578,7 +841,7 @@ Claude Code desktop app.
     shows the old value, e.g. "was 2"). Example: the AI gave Port medium tannin and acidity, Wine
     Folly says high tannins and medium-high acidity.
 
-## Entry 35 – ML steps 2b to 8: dish categories, training, benchmark, charts (AI-generated code and data)
+## Entry 39 – ML steps 2b to 8: dish categories, training, benchmark, charts (AI-generated code and data)
 
 - **Prompt (summary):** "Commit and then continue with step 2b, run all the steps so that I can
   show it to my professor tomorrow and ask for help."

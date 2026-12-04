@@ -20,7 +20,7 @@ python3 ml/make_charts.py       # Schritt 8: Grafiken -> ml/charts/
 - **Benchmark (ground truth):** `pairings.csv`, 3 Sommelier-Weine für jedes der 60 Gerichte (180 Pairings).
 
 ## 2. Features
-- **Wein** (`wine_features.csv`, 33 Sorten): body, acidity, tannin, sweetness (je 1–3), sparkling (0/1), red (0/1). Die KI hat die Werte vorgeschlagen, sie wurden mit **Wine Folly** überprüft. 28 Werte bei 21 Weinen mussten korrigiert werden (Details in `AI_USE_LOG.md`, Entry 34).
+- **Wein** (`wine_features.csv`, 33 Sorten): body, acidity, tannin, sweetness (je 1–3), sparkling (0/1), red (0/1). Die KI hat die Werte vorgeschlagen, sie wurden mit **Wine Folly** überprüft. 28 Werte bei 21 Weinen mussten korrigiert werden (Details in `AI_USE_LOG.md`, Entry 38).
 - **Gericht** (`dish_categories.csv`): 1–2 der 8 Food-Kategorien pro Gericht (bei 2 Kategorien ist der Score der Durchschnitt). Wo Kaggle das Gericht kennt, wurde die Kaggle-Kategorie übernommen. Die KI hat die Zuordnung vorgeschlagen, wir haben sie gemeinsam geprüft. Geändert wurden 4 Gerichte: Fondue und Raclette + Acidic, Wiener Schnitzel Poultry + Acidic statt Pork, Pizza + Creamy.
 - **Warum Geschmacks-features statt Weinnamen?** 4 unserer 26 Weine (Glera, Moscato, Pinot Grigio, Sparkling Blend) kommen in Kaggle nicht vor. Über die Geschmacks-features kann das Modell sie trotzdem bewerten (generalization).
 - **Warum Kombinations-features (Geschmack × Food-Kategorie)?** Logistic Regression ist linear. Ohne Kombination kann sie nicht lernen, dass Tannin zu Red Meat passt, aber nicht zu Seafood.
