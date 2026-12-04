@@ -863,8 +863,6 @@ Claude Code desktop app.
   Pizza Margherita + Creamy. Benchmark after the check: 20.0 % of the sommelier wines in the top 3
   (random 11.5 %). [...]
 
----
-
 ## Entry 40 – Beta switch: the match score from our ML model in the app (AI-generated code)
 
 - **Prompt (summary):** "We hand in two versions: our main version keeps the existing
@@ -877,6 +875,8 @@ Claude Code desktop app.
   per dish (best wine = 100); desserts keep the sommelier table; equal scores are sorted by the
   sommelier table; MealDB dishes use `similar_dish_id`. Tested all pages with and without the switch.
 - **What we checked / changed:** [...]
+
+---
 
 ## Reflection for the video (to fill in at the end of the project)
 
