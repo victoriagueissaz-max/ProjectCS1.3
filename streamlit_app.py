@@ -327,6 +327,19 @@ if ML_AVAILABLE:
     # the food categories of every dish (for the "why" text)
     ML_DISH_CATEGORIES = pd.read_csv(os.path.join(ML_FOLDER, 'dish_categories.csv')).set_index('dish_id')
 
+    # wines with exactly the same taste features are the same wine for our model
+    # (e.g. Albariño, Chenin Blanc, Grüner Veltliner, Pinot Grigio, Sauvignon Blanc),
+    # so they always get the same score - we call them a "taste group"
+    ML_TASTE_GROUPS = {}
+    for wine_type, wine in ML_WINE_FEATURES.iterrows():
+        ML_TASTE_GROUPS[wine_type] = (f"{wine['color']}/{wine['sparkling']}/{wine['body']}/"
+                                      f"{wine['acidity']}/{wine['tannin']}/{wine['sweetness']}")
+
+    # the average Wine Enthusiast rating of every wine type: decides which wine of a
+    # taste group is shown (if our sommelier table does not decide it)
+    ratings_table = pd.read_sql('SELECT variety, AVG(points) AS rating FROM wines GROUP BY variety', DB)
+    WINE_RATINGS = dict(zip(ratings_table['variety'], ratings_table['rating']))
+
 # famous wine names and the grape variety they are made from
 # (people often write "Prosecco" or "Barolo" instead of the grape name)
 WINE_NICKNAMES = {
@@ -683,6 +696,18 @@ MATCH_LIMITS = [90, 80, 70, 55, 40]
 ML_MATCH_LIMITS = [70, 55, 40, 25, 10]
 
 
+def get_ml_same_taste_text(wine_type):
+    """BETA: name the wines that are the same wine for our model (same taste group), or ''."""
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 40
+    others = []
+    for other in WINE_TYPES:
+        if other != wine_type and ML_TASTE_GROUPS.get(other) == ML_TASTE_GROUPS.get(wine_type):
+            others.append(other)
+    if len(others) == 0:
+        return ''
+    return ' Tastes the same to our model: ' + ', '.join(others) + '.'
+
+
 def get_match_color(score, ml=False):
     """Return the colour of the match bar: dark green for a perfect match, orange for no match.
 
@@ -777,12 +802,21 @@ def get_top_wines_for_dish(dish, how_many):
 
     table = pd.DataFrame({'wine_type': WINE_TYPES, 'score': scores})
     # BETA (AI-generated, see AI_USE_LOG.md entry 40)
-    if ml_beta_is_on():
-        # the model often gives several wines exactly the same score (same taste features);
-        # then the wine of our sommelier table comes first - not simply the first in the alphabet
+    if uses_ml_score(dish):
+        # wines of the same taste group have exactly the same score. So that the top 3 shows
+        # three different wines (and not the first ones in the alphabet), every taste group
+        # is represented by ONE wine: first the wine of our sommelier table, otherwise the
+        # wine with the best average rating from Wine Enthusiast
         sommelier = PAIRINGS[PAIRINGS['dish_id'] == dish['dish_id']].set_index('wine_type')['score']
         table['sommelier_score'] = table['wine_type'].map(sommelier).fillna(0)
-        table = table.sort_values(['score', 'sommelier_score'], ascending=False)
+        table['rating'] = table['wine_type'].map(WINE_RATINGS).fillna(0)
+        table['taste_group'] = table['wine_type'].map(ML_TASTE_GROUPS)
+        table = table.sort_values(['score', 'sommelier_score', 'rating'], ascending=False)
+        # 0 for the representative of its group, 1, 2, ... for the other wines of the group
+        table['place_in_group'] = table.groupby('taste_group').cumcount()
+        # the representatives first (best first), the other wines of the groups after them
+        table = table.sort_values(['place_in_group', 'score', 'sommelier_score', 'rating'],
+                                  ascending=[True, False, False, False])
     else:
         table = table.sort_values('score', ascending=False)
     return table.head(how_many)
@@ -796,7 +830,7 @@ def get_why_text(wine_type, dish):
     # BETA: not one of our sommelier wines, so the model picked it (desserts use our table)
     # (AI-generated, see AI_USE_LOG.md entry 40)
     if uses_ml_score(dish) and wine_type not in dish_pairings['wine_type'].values:
-        return get_ml_why_text(wine_type, dish)
+        return get_ml_why_text(wine_type, dish) + get_ml_same_taste_text(wine_type)
 
     # if the wine is in our pairing table, we have a written explanation
     for index, pairing in dish_pairings.iterrows():

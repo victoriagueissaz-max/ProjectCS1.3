@@ -331,9 +331,14 @@ the model. `predict_match_score()` checks the switch, so all pages use the model
   with its own limits: *Very likely* from 70 %, *Likely* 55 %, *Possibly* 40 %, *Unlikely* 25 %,
   *Very unlikely* 10 % (our rules keep "Perfect match" from 90 etc.)
 - **desserts** keep the sommelier table, because the training data is wrong for desserts
-- if several wines have exactly the same score, the wine of our sommelier table comes first
-  (not simply the first in the alphabet)
-- a wine that only the model picked gets a short explanation from its taste features
+- wines with exactly the same taste features (e.g. Albariño, Chenin Blanc, Grüner Veltliner,
+  Pinot Grigio, Sauvignon Blanc) are the same wine for the model and always get the same score
+  (26 wine types, 16 different taste profiles). So the top 3 shows **one wine per taste group**:
+  the wine of our sommelier table, otherwise the one with the best average Wine Enthusiast rating
+  (not simply the first in the alphabet). This changes only what the app shows; the model and the
+  benchmark stay the same
+- a wine that only the model picked gets a short explanation from its taste features, and the
+  wines that taste the same to the model are named
 - a TheMealDB dish uses the scores of our most similar dish (`similar_dish_id`)
 
 ---

@@ -874,8 +874,10 @@ Claude Code desktop app.
   so every page uses the model when it is on. Scores are read from `ml/ml_scores.csv` and shown as they
   are (probability x 100) as a probability ("45 % · Possibly a good match") with their own limits for
   the colours and words of the match bar (Very likely from 70 %, Likely 55, Possibly 40, Unlikely 25,
-  Very unlikely 10); desserts keep the sommelier table; equal scores are sorted by the
-  sommelier table; MealDB dishes use `similar_dish_id`. Tested all pages with and without the switch.
+  Very unlikely 10); desserts keep the sommelier table; wines with the same taste features
+  (same score) are grouped and the top 3 shows one wine per group (sommelier table first, then the
+  average Wine Enthusiast rating), the "why" text names the other wines of the group; MealDB dishes
+  use `similar_dish_id`. Tested all pages with and without the switch.
 - **What we checked / changed:** [...]
 
 ---
