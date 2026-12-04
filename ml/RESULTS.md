@@ -56,7 +56,7 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 - Das finale Modell trifft etwa **1.7-mal so oft wie Zufall**, ist aber weit von den Sommeliers entfernt.
 - Die **höchste Test-Accuracy ist nicht das beste Modell**: Weinname × Food-Kategorie hat 81.3 % Accuracy, ist im Benchmark aber schlechter und kann die 4 unbekannten Weine nicht bewerten (Ø Rang 15.5, schlechter als Zufall).
 - 2 Kategorien pro Gericht ergeben mehr Top-3-Treffer als 1 Kategorie (20.0 % gegen 17.8 %), der Ø Rang ist praktisch gleich (10.3 gegen 10.2).
-- **Desserts: 0 von 30 Sommelier-Weinen in den Top 3** (Vorspeisen 13 von 54, Hauptgänge 23 von 96). Port und Moscato landen ganz unten. Ohne die Desserts, bei denen die synthetischen Daten nachweislich falsch sind (Port gilt dort als schlecht), sind es **24.0 %** (36 von 150). Das Modell trifft dabei nicht mehr, es fallen nur die 30 Dessert-Pairings ohne Treffer weg. Die Hauptzahl bleibt deshalb 20.0 % über alle Gerichte.
+- **Desserts: 0 von 30 Sommelier-Weinen in den Top 3** (Vorspeisen 13 von 54, Hauptgänge 23 von 96). Port und Moscato landen ganz unten.
 - Mit 60 Gerichten gibt es nur **17 verschiedene Ranglisten**, weil Gerichte mit denselben Kategorien identische Scores bekommen.
 
 ## 5. Grenzen (ehrlich)
