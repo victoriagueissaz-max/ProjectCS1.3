@@ -711,9 +711,23 @@ def get_match_label(score, ml=False):
     """Return a short word that describes the score (ml=True: a score of our model, BETA)."""
     # AI-generated (Claude) - see AI_USE_LOG.md entry 7 (ml: entry 40)
     if ml:
+        # BETA: the score of our model is a probability, so we describe it as one
+        # (a probability of 70 % is a very good pick, but not a 'perfect' match)
         limits = ML_MATCH_LIMITS
-    else:
-        limits = MATCH_LIMITS
+        if score >= limits[0]:
+            return 'Very likely a good match'
+        elif score >= limits[1]:
+            return 'Likely a good match'
+        elif score >= limits[2]:
+            return 'Possibly a good match'
+        elif score >= limits[3]:
+            return 'Unlikely to be a good match'
+        elif score >= limits[4]:
+            return 'Very unlikely'
+        else:
+            return 'Not a match'
+
+    limits = MATCH_LIMITS
     if score >= limits[0]:
         return 'Perfect match'
     elif score >= limits[1]:
@@ -740,11 +754,16 @@ def show_match_bar(score, dish=None):
     ml = dish is not None and uses_ml_score(dish)
     color = get_match_color(score, ml)
     label = get_match_label(score, ml)
+    # BETA: the score of our model is a probability, e.g. '45 %' instead of '45 / 100'
+    if ml:
+        score_text = f'{score} %'
+    else:
+        score_text = f'{score} / 100'
     st.markdown(f"""
         <div class="bar-background">
             <div class="bar-fill" style="width: {score}%; background: {color};"></div>
         </div>
-        <p class="bar-text" style="color: {color};"><b>{score} / 100</b> &nbsp;·&nbsp; {label}</p>
+        <p class="bar-text" style="color: {color};"><b>{score_text}</b> &nbsp;·&nbsp; {label}</p>
         """, unsafe_allow_html=True)
 
 
@@ -2446,7 +2465,8 @@ st.sidebar.toggle('Beta: machine learning score', key='ml_beta', disabled=not ML
                        '(trained on 10,600 wine and food pairings, see ml/RESULTS.md). '
                        'Desserts keep our sommelier table.')
 if ml_beta_is_on():
-    st.sidebar.caption('Beta is on: the match scores come from our machine learning model.')
+    st.sidebar.caption('Beta is on: the match scores come from our machine learning model. '
+                       'The score is the probability of a good pairing according to the model.')
 
 
 # the nutrition requirements of the user - every page filters with them
