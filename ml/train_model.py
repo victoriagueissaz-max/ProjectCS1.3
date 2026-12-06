@@ -60,14 +60,27 @@ FINAL_FEATURE_SET = 'taste_x_food'
 
 
 def load_wine_features():
-    """Read ml/wine_features.csv and add the feature 'red' (1 = red wine, 0 = not red)."""
+    """Read ml/wine_features.csv and add the feature 'red' (1 = red wine, 0 = not red).
+
+    Output:
+        a table with one row per wine type (33) and its taste features
+        (body, acidity, tannin, sweetness, sparkling, red)
+    """
     wines = pd.read_csv(os.path.join(ML_FOLDER, 'wine_features.csv'))
     wines['red'] = (wines['color'] == 'red').astype(int)
     return wines
 
 
 def load_training_data(remove_artificial_rows=True):
-    """Read the Kaggle dataset, clean it and add the label and the taste features of each wine."""
+    """Read the Kaggle dataset, clean it and add the label and the taste features of each wine.
+
+    Input:
+        remove_artificial_rows: True (default) = remove the placeholder rows;
+                                False = keep them (only for the comparison in benchmark.py)
+    Output:
+        a table with one row per instance: wine_type, food_category, the label 'good'
+        (1 = score 4 or 5, 0 = otherwise) and the taste features of the wine
+    """
     pairings = pd.read_csv(os.path.join(DATA_FOLDER, 'wine_food_pairings.csv'))
     if remove_artificial_rows:
         pairings = pairings[~pairings['description'].isin(SUSPICIOUS_DESCRIPTIONS)].copy()
@@ -90,6 +103,14 @@ def make_features(rows, feature_set, all_wine_types):
 
     Logistic regression only understands numbers, so every category becomes a 0/1 column
     ("one-hot encoding"). For example the column 'food=Seafood' is 1 for seafood dishes, else 0.
+
+    Input:
+        rows: a table with the columns wine_type, food_category and the taste features
+        feature_set: which features to build - 'names', 'names_x_food' or 'taste_x_food'
+        all_wine_types: the list of all 33 wine types (so every call gets the same columns)
+    Output:
+        a table of numbers with one row per input row and one column per feature
+        (62 columns for 'taste_x_food')
     """
     # we collect the columns in a dictionary {column name: values} and build the table at the end
     features = {}
@@ -124,14 +145,30 @@ def make_features(rows, feature_set, all_wine_types):
 
 
 def train(features, labels):
-    """Train a logistic regression (max_iter: allow enough steps so the training finishes)."""
+    """Train a logistic regression (max_iter: allow enough steps so the training finishes).
+
+    Input:
+        features: the table of numbers of the training set (from make_features)
+        labels: the label of every row (1 = good pairing, 0 = not good)
+    Output:
+        the trained model (a scikit-learn LogisticRegression with one weight per feature)
+    """
     model = LogisticRegression(max_iter=2000)
     model.fit(features, labels)
     return model
 
 
 def evaluate(model, features, labels):
-    """Return accuracy, AUC and confusion matrix of a model on the test set."""
+    """Return accuracy, AUC and confusion matrix of a model on the test set.
+
+    Input:
+        model: a trained model (from train)
+        features: the table of numbers of the test set (from make_features)
+        labels: the true label of every row of the test set
+    Output:
+        a dictionary with 'accuracy' (share of correct yes/no answers), 'auc' (how well the
+        model ranks good above bad pairings) and 'confusion_matrix' (2 x 2 table)
+    """
     predictions = model.predict(features)                 # 0 or 1 (threshold 0.5)
     probabilities = model.predict_proba(features)[:, 1]   # probability of "good"
     return {
@@ -142,6 +179,12 @@ def evaluate(model, features, labels):
 
 
 def main():
+    """Train and compare the three feature sets on the same train/test split, then save the final model.
+
+    Output:
+        nothing returned; prints the numbers of every model and saves the final model
+        to ml/pairing_model.joblib
+    """
     data = load_training_data()
     all_wine_types = sorted(load_wine_features()['wine_type'])
     print('Instances after cleaning:', len(data))

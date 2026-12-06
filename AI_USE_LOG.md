@@ -893,6 +893,19 @@ Claude Code desktop app.
   the food categories of the dish, and a heatmap of every wine x food category. Not for desserts.
 - **What we checked / changed:** we looked at the charts in the browser before committing. [...]
 
+## Entry 42 – Docstrings with input and output in the ML part (AI-generated documentation)
+
+- **Prompt (summary):** "Please check that the ML part is well documented - our professor said every
+  function needs a docstring with its input and output (if there is one)."
+- **What the AI did:** checked all 41 functions of the ML part (`ml/01_explore_data.py`,
+  `ml/train_model.py`, `ml/benchmark.py`, `ml/make_charts.py` and the ML functions in
+  `streamlit_app.py`). Three `main()` functions had no docstring, most others had no input and output,
+  and the docstring of `predict_match_score()` still called it a placeholder. Every docstring now has
+  a short description, **Input:** (the parameters, if any) and **Output:** (the return value, or what
+  the function prints, shows or saves). Only docstrings were changed; all scripts and pages were run
+  again with the same results.
+- **What we checked / changed:** [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)
