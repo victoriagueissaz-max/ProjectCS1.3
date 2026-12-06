@@ -26,7 +26,13 @@ BLUES = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac']
 
 
 def style_axes(ax):
-    """Thin, quiet axes: no top/right border, grey ticks."""
+    """Thin, quiet axes: no top/right border, grey ticks.
+
+    Input:
+        ax: the matplotlib axes of a chart
+    Output:
+        nothing returned; changes the look of the axes
+    """
     for side in ['top', 'right']:
         ax.spines[side].set_visible(False)
     for side in ['left', 'bottom']:
@@ -35,7 +41,13 @@ def style_axes(ax):
 
 
 def chart_confusion_matrix(saved):
-    """Chart 1: the confusion matrix of the final model on the test set."""
+    """Chart 1: the confusion matrix of the final model on the test set.
+
+    Input:
+        saved: the saved model and its test results (loaded from ml/pairing_model.joblib)
+    Output:
+        nothing returned; saves ml/charts/confusion_matrix.png
+    """
     matrix = saved['test_result']['confusion_matrix']
     fig, ax = plt.subplots(figsize=(5.5, 4.5))
     ax.imshow(matrix, cmap=plt.matplotlib.colors.LinearSegmentedColormap.from_list('blues', BLUES))
@@ -60,7 +72,11 @@ def chart_confusion_matrix(saved):
 
 
 def chart_benchmark():
-    """Chart 2: share of the 180 sommelier wines that are in the model's top 3."""
+    """Chart 2: share of the 180 sommelier wines that are in the model's top 3.
+
+    Output:
+        nothing returned; reads ml/benchmark_results.csv and saves ml/charts/benchmark.png
+    """
     results = pd.read_csv(os.path.join(ML_FOLDER, 'benchmark_results.csv'), index_col=0)
     names = {
         'names': 'Wine name + food category',
@@ -91,7 +107,13 @@ def chart_benchmark():
 
 
 def chart_feature_weights(saved):
-    """Chart 3: the 8 strongest positive and the 8 strongest negative weights of the model."""
+    """Chart 3: the 8 strongest positive and the 8 strongest negative weights of the model.
+
+    Input:
+        saved: the saved model and the names of its features (from ml/pairing_model.joblib)
+    Output:
+        nothing returned; saves ml/charts/feature_weights.png
+    """
     weights = pd.Series(saved['model'].coef_[0], index=saved['columns']).sort_values()
     strongest = pd.concat([weights.head(8), weights.tail(8)])
 
@@ -110,6 +132,11 @@ def chart_feature_weights(saved):
 
 
 def main():
+    """Make the three charts.
+
+    Output:
+        nothing returned; saves three PNG files in ml/charts/
+    """
     os.makedirs(CHART_FOLDER, exist_ok=True)
     saved = joblib.load(os.path.join(ML_FOLDER, 'pairing_model.joblib'))
     chart_confusion_matrix(saved)

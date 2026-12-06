@@ -880,6 +880,32 @@ Claude Code desktop app.
   use `similar_dish_id`. Tested all pages with and without the switch.
 - **What we checked / changed:** [...]
 
+## Entry 41 – Beta charts: how our model decides (AI-generated code)
+
+- **Prompt (summary):** "Can we show the machine learning, the logistic regression, visually, like
+  the charts of another group, and put it nicely into the beta version? Can I see a preview before
+  I push?"
+- **What the AI did:** `ml/benchmark.py` also writes `ml/category_scores.csv` (probability for every
+  wine x food category) and `ml/feature_weights.csv` (the weights of the model), and `ml_scores.csv`
+  now also has the exact probability. In `streamlit_app.py`, with the beta switch on, the page
+  "I know what I'm cooking" shows the box "How our model decides (beta)" with three Altair charts:
+  the S-curve (sigmoid) with the 26 wines of the dish on it, the weights of the taste features for
+  the food categories of the dish, and a heatmap of every wine x food category. Not for desserts.
+- **What we checked / changed:** we looked at the charts in the browser before committing. [...]
+
+## Entry 42 – Docstrings with input and output in the ML part (AI-generated documentation)
+
+- **Prompt (summary):** "Please check that the ML part is well documented - our professor said every
+  function needs a docstring with its input and output (if there is one)."
+- **What the AI did:** checked all 41 functions of the ML part (`ml/01_explore_data.py`,
+  `ml/train_model.py`, `ml/benchmark.py`, `ml/make_charts.py` and the ML functions in
+  `streamlit_app.py`). Three `main()` functions had no docstring, most others had no input and output,
+  and the docstring of `predict_match_score()` still called it a placeholder. Every docstring now has
+  a short description, **Input:** (the parameters, if any) and **Output:** (the return value, or what
+  the function prints, shows or saves). Only docstrings were changed; all scripts and pages were run
+  again with the same results.
+- **What we checked / changed:** [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)

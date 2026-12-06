@@ -1,1561 +1,1561 @@
-dish_id,dish,wine_type,score
-1,Caprese salad,Barbera,75
-1,Caprese salad,Cabernet Sauvignon,72
-1,Caprese salad,Nebbiolo,72
-1,Caprese salad,Sangiovese,72
-1,Caprese salad,Tempranillo,72
-1,Caprese salad,Albariño,70
-1,Caprese salad,Chenin Blanc,70
-1,Caprese salad,Grüner Veltliner,70
-1,Caprese salad,Pinot Grigio,70
-1,Caprese salad,Sauvignon Blanc,70
-1,Caprese salad,Pinot Noir,69
-1,Caprese salad,Champagne Blend,66
-1,Caprese salad,Glera,66
-1,Caprese salad,Sparkling Blend,66
-1,Caprese salad,Gamay,62
-1,Caprese salad,Chardonnay,60
-1,Caprese salad,Grenache,57
-1,Caprese salad,Merlot,56
-1,Caprese salad,Syrah,56
-1,Caprese salad,Rosé,53
-1,Caprese salad,Riesling,52
-1,Caprese salad,Malbec,40
-1,Caprese salad,Zinfandel,38
-1,Caprese salad,Port,36
-1,Caprese salad,Gewürztraminer,25
-1,Caprese salad,Moscato,17
-2,Oysters Rockefeller,Albariño,35
-2,Oysters Rockefeller,Champagne Blend,35
-2,Oysters Rockefeller,Chenin Blanc,35
-2,Oysters Rockefeller,Glera,35
-2,Oysters Rockefeller,Grüner Veltliner,35
-2,Oysters Rockefeller,Pinot Grigio,35
-2,Oysters Rockefeller,Sauvignon Blanc,35
-2,Oysters Rockefeller,Sparkling Blend,35
-2,Oysters Rockefeller,Chardonnay,19
-2,Oysters Rockefeller,Rosé,17
-2,Oysters Rockefeller,Gewürztraminer,11
-2,Oysters Rockefeller,Riesling,10
-2,Oysters Rockefeller,Gamay,9
-2,Oysters Rockefeller,Barbera,5
-2,Oysters Rockefeller,Pinot Noir,4
-2,Oysters Rockefeller,Cabernet Sauvignon,1
-2,Oysters Rockefeller,Grenache,1
-2,Oysters Rockefeller,Malbec,1
-2,Oysters Rockefeller,Merlot,1
-2,Oysters Rockefeller,Moscato,1
-2,Oysters Rockefeller,Nebbiolo,1
-2,Oysters Rockefeller,Port,1
-2,Oysters Rockefeller,Sangiovese,1
-2,Oysters Rockefeller,Syrah,1
-2,Oysters Rockefeller,Tempranillo,1
-2,Oysters Rockefeller,Zinfandel,1
-3,Bruschetta,Barbera,75
-3,Bruschetta,Cabernet Sauvignon,72
-3,Bruschetta,Nebbiolo,72
-3,Bruschetta,Sangiovese,72
-3,Bruschetta,Tempranillo,72
-3,Bruschetta,Albariño,70
-3,Bruschetta,Chenin Blanc,70
-3,Bruschetta,Grüner Veltliner,70
-3,Bruschetta,Pinot Grigio,70
-3,Bruschetta,Sauvignon Blanc,70
-3,Bruschetta,Pinot Noir,69
-3,Bruschetta,Champagne Blend,66
-3,Bruschetta,Glera,66
-3,Bruschetta,Sparkling Blend,66
-3,Bruschetta,Gamay,62
-3,Bruschetta,Chardonnay,60
-3,Bruschetta,Grenache,57
-3,Bruschetta,Merlot,56
-3,Bruschetta,Syrah,56
-3,Bruschetta,Rosé,53
-3,Bruschetta,Riesling,52
-3,Bruschetta,Malbec,40
-3,Bruschetta,Zinfandel,38
-3,Bruschetta,Port,36
-3,Bruschetta,Gewürztraminer,25
-3,Bruschetta,Moscato,17
-4,Warm goat cheese salad,Chardonnay,44
-4,Warm goat cheese salad,Barbera,41
-4,Warm goat cheese salad,Albariño,37
-4,Warm goat cheese salad,Chenin Blanc,37
-4,Warm goat cheese salad,Grüner Veltliner,37
-4,Warm goat cheese salad,Pinot Grigio,37
-4,Warm goat cheese salad,Sauvignon Blanc,37
-4,Warm goat cheese salad,Cabernet Sauvignon,36
-4,Warm goat cheese salad,Nebbiolo,36
-4,Warm goat cheese salad,Sangiovese,36
-4,Warm goat cheese salad,Tempranillo,36
-4,Warm goat cheese salad,Champagne Blend,35
-4,Warm goat cheese salad,Glera,35
-4,Warm goat cheese salad,Pinot Noir,35
-4,Warm goat cheese salad,Sparkling Blend,35
-4,Warm goat cheese salad,Gamay,31
-4,Warm goat cheese salad,Rosé,30
-4,Warm goat cheese salad,Grenache,29
-4,Warm goat cheese salad,Merlot,28
-4,Warm goat cheese salad,Syrah,28
-4,Warm goat cheese salad,Riesling,27
-4,Warm goat cheese salad,Gewürztraminer,24
-4,Warm goat cheese salad,Malbec,21
-4,Warm goat cheese salad,Zinfandel,19
-4,Warm goat cheese salad,Port,18
-4,Warm goat cheese salad,Moscato,9
-5,Prawn cocktail,Albariño,35
-5,Prawn cocktail,Champagne Blend,35
-5,Prawn cocktail,Chenin Blanc,35
-5,Prawn cocktail,Glera,35
-5,Prawn cocktail,Grüner Veltliner,35
-5,Prawn cocktail,Pinot Grigio,35
-5,Prawn cocktail,Sauvignon Blanc,35
-5,Prawn cocktail,Sparkling Blend,35
-5,Prawn cocktail,Chardonnay,19
-5,Prawn cocktail,Rosé,17
-5,Prawn cocktail,Gewürztraminer,11
-5,Prawn cocktail,Riesling,10
-5,Prawn cocktail,Gamay,9
-5,Prawn cocktail,Barbera,5
-5,Prawn cocktail,Pinot Noir,4
-5,Prawn cocktail,Cabernet Sauvignon,1
-5,Prawn cocktail,Grenache,1
-5,Prawn cocktail,Malbec,1
-5,Prawn cocktail,Merlot,1
-5,Prawn cocktail,Moscato,1
-5,Prawn cocktail,Nebbiolo,1
-5,Prawn cocktail,Port,1
-5,Prawn cocktail,Sangiovese,1
-5,Prawn cocktail,Syrah,1
-5,Prawn cocktail,Tempranillo,1
-5,Prawn cocktail,Zinfandel,1
-6,Gazpacho,Barbera,75
-6,Gazpacho,Cabernet Sauvignon,72
-6,Gazpacho,Nebbiolo,72
-6,Gazpacho,Sangiovese,72
-6,Gazpacho,Tempranillo,72
-6,Gazpacho,Albariño,70
-6,Gazpacho,Chenin Blanc,70
-6,Gazpacho,Grüner Veltliner,70
-6,Gazpacho,Pinot Grigio,70
-6,Gazpacho,Sauvignon Blanc,70
-6,Gazpacho,Pinot Noir,69
-6,Gazpacho,Champagne Blend,66
-6,Gazpacho,Glera,66
-6,Gazpacho,Sparkling Blend,66
-6,Gazpacho,Gamay,62
-6,Gazpacho,Chardonnay,60
-6,Gazpacho,Grenache,57
-6,Gazpacho,Merlot,56
-6,Gazpacho,Syrah,56
-6,Gazpacho,Rosé,53
-6,Gazpacho,Riesling,52
-6,Gazpacho,Malbec,40
-6,Gazpacho,Zinfandel,38
-6,Gazpacho,Port,36
-6,Gazpacho,Gewürztraminer,25
-6,Gazpacho,Moscato,17
-7,Charcuterie board,Chardonnay,62
-7,Charcuterie board,Gewürztraminer,53
-7,Charcuterie board,Barbera,50
-7,Charcuterie board,Albariño,48
-7,Charcuterie board,Chenin Blanc,48
-7,Charcuterie board,Grüner Veltliner,48
-7,Charcuterie board,Pinot Grigio,48
-7,Charcuterie board,Sauvignon Blanc,48
-7,Charcuterie board,Rosé,45
-7,Charcuterie board,Champagne Blend,44
-7,Charcuterie board,Glera,44
-7,Charcuterie board,Sparkling Blend,44
-7,Charcuterie board,Riesling,41
-7,Charcuterie board,Grenache,40
-7,Charcuterie board,Malbec,38
-7,Charcuterie board,Cabernet Sauvignon,36
-7,Charcuterie board,Nebbiolo,36
-7,Charcuterie board,Sangiovese,36
-7,Charcuterie board,Tempranillo,36
-7,Charcuterie board,Pinot Noir,34
-7,Charcuterie board,Merlot,33
-7,Charcuterie board,Syrah,33
-7,Charcuterie board,Zinfandel,31
-7,Charcuterie board,Moscato,29
-7,Charcuterie board,Port,25
-7,Charcuterie board,Gamay,21
-8,Cream of mushroom soup,Chardonnay,29
-8,Cream of mushroom soup,Gewürztraminer,22
-8,Cream of mushroom soup,Barbera,8
-8,Cream of mushroom soup,Rosé,8
-8,Cream of mushroom soup,Albariño,5
-8,Cream of mushroom soup,Chenin Blanc,5
-8,Cream of mushroom soup,Grüner Veltliner,5
-8,Cream of mushroom soup,Pinot Grigio,5
-8,Cream of mushroom soup,Sauvignon Blanc,5
-8,Cream of mushroom soup,Champagne Blend,4
-8,Cream of mushroom soup,Glera,4
-8,Cream of mushroom soup,Sparkling Blend,4
-8,Cream of mushroom soup,Malbec,3
-8,Cream of mushroom soup,Grenache,2
-8,Cream of mushroom soup,Pinot Noir,2
-8,Cream of mushroom soup,Riesling,2
-8,Cream of mushroom soup,Cabernet Sauvignon,1
-8,Cream of mushroom soup,Gamay,1
-8,Cream of mushroom soup,Merlot,1
-8,Cream of mushroom soup,Moscato,1
-8,Cream of mushroom soup,Nebbiolo,1
-8,Cream of mushroom soup,Port,1
-8,Cream of mushroom soup,Sangiovese,1
-8,Cream of mushroom soup,Syrah,1
-8,Cream of mushroom soup,Tempranillo,1
-8,Cream of mushroom soup,Zinfandel,1
-9,Beef carpaccio,Cabernet Sauvignon,66
-9,Beef carpaccio,Nebbiolo,66
-9,Beef carpaccio,Sangiovese,66
-9,Beef carpaccio,Tempranillo,66
-9,Beef carpaccio,Merlot,63
-9,Beef carpaccio,Syrah,63
-9,Beef carpaccio,Zinfandel,59
-9,Beef carpaccio,Grenache,40
-9,Beef carpaccio,Barbera,38
-9,Beef carpaccio,Malbec,36
-9,Beef carpaccio,Albariño,35
-9,Beef carpaccio,Chenin Blanc,35
-9,Beef carpaccio,Grüner Veltliner,35
-9,Beef carpaccio,Pinot Grigio,35
-9,Beef carpaccio,Pinot Noir,35
-9,Beef carpaccio,Sauvignon Blanc,35
-9,Beef carpaccio,Champagne Blend,33
-9,Beef carpaccio,Glera,33
-9,Beef carpaccio,Sparkling Blend,33
-9,Beef carpaccio,Gamay,31
-9,Beef carpaccio,Chardonnay,30
-9,Beef carpaccio,Rosé,27
-9,Beef carpaccio,Riesling,26
-9,Beef carpaccio,Port,18
-9,Beef carpaccio,Gewürztraminer,13
-9,Beef carpaccio,Moscato,8
-10,Ceviche,Albariño,67
-10,Ceviche,Chenin Blanc,67
-10,Ceviche,Grüner Veltliner,67
-10,Ceviche,Pinot Grigio,67
-10,Ceviche,Sauvignon Blanc,67
-10,Ceviche,Champagne Blend,65
-10,Ceviche,Glera,65
-10,Ceviche,Sparkling Blend,65
-10,Ceviche,Gamay,40
-10,Ceviche,Rosé,39
-10,Ceviche,Barbera,38
-10,Ceviche,Pinot Noir,38
-10,Ceviche,Cabernet Sauvignon,36
-10,Ceviche,Nebbiolo,36
-10,Ceviche,Sangiovese,36
-10,Ceviche,Tempranillo,36
-10,Ceviche,Chardonnay,35
-10,Ceviche,Riesling,35
-10,Ceviche,Grenache,29
-10,Ceviche,Merlot,28
-10,Ceviche,Syrah,28
-10,Ceviche,Malbec,20
-10,Ceviche,Zinfandel,19
-10,Ceviche,Port,18
-10,Ceviche,Gewürztraminer,13
-10,Ceviche,Moscato,9
-11,Vegetable spring rolls,Albariño,74
-11,Vegetable spring rolls,Chenin Blanc,74
-11,Vegetable spring rolls,Grüner Veltliner,74
-11,Vegetable spring rolls,Pinot Grigio,74
-11,Vegetable spring rolls,Sauvignon Blanc,74
-11,Vegetable spring rolls,Champagne Blend,71
-11,Vegetable spring rolls,Glera,71
-11,Vegetable spring rolls,Sparkling Blend,71
-11,Vegetable spring rolls,Riesling,68
-11,Vegetable spring rolls,Rosé,48
-11,Vegetable spring rolls,Chardonnay,41
-11,Vegetable spring rolls,Gamay,37
-11,Vegetable spring rolls,Moscato,30
-11,Vegetable spring rolls,Pinot Noir,30
-11,Vegetable spring rolls,Barbera,24
-11,Vegetable spring rolls,Gewürztraminer,14
-11,Vegetable spring rolls,Cabernet Sauvignon,2
-11,Vegetable spring rolls,Grenache,2
-11,Vegetable spring rolls,Nebbiolo,2
-11,Vegetable spring rolls,Sangiovese,2
-11,Vegetable spring rolls,Tempranillo,2
-11,Vegetable spring rolls,Malbec,1
-11,Vegetable spring rolls,Merlot,1
-11,Vegetable spring rolls,Port,1
-11,Vegetable spring rolls,Syrah,1
-11,Vegetable spring rolls,Zinfandel,1
-12,Hummus with flatbread,Chardonnay,44
-12,Hummus with flatbread,Barbera,41
-12,Hummus with flatbread,Albariño,37
-12,Hummus with flatbread,Chenin Blanc,37
-12,Hummus with flatbread,Grüner Veltliner,37
-12,Hummus with flatbread,Pinot Grigio,37
-12,Hummus with flatbread,Sauvignon Blanc,37
-12,Hummus with flatbread,Cabernet Sauvignon,36
-12,Hummus with flatbread,Nebbiolo,36
-12,Hummus with flatbread,Sangiovese,36
-12,Hummus with flatbread,Tempranillo,36
-12,Hummus with flatbread,Champagne Blend,35
-12,Hummus with flatbread,Glera,35
-12,Hummus with flatbread,Pinot Noir,35
-12,Hummus with flatbread,Sparkling Blend,35
-12,Hummus with flatbread,Gamay,31
-12,Hummus with flatbread,Rosé,30
-12,Hummus with flatbread,Grenache,29
-12,Hummus with flatbread,Merlot,28
-12,Hummus with flatbread,Syrah,28
-12,Hummus with flatbread,Riesling,27
-12,Hummus with flatbread,Gewürztraminer,24
-12,Hummus with flatbread,Malbec,21
-12,Hummus with flatbread,Zinfandel,19
-12,Hummus with flatbread,Port,18
-12,Hummus with flatbread,Moscato,9
-13,Gravlax,Albariño,65
-13,Gravlax,Champagne Blend,65
-13,Gravlax,Chenin Blanc,65
-13,Gravlax,Glera,65
-13,Gravlax,Grüner Veltliner,65
-13,Gravlax,Pinot Grigio,65
-13,Gravlax,Sauvignon Blanc,65
-13,Gravlax,Sparkling Blend,65
-13,Gravlax,Rosé,25
-13,Gravlax,Gamay,18
-13,Gravlax,Riesling,17
-13,Gravlax,Chardonnay,10
-13,Gravlax,Pinot Noir,6
-13,Gravlax,Barbera,2
-13,Gravlax,Cabernet Sauvignon,1
-13,Gravlax,Gewürztraminer,1
-13,Gravlax,Grenache,1
-13,Gravlax,Malbec,1
-13,Gravlax,Merlot,1
-13,Gravlax,Moscato,1
-13,Gravlax,Nebbiolo,1
-13,Gravlax,Port,1
-13,Gravlax,Sangiovese,1
-13,Gravlax,Syrah,1
-13,Gravlax,Tempranillo,1
-13,Gravlax,Zinfandel,1
-14,French onion soup,Chardonnay,29
-14,French onion soup,Gewürztraminer,22
-14,French onion soup,Barbera,8
-14,French onion soup,Rosé,8
-14,French onion soup,Albariño,5
-14,French onion soup,Chenin Blanc,5
-14,French onion soup,Grüner Veltliner,5
-14,French onion soup,Pinot Grigio,5
-14,French onion soup,Sauvignon Blanc,5
-14,French onion soup,Champagne Blend,4
-14,French onion soup,Glera,4
-14,French onion soup,Sparkling Blend,4
-14,French onion soup,Malbec,3
-14,French onion soup,Grenache,2
-14,French onion soup,Pinot Noir,2
-14,French onion soup,Riesling,2
-14,French onion soup,Cabernet Sauvignon,1
-14,French onion soup,Gamay,1
-14,French onion soup,Merlot,1
-14,French onion soup,Moscato,1
-14,French onion soup,Nebbiolo,1
-14,French onion soup,Port,1
-14,French onion soup,Sangiovese,1
-14,French onion soup,Syrah,1
-14,French onion soup,Tempranillo,1
-14,French onion soup,Zinfandel,1
-15,Burrata with tomatoes,Chardonnay,44
-15,Burrata with tomatoes,Barbera,41
-15,Burrata with tomatoes,Albariño,37
-15,Burrata with tomatoes,Chenin Blanc,37
-15,Burrata with tomatoes,Grüner Veltliner,37
-15,Burrata with tomatoes,Pinot Grigio,37
-15,Burrata with tomatoes,Sauvignon Blanc,37
-15,Burrata with tomatoes,Cabernet Sauvignon,36
-15,Burrata with tomatoes,Nebbiolo,36
-15,Burrata with tomatoes,Sangiovese,36
-15,Burrata with tomatoes,Tempranillo,36
-15,Burrata with tomatoes,Champagne Blend,35
-15,Burrata with tomatoes,Glera,35
-15,Burrata with tomatoes,Pinot Noir,35
-15,Burrata with tomatoes,Sparkling Blend,35
-15,Burrata with tomatoes,Gamay,31
-15,Burrata with tomatoes,Rosé,30
-15,Burrata with tomatoes,Grenache,29
-15,Burrata with tomatoes,Merlot,28
-15,Burrata with tomatoes,Syrah,28
-15,Burrata with tomatoes,Riesling,27
-15,Burrata with tomatoes,Gewürztraminer,24
-15,Burrata with tomatoes,Malbec,21
-15,Burrata with tomatoes,Zinfandel,19
-15,Burrata with tomatoes,Port,18
-15,Burrata with tomatoes,Moscato,9
-16,Pumpkin soup,Chardonnay,29
-16,Pumpkin soup,Gewürztraminer,22
-16,Pumpkin soup,Barbera,8
-16,Pumpkin soup,Rosé,8
-16,Pumpkin soup,Albariño,5
-16,Pumpkin soup,Chenin Blanc,5
-16,Pumpkin soup,Grüner Veltliner,5
-16,Pumpkin soup,Pinot Grigio,5
-16,Pumpkin soup,Sauvignon Blanc,5
-16,Pumpkin soup,Champagne Blend,4
-16,Pumpkin soup,Glera,4
-16,Pumpkin soup,Sparkling Blend,4
-16,Pumpkin soup,Malbec,3
-16,Pumpkin soup,Grenache,2
-16,Pumpkin soup,Pinot Noir,2
-16,Pumpkin soup,Riesling,2
-16,Pumpkin soup,Cabernet Sauvignon,1
-16,Pumpkin soup,Gamay,1
-16,Pumpkin soup,Merlot,1
-16,Pumpkin soup,Moscato,1
-16,Pumpkin soup,Nebbiolo,1
-16,Pumpkin soup,Port,1
-16,Pumpkin soup,Sangiovese,1
-16,Pumpkin soup,Syrah,1
-16,Pumpkin soup,Tempranillo,1
-16,Pumpkin soup,Zinfandel,1
-17,Garlic prawns,Albariño,65
-17,Garlic prawns,Champagne Blend,65
-17,Garlic prawns,Chenin Blanc,65
-17,Garlic prawns,Glera,65
-17,Garlic prawns,Grüner Veltliner,65
-17,Garlic prawns,Pinot Grigio,65
-17,Garlic prawns,Sauvignon Blanc,65
-17,Garlic prawns,Sparkling Blend,65
-17,Garlic prawns,Rosé,25
-17,Garlic prawns,Gamay,18
-17,Garlic prawns,Riesling,17
-17,Garlic prawns,Chardonnay,10
-17,Garlic prawns,Pinot Noir,6
-17,Garlic prawns,Barbera,2
-17,Garlic prawns,Cabernet Sauvignon,1
-17,Garlic prawns,Gewürztraminer,1
-17,Garlic prawns,Grenache,1
-17,Garlic prawns,Malbec,1
-17,Garlic prawns,Merlot,1
-17,Garlic prawns,Moscato,1
-17,Garlic prawns,Nebbiolo,1
-17,Garlic prawns,Port,1
-17,Garlic prawns,Sangiovese,1
-17,Garlic prawns,Syrah,1
-17,Garlic prawns,Tempranillo,1
-17,Garlic prawns,Zinfandel,1
-18,Vitello tonnato,Albariño,35
-18,Vitello tonnato,Champagne Blend,35
-18,Vitello tonnato,Chenin Blanc,35
-18,Vitello tonnato,Glera,35
-18,Vitello tonnato,Grüner Veltliner,35
-18,Vitello tonnato,Pinot Grigio,35
-18,Vitello tonnato,Sauvignon Blanc,35
-18,Vitello tonnato,Sparkling Blend,35
-18,Vitello tonnato,Chardonnay,19
-18,Vitello tonnato,Rosé,17
-18,Vitello tonnato,Gewürztraminer,11
-18,Vitello tonnato,Riesling,10
-18,Vitello tonnato,Gamay,9
-18,Vitello tonnato,Barbera,5
-18,Vitello tonnato,Pinot Noir,4
-18,Vitello tonnato,Cabernet Sauvignon,1
-18,Vitello tonnato,Grenache,1
-18,Vitello tonnato,Malbec,1
-18,Vitello tonnato,Merlot,1
-18,Vitello tonnato,Moscato,1
-18,Vitello tonnato,Nebbiolo,1
-18,Vitello tonnato,Port,1
-18,Vitello tonnato,Sangiovese,1
-18,Vitello tonnato,Syrah,1
-18,Vitello tonnato,Tempranillo,1
-18,Vitello tonnato,Zinfandel,1
-19,Grilled steak,Zinfandel,79
-19,Grilled steak,Merlot,70
-19,Grilled steak,Syrah,70
-19,Grilled steak,Cabernet Sauvignon,60
-19,Grilled steak,Nebbiolo,60
-19,Grilled steak,Sangiovese,60
-19,Grilled steak,Tempranillo,60
-19,Grilled steak,Malbec,32
-19,Grilled steak,Grenache,22
-19,Grilled steak,Barbera,2
-19,Grilled steak,Albariño,1
-19,Grilled steak,Champagne Blend,1
-19,Grilled steak,Chardonnay,1
-19,Grilled steak,Chenin Blanc,1
-19,Grilled steak,Gamay,1
-19,Grilled steak,Gewürztraminer,1
-19,Grilled steak,Glera,1
-19,Grilled steak,Grüner Veltliner,1
-19,Grilled steak,Moscato,1
-19,Grilled steak,Pinot Grigio,1
-19,Grilled steak,Pinot Noir,1
-19,Grilled steak,Port,1
-19,Grilled steak,Riesling,1
-19,Grilled steak,Rosé,1
-19,Grilled steak,Sauvignon Blanc,1
-19,Grilled steak,Sparkling Blend,1
-20,Rack of lamb,Zinfandel,79
-20,Rack of lamb,Merlot,70
-20,Rack of lamb,Syrah,70
-20,Rack of lamb,Cabernet Sauvignon,60
-20,Rack of lamb,Nebbiolo,60
-20,Rack of lamb,Sangiovese,60
-20,Rack of lamb,Tempranillo,60
-20,Rack of lamb,Malbec,32
-20,Rack of lamb,Grenache,22
-20,Rack of lamb,Barbera,2
-20,Rack of lamb,Albariño,1
-20,Rack of lamb,Champagne Blend,1
-20,Rack of lamb,Chardonnay,1
-20,Rack of lamb,Chenin Blanc,1
-20,Rack of lamb,Gamay,1
-20,Rack of lamb,Gewürztraminer,1
-20,Rack of lamb,Glera,1
-20,Rack of lamb,Grüner Veltliner,1
-20,Rack of lamb,Moscato,1
-20,Rack of lamb,Pinot Grigio,1
-20,Rack of lamb,Pinot Noir,1
-20,Rack of lamb,Port,1
-20,Rack of lamb,Riesling,1
-20,Rack of lamb,Rosé,1
-20,Rack of lamb,Sauvignon Blanc,1
-20,Rack of lamb,Sparkling Blend,1
-21,Beef bourguignon,Zinfandel,79
-21,Beef bourguignon,Merlot,70
-21,Beef bourguignon,Syrah,70
-21,Beef bourguignon,Cabernet Sauvignon,60
-21,Beef bourguignon,Nebbiolo,60
-21,Beef bourguignon,Sangiovese,60
-21,Beef bourguignon,Tempranillo,60
-21,Beef bourguignon,Malbec,32
-21,Beef bourguignon,Grenache,22
-21,Beef bourguignon,Barbera,2
-21,Beef bourguignon,Albariño,1
-21,Beef bourguignon,Champagne Blend,1
-21,Beef bourguignon,Chardonnay,1
-21,Beef bourguignon,Chenin Blanc,1
-21,Beef bourguignon,Gamay,1
-21,Beef bourguignon,Gewürztraminer,1
-21,Beef bourguignon,Glera,1
-21,Beef bourguignon,Grüner Veltliner,1
-21,Beef bourguignon,Moscato,1
-21,Beef bourguignon,Pinot Grigio,1
-21,Beef bourguignon,Pinot Noir,1
-21,Beef bourguignon,Port,1
-21,Beef bourguignon,Riesling,1
-21,Beef bourguignon,Rosé,1
-21,Beef bourguignon,Sauvignon Blanc,1
-21,Beef bourguignon,Sparkling Blend,1
-22,Cheeseburger,Zinfandel,79
-22,Cheeseburger,Merlot,70
-22,Cheeseburger,Syrah,70
-22,Cheeseburger,Cabernet Sauvignon,60
-22,Cheeseburger,Nebbiolo,60
-22,Cheeseburger,Sangiovese,60
-22,Cheeseburger,Tempranillo,60
-22,Cheeseburger,Malbec,32
-22,Cheeseburger,Grenache,22
-22,Cheeseburger,Barbera,2
-22,Cheeseburger,Albariño,1
-22,Cheeseburger,Champagne Blend,1
-22,Cheeseburger,Chardonnay,1
-22,Cheeseburger,Chenin Blanc,1
-22,Cheeseburger,Gamay,1
-22,Cheeseburger,Gewürztraminer,1
-22,Cheeseburger,Glera,1
-22,Cheeseburger,Grüner Veltliner,1
-22,Cheeseburger,Moscato,1
-22,Cheeseburger,Pinot Grigio,1
-22,Cheeseburger,Pinot Noir,1
-22,Cheeseburger,Port,1
-22,Cheeseburger,Riesling,1
-22,Cheeseburger,Rosé,1
-22,Cheeseburger,Sauvignon Blanc,1
-22,Cheeseburger,Sparkling Blend,1
-23,Fish and chips,Albariño,65
-23,Fish and chips,Champagne Blend,65
-23,Fish and chips,Chenin Blanc,65
-23,Fish and chips,Glera,65
-23,Fish and chips,Grüner Veltliner,65
-23,Fish and chips,Pinot Grigio,65
-23,Fish and chips,Sauvignon Blanc,65
-23,Fish and chips,Sparkling Blend,65
-23,Fish and chips,Rosé,25
-23,Fish and chips,Gamay,18
-23,Fish and chips,Riesling,17
-23,Fish and chips,Chardonnay,10
-23,Fish and chips,Pinot Noir,6
-23,Fish and chips,Barbera,2
-23,Fish and chips,Cabernet Sauvignon,1
-23,Fish and chips,Gewürztraminer,1
-23,Fish and chips,Grenache,1
-23,Fish and chips,Malbec,1
-23,Fish and chips,Merlot,1
-23,Fish and chips,Moscato,1
-23,Fish and chips,Nebbiolo,1
-23,Fish and chips,Port,1
-23,Fish and chips,Sangiovese,1
-23,Fish and chips,Syrah,1
-23,Fish and chips,Tempranillo,1
-23,Fish and chips,Zinfandel,1
-24,Spaghetti alle vongole,Albariño,65
-24,Spaghetti alle vongole,Champagne Blend,65
-24,Spaghetti alle vongole,Chenin Blanc,65
-24,Spaghetti alle vongole,Glera,65
-24,Spaghetti alle vongole,Grüner Veltliner,65
-24,Spaghetti alle vongole,Pinot Grigio,65
-24,Spaghetti alle vongole,Sauvignon Blanc,65
-24,Spaghetti alle vongole,Sparkling Blend,65
-24,Spaghetti alle vongole,Rosé,25
-24,Spaghetti alle vongole,Gamay,18
-24,Spaghetti alle vongole,Riesling,17
-24,Spaghetti alle vongole,Chardonnay,10
-24,Spaghetti alle vongole,Pinot Noir,6
-24,Spaghetti alle vongole,Barbera,2
-24,Spaghetti alle vongole,Cabernet Sauvignon,1
-24,Spaghetti alle vongole,Gewürztraminer,1
-24,Spaghetti alle vongole,Grenache,1
-24,Spaghetti alle vongole,Malbec,1
-24,Spaghetti alle vongole,Merlot,1
-24,Spaghetti alle vongole,Moscato,1
-24,Spaghetti alle vongole,Nebbiolo,1
-24,Spaghetti alle vongole,Port,1
-24,Spaghetti alle vongole,Sangiovese,1
-24,Spaghetti alle vongole,Syrah,1
-24,Spaghetti alle vongole,Tempranillo,1
-24,Spaghetti alle vongole,Zinfandel,1
-25,Pasta al pomodoro,Barbera,75
-25,Pasta al pomodoro,Cabernet Sauvignon,72
-25,Pasta al pomodoro,Nebbiolo,72
-25,Pasta al pomodoro,Sangiovese,72
-25,Pasta al pomodoro,Tempranillo,72
-25,Pasta al pomodoro,Albariño,70
-25,Pasta al pomodoro,Chenin Blanc,70
-25,Pasta al pomodoro,Grüner Veltliner,70
-25,Pasta al pomodoro,Pinot Grigio,70
-25,Pasta al pomodoro,Sauvignon Blanc,70
-25,Pasta al pomodoro,Pinot Noir,69
-25,Pasta al pomodoro,Champagne Blend,66
-25,Pasta al pomodoro,Glera,66
-25,Pasta al pomodoro,Sparkling Blend,66
-25,Pasta al pomodoro,Gamay,62
-25,Pasta al pomodoro,Chardonnay,60
-25,Pasta al pomodoro,Grenache,57
-25,Pasta al pomodoro,Merlot,56
-25,Pasta al pomodoro,Syrah,56
-25,Pasta al pomodoro,Rosé,53
-25,Pasta al pomodoro,Riesling,52
-25,Pasta al pomodoro,Malbec,40
-25,Pasta al pomodoro,Zinfandel,38
-25,Pasta al pomodoro,Port,36
-25,Pasta al pomodoro,Gewürztraminer,25
-25,Pasta al pomodoro,Moscato,17
-26,Mushroom risotto,Chardonnay,29
-26,Mushroom risotto,Gewürztraminer,22
-26,Mushroom risotto,Barbera,8
-26,Mushroom risotto,Rosé,8
-26,Mushroom risotto,Albariño,5
-26,Mushroom risotto,Chenin Blanc,5
-26,Mushroom risotto,Grüner Veltliner,5
-26,Mushroom risotto,Pinot Grigio,5
-26,Mushroom risotto,Sauvignon Blanc,5
-26,Mushroom risotto,Champagne Blend,4
-26,Mushroom risotto,Glera,4
-26,Mushroom risotto,Sparkling Blend,4
-26,Mushroom risotto,Malbec,3
-26,Mushroom risotto,Grenache,2
-26,Mushroom risotto,Pinot Noir,2
-26,Mushroom risotto,Riesling,2
-26,Mushroom risotto,Cabernet Sauvignon,1
-26,Mushroom risotto,Gamay,1
-26,Mushroom risotto,Merlot,1
-26,Mushroom risotto,Moscato,1
-26,Mushroom risotto,Nebbiolo,1
-26,Mushroom risotto,Port,1
-26,Mushroom risotto,Sangiovese,1
-26,Mushroom risotto,Syrah,1
-26,Mushroom risotto,Tempranillo,1
-26,Mushroom risotto,Zinfandel,1
-27,Pizza Margherita,Chardonnay,44
-27,Pizza Margherita,Barbera,41
-27,Pizza Margherita,Albariño,37
-27,Pizza Margherita,Chenin Blanc,37
-27,Pizza Margherita,Grüner Veltliner,37
-27,Pizza Margherita,Pinot Grigio,37
-27,Pizza Margherita,Sauvignon Blanc,37
-27,Pizza Margherita,Cabernet Sauvignon,36
-27,Pizza Margherita,Nebbiolo,36
-27,Pizza Margherita,Sangiovese,36
-27,Pizza Margherita,Tempranillo,36
-27,Pizza Margherita,Champagne Blend,35
-27,Pizza Margherita,Glera,35
-27,Pizza Margherita,Pinot Noir,35
-27,Pizza Margherita,Sparkling Blend,35
-27,Pizza Margherita,Gamay,31
-27,Pizza Margherita,Rosé,30
-27,Pizza Margherita,Grenache,29
-27,Pizza Margherita,Merlot,28
-27,Pizza Margherita,Syrah,28
-27,Pizza Margherita,Riesling,27
-27,Pizza Margherita,Gewürztraminer,24
-27,Pizza Margherita,Malbec,21
-27,Pizza Margherita,Zinfandel,19
-27,Pizza Margherita,Port,18
-27,Pizza Margherita,Moscato,9
-28,Roast chicken,Barbera,83
-28,Roast chicken,Chardonnay,62
-28,Roast chicken,Pinot Noir,62
-28,Roast chicken,Albariño,60
-28,Roast chicken,Chenin Blanc,60
-28,Roast chicken,Grüner Veltliner,60
-28,Roast chicken,Pinot Grigio,60
-28,Roast chicken,Sauvignon Blanc,60
-28,Roast chicken,Champagne Blend,56
-28,Roast chicken,Glera,56
-28,Roast chicken,Sparkling Blend,56
-28,Roast chicken,Gamay,35
-28,Roast chicken,Rosé,35
-28,Roast chicken,Grenache,31
-28,Roast chicken,Cabernet Sauvignon,25
-28,Roast chicken,Nebbiolo,25
-28,Roast chicken,Sangiovese,25
-28,Roast chicken,Tempranillo,25
-28,Roast chicken,Malbec,14
-28,Roast chicken,Merlot,10
-28,Roast chicken,Syrah,10
-28,Roast chicken,Riesling,4
-28,Roast chicken,Zinfandel,4
-28,Roast chicken,Gewürztraminer,2
-28,Roast chicken,Moscato,1
-28,Roast chicken,Port,1
-29,Duck à l'orange,Barbera,83
-29,Duck à l'orange,Chardonnay,62
-29,Duck à l'orange,Pinot Noir,62
-29,Duck à l'orange,Albariño,60
-29,Duck à l'orange,Chenin Blanc,60
-29,Duck à l'orange,Grüner Veltliner,60
-29,Duck à l'orange,Pinot Grigio,60
-29,Duck à l'orange,Sauvignon Blanc,60
-29,Duck à l'orange,Champagne Blend,56
-29,Duck à l'orange,Glera,56
-29,Duck à l'orange,Sparkling Blend,56
-29,Duck à l'orange,Gamay,35
-29,Duck à l'orange,Rosé,35
-29,Duck à l'orange,Grenache,31
-29,Duck à l'orange,Cabernet Sauvignon,25
-29,Duck à l'orange,Nebbiolo,25
-29,Duck à l'orange,Sangiovese,25
-29,Duck à l'orange,Tempranillo,25
-29,Duck à l'orange,Malbec,14
-29,Duck à l'orange,Merlot,10
-29,Duck à l'orange,Syrah,10
-29,Duck à l'orange,Riesling,4
-29,Duck à l'orange,Zinfandel,4
-29,Duck à l'orange,Gewürztraminer,2
-29,Duck à l'orange,Moscato,1
-29,Duck à l'orange,Port,1
-30,Thai green curry with tofu,Albariño,40
-30,Thai green curry with tofu,Chenin Blanc,40
-30,Thai green curry with tofu,Grüner Veltliner,40
-30,Thai green curry with tofu,Pinot Grigio,40
-30,Thai green curry with tofu,Sauvignon Blanc,40
-30,Thai green curry with tofu,Champagne Blend,38
-30,Thai green curry with tofu,Glera,38
-30,Thai green curry with tofu,Sparkling Blend,38
-30,Thai green curry with tofu,Chardonnay,35
-30,Thai green curry with tofu,Riesling,35
-30,Thai green curry with tofu,Rosé,28
-30,Thai green curry with tofu,Gamay,19
-30,Thai green curry with tofu,Gewürztraminer,18
-30,Thai green curry with tofu,Barbera,16
-30,Thai green curry with tofu,Moscato,16
-30,Thai green curry with tofu,Pinot Noir,16
-30,Thai green curry with tofu,Grenache,2
-30,Thai green curry with tofu,Malbec,2
-30,Thai green curry with tofu,Cabernet Sauvignon,1
-30,Thai green curry with tofu,Merlot,1
-30,Thai green curry with tofu,Nebbiolo,1
-30,Thai green curry with tofu,Port,1
-30,Thai green curry with tofu,Sangiovese,1
-30,Thai green curry with tofu,Syrah,1
-30,Thai green curry with tofu,Tempranillo,1
-30,Thai green curry with tofu,Zinfandel,1
-31,Chickpea curry,Albariño,74
-31,Chickpea curry,Chenin Blanc,74
-31,Chickpea curry,Grüner Veltliner,74
-31,Chickpea curry,Pinot Grigio,74
-31,Chickpea curry,Sauvignon Blanc,74
-31,Chickpea curry,Champagne Blend,71
-31,Chickpea curry,Glera,71
-31,Chickpea curry,Sparkling Blend,71
-31,Chickpea curry,Riesling,68
-31,Chickpea curry,Rosé,48
-31,Chickpea curry,Chardonnay,41
-31,Chickpea curry,Gamay,37
-31,Chickpea curry,Moscato,30
-31,Chickpea curry,Pinot Noir,30
-31,Chickpea curry,Barbera,24
-31,Chickpea curry,Gewürztraminer,14
-31,Chickpea curry,Cabernet Sauvignon,2
-31,Chickpea curry,Grenache,2
-31,Chickpea curry,Nebbiolo,2
-31,Chickpea curry,Sangiovese,2
-31,Chickpea curry,Tempranillo,2
-31,Chickpea curry,Malbec,1
-31,Chickpea curry,Merlot,1
-31,Chickpea curry,Port,1
-31,Chickpea curry,Syrah,1
-31,Chickpea curry,Zinfandel,1
-32,Pork chops with apples,Chardonnay,62
-32,Pork chops with apples,Gewürztraminer,53
-32,Pork chops with apples,Barbera,50
-32,Pork chops with apples,Albariño,48
-32,Pork chops with apples,Chenin Blanc,48
-32,Pork chops with apples,Grüner Veltliner,48
-32,Pork chops with apples,Pinot Grigio,48
-32,Pork chops with apples,Sauvignon Blanc,48
-32,Pork chops with apples,Rosé,45
-32,Pork chops with apples,Champagne Blend,44
-32,Pork chops with apples,Glera,44
-32,Pork chops with apples,Sparkling Blend,44
-32,Pork chops with apples,Riesling,41
-32,Pork chops with apples,Grenache,40
-32,Pork chops with apples,Malbec,38
-32,Pork chops with apples,Cabernet Sauvignon,36
-32,Pork chops with apples,Nebbiolo,36
-32,Pork chops with apples,Sangiovese,36
-32,Pork chops with apples,Tempranillo,36
-32,Pork chops with apples,Pinot Noir,34
-32,Pork chops with apples,Merlot,33
-32,Pork chops with apples,Syrah,33
-32,Pork chops with apples,Zinfandel,31
-32,Pork chops with apples,Moscato,29
-32,Pork chops with apples,Port,25
-32,Pork chops with apples,Gamay,21
-33,Mac and cheese,Chardonnay,29
-33,Mac and cheese,Gewürztraminer,22
-33,Mac and cheese,Barbera,8
-33,Mac and cheese,Rosé,8
-33,Mac and cheese,Albariño,5
-33,Mac and cheese,Chenin Blanc,5
-33,Mac and cheese,Grüner Veltliner,5
-33,Mac and cheese,Pinot Grigio,5
-33,Mac and cheese,Sauvignon Blanc,5
-33,Mac and cheese,Champagne Blend,4
-33,Mac and cheese,Glera,4
-33,Mac and cheese,Sparkling Blend,4
-33,Mac and cheese,Malbec,3
-33,Mac and cheese,Grenache,2
-33,Mac and cheese,Pinot Noir,2
-33,Mac and cheese,Riesling,2
-33,Mac and cheese,Cabernet Sauvignon,1
-33,Mac and cheese,Gamay,1
-33,Mac and cheese,Merlot,1
-33,Mac and cheese,Moscato,1
-33,Mac and cheese,Nebbiolo,1
-33,Mac and cheese,Port,1
-33,Mac and cheese,Sangiovese,1
-33,Mac and cheese,Syrah,1
-33,Mac and cheese,Tempranillo,1
-33,Mac and cheese,Zinfandel,1
-34,Stir-fried tofu with vegetables,Albariño,74
-34,Stir-fried tofu with vegetables,Chenin Blanc,74
-34,Stir-fried tofu with vegetables,Grüner Veltliner,74
-34,Stir-fried tofu with vegetables,Pinot Grigio,74
-34,Stir-fried tofu with vegetables,Sauvignon Blanc,74
-34,Stir-fried tofu with vegetables,Champagne Blend,71
-34,Stir-fried tofu with vegetables,Glera,71
-34,Stir-fried tofu with vegetables,Sparkling Blend,71
-34,Stir-fried tofu with vegetables,Riesling,68
-34,Stir-fried tofu with vegetables,Rosé,48
-34,Stir-fried tofu with vegetables,Chardonnay,41
-34,Stir-fried tofu with vegetables,Gamay,37
-34,Stir-fried tofu with vegetables,Moscato,30
-34,Stir-fried tofu with vegetables,Pinot Noir,30
-34,Stir-fried tofu with vegetables,Barbera,24
-34,Stir-fried tofu with vegetables,Gewürztraminer,14
-34,Stir-fried tofu with vegetables,Cabernet Sauvignon,2
-34,Stir-fried tofu with vegetables,Grenache,2
-34,Stir-fried tofu with vegetables,Nebbiolo,2
-34,Stir-fried tofu with vegetables,Sangiovese,2
-34,Stir-fried tofu with vegetables,Tempranillo,2
-34,Stir-fried tofu with vegetables,Malbec,1
-34,Stir-fried tofu with vegetables,Merlot,1
-34,Stir-fried tofu with vegetables,Port,1
-34,Stir-fried tofu with vegetables,Syrah,1
-34,Stir-fried tofu with vegetables,Zinfandel,1
-35,Cheese fondue,Chardonnay,44
-35,Cheese fondue,Barbera,41
-35,Cheese fondue,Albariño,37
-35,Cheese fondue,Chenin Blanc,37
-35,Cheese fondue,Grüner Veltliner,37
-35,Cheese fondue,Pinot Grigio,37
-35,Cheese fondue,Sauvignon Blanc,37
-35,Cheese fondue,Cabernet Sauvignon,36
-35,Cheese fondue,Nebbiolo,36
-35,Cheese fondue,Sangiovese,36
-35,Cheese fondue,Tempranillo,36
-35,Cheese fondue,Champagne Blend,35
-35,Cheese fondue,Glera,35
-35,Cheese fondue,Pinot Noir,35
-35,Cheese fondue,Sparkling Blend,35
-35,Cheese fondue,Gamay,31
-35,Cheese fondue,Rosé,30
-35,Cheese fondue,Grenache,29
-35,Cheese fondue,Merlot,28
-35,Cheese fondue,Syrah,28
-35,Cheese fondue,Riesling,27
-35,Cheese fondue,Gewürztraminer,24
-35,Cheese fondue,Malbec,21
-35,Cheese fondue,Zinfandel,19
-35,Cheese fondue,Port,18
-35,Cheese fondue,Moscato,9
-36,Wiener schnitzel,Barbera,79
-36,Wiener schnitzel,Albariño,65
-36,Wiener schnitzel,Chenin Blanc,65
-36,Wiener schnitzel,Grüner Veltliner,65
-36,Wiener schnitzel,Pinot Grigio,65
-36,Wiener schnitzel,Pinot Noir,65
-36,Wiener schnitzel,Sauvignon Blanc,65
-36,Wiener schnitzel,Champagne Blend,61
-36,Wiener schnitzel,Chardonnay,61
-36,Wiener schnitzel,Glera,61
-36,Wiener schnitzel,Sparkling Blend,61
-36,Wiener schnitzel,Cabernet Sauvignon,49
-36,Wiener schnitzel,Gamay,49
-36,Wiener schnitzel,Nebbiolo,49
-36,Wiener schnitzel,Sangiovese,49
-36,Wiener schnitzel,Tempranillo,49
-36,Wiener schnitzel,Grenache,44
-36,Wiener schnitzel,Rosé,44
-36,Wiener schnitzel,Merlot,33
-36,Wiener schnitzel,Syrah,33
-36,Wiener schnitzel,Riesling,28
-36,Wiener schnitzel,Malbec,27
-36,Wiener schnitzel,Zinfandel,21
-36,Wiener schnitzel,Port,18
-36,Wiener schnitzel,Gewürztraminer,13
-36,Wiener schnitzel,Moscato,8
-37,Paella,Albariño,65
-37,Paella,Champagne Blend,65
-37,Paella,Chenin Blanc,65
-37,Paella,Glera,65
-37,Paella,Grüner Veltliner,65
-37,Paella,Pinot Grigio,65
-37,Paella,Sauvignon Blanc,65
-37,Paella,Sparkling Blend,65
-37,Paella,Rosé,25
-37,Paella,Gamay,18
-37,Paella,Riesling,17
-37,Paella,Chardonnay,10
-37,Paella,Pinot Noir,6
-37,Paella,Barbera,2
-37,Paella,Cabernet Sauvignon,1
-37,Paella,Gewürztraminer,1
-37,Paella,Grenache,1
-37,Paella,Malbec,1
-37,Paella,Merlot,1
-37,Paella,Moscato,1
-37,Paella,Nebbiolo,1
-37,Paella,Port,1
-37,Paella,Sangiovese,1
-37,Paella,Syrah,1
-37,Paella,Tempranillo,1
-37,Paella,Zinfandel,1
-38,Spaghetti carbonara,Chardonnay,45
-38,Spaghetti carbonara,Gewürztraminer,37
-38,Spaghetti carbonara,Barbera,29
-38,Spaghetti carbonara,Albariño,26
-38,Spaghetti carbonara,Chenin Blanc,26
-38,Spaghetti carbonara,Grüner Veltliner,26
-38,Spaghetti carbonara,Pinot Grigio,26
-38,Spaghetti carbonara,Rosé,26
-38,Spaghetti carbonara,Sauvignon Blanc,26
-38,Spaghetti carbonara,Champagne Blend,24
-38,Spaghetti carbonara,Glera,24
-38,Spaghetti carbonara,Sparkling Blend,24
-38,Spaghetti carbonara,Riesling,22
-38,Spaghetti carbonara,Grenache,21
-38,Spaghetti carbonara,Malbec,20
-38,Spaghetti carbonara,Cabernet Sauvignon,18
-38,Spaghetti carbonara,Nebbiolo,18
-38,Spaghetti carbonara,Pinot Noir,18
-38,Spaghetti carbonara,Sangiovese,18
-38,Spaghetti carbonara,Tempranillo,18
-38,Spaghetti carbonara,Merlot,17
-38,Spaghetti carbonara,Syrah,17
-38,Spaghetti carbonara,Zinfandel,16
-38,Spaghetti carbonara,Moscato,15
-38,Spaghetti carbonara,Port,12
-38,Spaghetti carbonara,Gamay,11
-39,Lasagna,Cabernet Sauvignon,66
-39,Lasagna,Nebbiolo,66
-39,Lasagna,Sangiovese,66
-39,Lasagna,Tempranillo,66
-39,Lasagna,Merlot,63
-39,Lasagna,Syrah,63
-39,Lasagna,Zinfandel,59
-39,Lasagna,Grenache,40
-39,Lasagna,Barbera,38
-39,Lasagna,Malbec,36
-39,Lasagna,Albariño,35
-39,Lasagna,Chenin Blanc,35
-39,Lasagna,Grüner Veltliner,35
-39,Lasagna,Pinot Grigio,35
-39,Lasagna,Pinot Noir,35
-39,Lasagna,Sauvignon Blanc,35
-39,Lasagna,Champagne Blend,33
-39,Lasagna,Glera,33
-39,Lasagna,Sparkling Blend,33
-39,Lasagna,Gamay,31
-39,Lasagna,Chardonnay,30
-39,Lasagna,Rosé,27
-39,Lasagna,Riesling,26
-39,Lasagna,Port,18
-39,Lasagna,Gewürztraminer,13
-39,Lasagna,Moscato,8
-40,Eggplant parmigiana,Chardonnay,44
-40,Eggplant parmigiana,Barbera,41
-40,Eggplant parmigiana,Albariño,37
-40,Eggplant parmigiana,Chenin Blanc,37
-40,Eggplant parmigiana,Grüner Veltliner,37
-40,Eggplant parmigiana,Pinot Grigio,37
-40,Eggplant parmigiana,Sauvignon Blanc,37
-40,Eggplant parmigiana,Cabernet Sauvignon,36
-40,Eggplant parmigiana,Nebbiolo,36
-40,Eggplant parmigiana,Sangiovese,36
-40,Eggplant parmigiana,Tempranillo,36
-40,Eggplant parmigiana,Champagne Blend,35
-40,Eggplant parmigiana,Glera,35
-40,Eggplant parmigiana,Pinot Noir,35
-40,Eggplant parmigiana,Sparkling Blend,35
-40,Eggplant parmigiana,Gamay,31
-40,Eggplant parmigiana,Rosé,30
-40,Eggplant parmigiana,Grenache,29
-40,Eggplant parmigiana,Merlot,28
-40,Eggplant parmigiana,Syrah,28
-40,Eggplant parmigiana,Riesling,27
-40,Eggplant parmigiana,Gewürztraminer,24
-40,Eggplant parmigiana,Malbec,21
-40,Eggplant parmigiana,Zinfandel,19
-40,Eggplant parmigiana,Port,18
-40,Eggplant parmigiana,Moscato,9
-41,Pad thai,Albariño,72
-41,Pad thai,Chenin Blanc,72
-41,Pad thai,Grüner Veltliner,72
-41,Pad thai,Pinot Grigio,72
-41,Pad thai,Sauvignon Blanc,72
-41,Pad thai,Champagne Blend,68
-41,Pad thai,Glera,68
-41,Pad thai,Sparkling Blend,68
-41,Pad thai,Riesling,60
-41,Pad thai,Rosé,51
-41,Pad thai,Chardonnay,50
-41,Pad thai,Gamay,50
-41,Pad thai,Pinot Noir,50
-41,Pad thai,Barbera,49
-41,Pad thai,Cabernet Sauvignon,37
-41,Pad thai,Nebbiolo,37
-41,Pad thai,Sangiovese,37
-41,Pad thai,Tempranillo,37
-41,Pad thai,Grenache,30
-41,Pad thai,Merlot,28
-41,Pad thai,Syrah,28
-41,Pad thai,Moscato,23
-41,Pad thai,Gewürztraminer,20
-41,Pad thai,Malbec,20
-41,Pad thai,Port,19
-41,Pad thai,Zinfandel,19
-42,Coq au vin,Barbera,83
-42,Coq au vin,Chardonnay,62
-42,Coq au vin,Pinot Noir,62
-42,Coq au vin,Albariño,60
-42,Coq au vin,Chenin Blanc,60
-42,Coq au vin,Grüner Veltliner,60
-42,Coq au vin,Pinot Grigio,60
-42,Coq au vin,Sauvignon Blanc,60
-42,Coq au vin,Champagne Blend,56
-42,Coq au vin,Glera,56
-42,Coq au vin,Sparkling Blend,56
-42,Coq au vin,Gamay,35
-42,Coq au vin,Rosé,35
-42,Coq au vin,Grenache,31
-42,Coq au vin,Cabernet Sauvignon,25
-42,Coq au vin,Nebbiolo,25
-42,Coq au vin,Sangiovese,25
-42,Coq au vin,Tempranillo,25
-42,Coq au vin,Malbec,14
-42,Coq au vin,Merlot,10
-42,Coq au vin,Syrah,10
-42,Coq au vin,Riesling,4
-42,Coq au vin,Zinfandel,4
-42,Coq au vin,Gewürztraminer,2
-42,Coq au vin,Moscato,1
-42,Coq au vin,Port,1
-43,Ratatouille,Barbera,75
-43,Ratatouille,Cabernet Sauvignon,72
-43,Ratatouille,Nebbiolo,72
-43,Ratatouille,Sangiovese,72
-43,Ratatouille,Tempranillo,72
-43,Ratatouille,Albariño,70
-43,Ratatouille,Chenin Blanc,70
-43,Ratatouille,Grüner Veltliner,70
-43,Ratatouille,Pinot Grigio,70
-43,Ratatouille,Sauvignon Blanc,70
-43,Ratatouille,Pinot Noir,69
-43,Ratatouille,Champagne Blend,66
-43,Ratatouille,Glera,66
-43,Ratatouille,Sparkling Blend,66
-43,Ratatouille,Gamay,62
-43,Ratatouille,Chardonnay,60
-43,Ratatouille,Grenache,57
-43,Ratatouille,Merlot,56
-43,Ratatouille,Syrah,56
-43,Ratatouille,Rosé,53
-43,Ratatouille,Riesling,52
-43,Ratatouille,Malbec,40
-43,Ratatouille,Zinfandel,38
-43,Ratatouille,Port,36
-43,Ratatouille,Gewürztraminer,25
-43,Ratatouille,Moscato,17
-44,Sushi platter,Albariño,65
-44,Sushi platter,Champagne Blend,65
-44,Sushi platter,Chenin Blanc,65
-44,Sushi platter,Glera,65
-44,Sushi platter,Grüner Veltliner,65
-44,Sushi platter,Pinot Grigio,65
-44,Sushi platter,Sauvignon Blanc,65
-44,Sushi platter,Sparkling Blend,65
-44,Sushi platter,Rosé,25
-44,Sushi platter,Gamay,18
-44,Sushi platter,Riesling,17
-44,Sushi platter,Chardonnay,10
-44,Sushi platter,Pinot Noir,6
-44,Sushi platter,Barbera,2
-44,Sushi platter,Cabernet Sauvignon,1
-44,Sushi platter,Gewürztraminer,1
-44,Sushi platter,Grenache,1
-44,Sushi platter,Malbec,1
-44,Sushi platter,Merlot,1
-44,Sushi platter,Moscato,1
-44,Sushi platter,Nebbiolo,1
-44,Sushi platter,Port,1
-44,Sushi platter,Sangiovese,1
-44,Sushi platter,Syrah,1
-44,Sushi platter,Tempranillo,1
-44,Sushi platter,Zinfandel,1
-45,Zürcher Geschnetzeltes,Chardonnay,29
-45,Zürcher Geschnetzeltes,Gewürztraminer,22
-45,Zürcher Geschnetzeltes,Barbera,8
-45,Zürcher Geschnetzeltes,Rosé,8
-45,Zürcher Geschnetzeltes,Albariño,5
-45,Zürcher Geschnetzeltes,Chenin Blanc,5
-45,Zürcher Geschnetzeltes,Grüner Veltliner,5
-45,Zürcher Geschnetzeltes,Pinot Grigio,5
-45,Zürcher Geschnetzeltes,Sauvignon Blanc,5
-45,Zürcher Geschnetzeltes,Champagne Blend,4
-45,Zürcher Geschnetzeltes,Glera,4
-45,Zürcher Geschnetzeltes,Sparkling Blend,4
-45,Zürcher Geschnetzeltes,Malbec,3
-45,Zürcher Geschnetzeltes,Grenache,2
-45,Zürcher Geschnetzeltes,Pinot Noir,2
-45,Zürcher Geschnetzeltes,Riesling,2
-45,Zürcher Geschnetzeltes,Cabernet Sauvignon,1
-45,Zürcher Geschnetzeltes,Gamay,1
-45,Zürcher Geschnetzeltes,Merlot,1
-45,Zürcher Geschnetzeltes,Moscato,1
-45,Zürcher Geschnetzeltes,Nebbiolo,1
-45,Zürcher Geschnetzeltes,Port,1
-45,Zürcher Geschnetzeltes,Sangiovese,1
-45,Zürcher Geschnetzeltes,Syrah,1
-45,Zürcher Geschnetzeltes,Tempranillo,1
-45,Zürcher Geschnetzeltes,Zinfandel,1
-46,Raclette,Chardonnay,44
-46,Raclette,Barbera,41
-46,Raclette,Albariño,37
-46,Raclette,Chenin Blanc,37
-46,Raclette,Grüner Veltliner,37
-46,Raclette,Pinot Grigio,37
-46,Raclette,Sauvignon Blanc,37
-46,Raclette,Cabernet Sauvignon,36
-46,Raclette,Nebbiolo,36
-46,Raclette,Sangiovese,36
-46,Raclette,Tempranillo,36
-46,Raclette,Champagne Blend,35
-46,Raclette,Glera,35
-46,Raclette,Pinot Noir,35
-46,Raclette,Sparkling Blend,35
-46,Raclette,Gamay,31
-46,Raclette,Rosé,30
-46,Raclette,Grenache,29
-46,Raclette,Merlot,28
-46,Raclette,Syrah,28
-46,Raclette,Riesling,27
-46,Raclette,Gewürztraminer,24
-46,Raclette,Malbec,21
-46,Raclette,Zinfandel,19
-46,Raclette,Port,18
-46,Raclette,Moscato,9
-47,Moules-frites,Albariño,65
-47,Moules-frites,Champagne Blend,65
-47,Moules-frites,Chenin Blanc,65
-47,Moules-frites,Glera,65
-47,Moules-frites,Grüner Veltliner,65
-47,Moules-frites,Pinot Grigio,65
-47,Moules-frites,Sauvignon Blanc,65
-47,Moules-frites,Sparkling Blend,65
-47,Moules-frites,Rosé,25
-47,Moules-frites,Gamay,18
-47,Moules-frites,Riesling,17
-47,Moules-frites,Chardonnay,10
-47,Moules-frites,Pinot Noir,6
-47,Moules-frites,Barbera,2
-47,Moules-frites,Cabernet Sauvignon,1
-47,Moules-frites,Gewürztraminer,1
-47,Moules-frites,Grenache,1
-47,Moules-frites,Malbec,1
-47,Moules-frites,Merlot,1
-47,Moules-frites,Moscato,1
-47,Moules-frites,Nebbiolo,1
-47,Moules-frites,Port,1
-47,Moules-frites,Sangiovese,1
-47,Moules-frites,Syrah,1
-47,Moules-frites,Tempranillo,1
-47,Moules-frites,Zinfandel,1
-48,Pasta alla Norma,Barbera,75
-48,Pasta alla Norma,Cabernet Sauvignon,72
-48,Pasta alla Norma,Nebbiolo,72
-48,Pasta alla Norma,Sangiovese,72
-48,Pasta alla Norma,Tempranillo,72
-48,Pasta alla Norma,Albariño,70
-48,Pasta alla Norma,Chenin Blanc,70
-48,Pasta alla Norma,Grüner Veltliner,70
-48,Pasta alla Norma,Pinot Grigio,70
-48,Pasta alla Norma,Sauvignon Blanc,70
-48,Pasta alla Norma,Pinot Noir,69
-48,Pasta alla Norma,Champagne Blend,66
-48,Pasta alla Norma,Glera,66
-48,Pasta alla Norma,Sparkling Blend,66
-48,Pasta alla Norma,Gamay,62
-48,Pasta alla Norma,Chardonnay,60
-48,Pasta alla Norma,Grenache,57
-48,Pasta alla Norma,Merlot,56
-48,Pasta alla Norma,Syrah,56
-48,Pasta alla Norma,Rosé,53
-48,Pasta alla Norma,Riesling,52
-48,Pasta alla Norma,Malbec,40
-48,Pasta alla Norma,Zinfandel,38
-48,Pasta alla Norma,Port,36
-48,Pasta alla Norma,Gewürztraminer,25
-48,Pasta alla Norma,Moscato,17
-49,Ossobuco,Zinfandel,79
-49,Ossobuco,Merlot,70
-49,Ossobuco,Syrah,70
-49,Ossobuco,Cabernet Sauvignon,60
-49,Ossobuco,Nebbiolo,60
-49,Ossobuco,Sangiovese,60
-49,Ossobuco,Tempranillo,60
-49,Ossobuco,Malbec,32
-49,Ossobuco,Grenache,22
-49,Ossobuco,Barbera,2
-49,Ossobuco,Albariño,1
-49,Ossobuco,Champagne Blend,1
-49,Ossobuco,Chardonnay,1
-49,Ossobuco,Chenin Blanc,1
-49,Ossobuco,Gamay,1
-49,Ossobuco,Gewürztraminer,1
-49,Ossobuco,Glera,1
-49,Ossobuco,Grüner Veltliner,1
-49,Ossobuco,Moscato,1
-49,Ossobuco,Pinot Grigio,1
-49,Ossobuco,Pinot Noir,1
-49,Ossobuco,Port,1
-49,Ossobuco,Riesling,1
-49,Ossobuco,Rosé,1
-49,Ossobuco,Sauvignon Blanc,1
-49,Ossobuco,Sparkling Blend,1
-50,Chicken tikka masala,Albariño,67
-50,Chicken tikka masala,Chenin Blanc,67
-50,Chicken tikka masala,Grüner Veltliner,67
-50,Chicken tikka masala,Pinot Grigio,67
-50,Chicken tikka masala,Sauvignon Blanc,67
-50,Chicken tikka masala,Champagne Blend,63
-50,Chicken tikka masala,Glera,63
-50,Chicken tikka masala,Sparkling Blend,63
-50,Chicken tikka masala,Barbera,54
-50,Chicken tikka masala,Chardonnay,51
-50,Chicken tikka masala,Pinot Noir,46
-50,Chicken tikka masala,Rosé,42
-50,Chicken tikka masala,Gamay,36
-50,Chicken tikka masala,Riesling,36
-50,Chicken tikka masala,Grenache,17
-50,Chicken tikka masala,Moscato,15
-50,Chicken tikka masala,Cabernet Sauvignon,13
-50,Chicken tikka masala,Nebbiolo,13
-50,Chicken tikka masala,Sangiovese,13
-50,Chicken tikka masala,Tempranillo,13
-50,Chicken tikka masala,Gewürztraminer,8
-50,Chicken tikka masala,Malbec,7
-50,Chicken tikka masala,Merlot,5
-50,Chicken tikka masala,Syrah,5
-50,Chicken tikka masala,Zinfandel,2
-50,Chicken tikka masala,Port,1
-51,Chocolate mousse,Gewürztraminer,55
-51,Chocolate mousse,Chardonnay,45
-51,Chocolate mousse,Barbera,39
-51,Chocolate mousse,Malbec,20
-51,Chocolate mousse,Grenache,13
-51,Chocolate mousse,Rosé,12
-51,Chocolate mousse,Pinot Noir,10
-51,Chocolate mousse,Moscato,9
-51,Chocolate mousse,Albariño,8
-51,Chocolate mousse,Chenin Blanc,8
-51,Chocolate mousse,Grüner Veltliner,8
-51,Chocolate mousse,Pinot Grigio,8
-51,Chocolate mousse,Sauvignon Blanc,8
-51,Chocolate mousse,Champagne Blend,7
-51,Chocolate mousse,Glera,7
-51,Chocolate mousse,Riesling,7
-51,Chocolate mousse,Sparkling Blend,7
-51,Chocolate mousse,Zinfandel,4
-51,Chocolate mousse,Gamay,2
-51,Chocolate mousse,Merlot,2
-51,Chocolate mousse,Syrah,2
-51,Chocolate mousse,Cabernet Sauvignon,1
-51,Chocolate mousse,Nebbiolo,1
-51,Chocolate mousse,Port,1
-51,Chocolate mousse,Sangiovese,1
-51,Chocolate mousse,Tempranillo,1
-52,Lemon tart,Gewürztraminer,55
-52,Lemon tart,Chardonnay,45
-52,Lemon tart,Barbera,39
-52,Lemon tart,Malbec,20
-52,Lemon tart,Grenache,13
-52,Lemon tart,Rosé,12
-52,Lemon tart,Pinot Noir,10
-52,Lemon tart,Moscato,9
-52,Lemon tart,Albariño,8
-52,Lemon tart,Chenin Blanc,8
-52,Lemon tart,Grüner Veltliner,8
-52,Lemon tart,Pinot Grigio,8
-52,Lemon tart,Sauvignon Blanc,8
-52,Lemon tart,Champagne Blend,7
-52,Lemon tart,Glera,7
-52,Lemon tart,Riesling,7
-52,Lemon tart,Sparkling Blend,7
-52,Lemon tart,Zinfandel,4
-52,Lemon tart,Gamay,2
-52,Lemon tart,Merlot,2
-52,Lemon tart,Syrah,2
-52,Lemon tart,Cabernet Sauvignon,1
-52,Lemon tart,Nebbiolo,1
-52,Lemon tart,Port,1
-52,Lemon tart,Sangiovese,1
-52,Lemon tart,Tempranillo,1
-53,Cheesecake,Gewürztraminer,55
-53,Cheesecake,Chardonnay,45
-53,Cheesecake,Barbera,39
-53,Cheesecake,Malbec,20
-53,Cheesecake,Grenache,13
-53,Cheesecake,Rosé,12
-53,Cheesecake,Pinot Noir,10
-53,Cheesecake,Moscato,9
-53,Cheesecake,Albariño,8
-53,Cheesecake,Chenin Blanc,8
-53,Cheesecake,Grüner Veltliner,8
-53,Cheesecake,Pinot Grigio,8
-53,Cheesecake,Sauvignon Blanc,8
-53,Cheesecake,Champagne Blend,7
-53,Cheesecake,Glera,7
-53,Cheesecake,Riesling,7
-53,Cheesecake,Sparkling Blend,7
-53,Cheesecake,Zinfandel,4
-53,Cheesecake,Gamay,2
-53,Cheesecake,Merlot,2
-53,Cheesecake,Syrah,2
-53,Cheesecake,Cabernet Sauvignon,1
-53,Cheesecake,Nebbiolo,1
-53,Cheesecake,Port,1
-53,Cheesecake,Sangiovese,1
-53,Cheesecake,Tempranillo,1
-54,Fruit sorbet with berries,Gewürztraminer,55
-54,Fruit sorbet with berries,Chardonnay,45
-54,Fruit sorbet with berries,Barbera,39
-54,Fruit sorbet with berries,Malbec,20
-54,Fruit sorbet with berries,Grenache,13
-54,Fruit sorbet with berries,Rosé,12
-54,Fruit sorbet with berries,Pinot Noir,10
-54,Fruit sorbet with berries,Moscato,9
-54,Fruit sorbet with berries,Albariño,8
-54,Fruit sorbet with berries,Chenin Blanc,8
-54,Fruit sorbet with berries,Grüner Veltliner,8
-54,Fruit sorbet with berries,Pinot Grigio,8
-54,Fruit sorbet with berries,Sauvignon Blanc,8
-54,Fruit sorbet with berries,Champagne Blend,7
-54,Fruit sorbet with berries,Glera,7
-54,Fruit sorbet with berries,Riesling,7
-54,Fruit sorbet with berries,Sparkling Blend,7
-54,Fruit sorbet with berries,Zinfandel,4
-54,Fruit sorbet with berries,Gamay,2
-54,Fruit sorbet with berries,Merlot,2
-54,Fruit sorbet with berries,Syrah,2
-54,Fruit sorbet with berries,Cabernet Sauvignon,1
-54,Fruit sorbet with berries,Nebbiolo,1
-54,Fruit sorbet with berries,Port,1
-54,Fruit sorbet with berries,Sangiovese,1
-54,Fruit sorbet with berries,Tempranillo,1
-55,Cheese platter,Chardonnay,29
-55,Cheese platter,Gewürztraminer,22
-55,Cheese platter,Barbera,8
-55,Cheese platter,Rosé,8
-55,Cheese platter,Albariño,5
-55,Cheese platter,Chenin Blanc,5
-55,Cheese platter,Grüner Veltliner,5
-55,Cheese platter,Pinot Grigio,5
-55,Cheese platter,Sauvignon Blanc,5
-55,Cheese platter,Champagne Blend,4
-55,Cheese platter,Glera,4
-55,Cheese platter,Sparkling Blend,4
-55,Cheese platter,Malbec,3
-55,Cheese platter,Grenache,2
-55,Cheese platter,Pinot Noir,2
-55,Cheese platter,Riesling,2
-55,Cheese platter,Cabernet Sauvignon,1
-55,Cheese platter,Gamay,1
-55,Cheese platter,Merlot,1
-55,Cheese platter,Moscato,1
-55,Cheese platter,Nebbiolo,1
-55,Cheese platter,Port,1
-55,Cheese platter,Sangiovese,1
-55,Cheese platter,Syrah,1
-55,Cheese platter,Tempranillo,1
-55,Cheese platter,Zinfandel,1
-56,Tiramisu,Gewürztraminer,55
-56,Tiramisu,Chardonnay,45
-56,Tiramisu,Barbera,39
-56,Tiramisu,Malbec,20
-56,Tiramisu,Grenache,13
-56,Tiramisu,Rosé,12
-56,Tiramisu,Pinot Noir,10
-56,Tiramisu,Moscato,9
-56,Tiramisu,Albariño,8
-56,Tiramisu,Chenin Blanc,8
-56,Tiramisu,Grüner Veltliner,8
-56,Tiramisu,Pinot Grigio,8
-56,Tiramisu,Sauvignon Blanc,8
-56,Tiramisu,Champagne Blend,7
-56,Tiramisu,Glera,7
-56,Tiramisu,Riesling,7
-56,Tiramisu,Sparkling Blend,7
-56,Tiramisu,Zinfandel,4
-56,Tiramisu,Gamay,2
-56,Tiramisu,Merlot,2
-56,Tiramisu,Syrah,2
-56,Tiramisu,Cabernet Sauvignon,1
-56,Tiramisu,Nebbiolo,1
-56,Tiramisu,Port,1
-56,Tiramisu,Sangiovese,1
-56,Tiramisu,Tempranillo,1
-57,Crème brûlée,Gewürztraminer,55
-57,Crème brûlée,Chardonnay,45
-57,Crème brûlée,Barbera,39
-57,Crème brûlée,Malbec,20
-57,Crème brûlée,Grenache,13
-57,Crème brûlée,Rosé,12
-57,Crème brûlée,Pinot Noir,10
-57,Crème brûlée,Moscato,9
-57,Crème brûlée,Albariño,8
-57,Crème brûlée,Chenin Blanc,8
-57,Crème brûlée,Grüner Veltliner,8
-57,Crème brûlée,Pinot Grigio,8
-57,Crème brûlée,Sauvignon Blanc,8
-57,Crème brûlée,Champagne Blend,7
-57,Crème brûlée,Glera,7
-57,Crème brûlée,Riesling,7
-57,Crème brûlée,Sparkling Blend,7
-57,Crème brûlée,Zinfandel,4
-57,Crème brûlée,Gamay,2
-57,Crème brûlée,Merlot,2
-57,Crème brûlée,Syrah,2
-57,Crème brûlée,Cabernet Sauvignon,1
-57,Crème brûlée,Nebbiolo,1
-57,Crème brûlée,Port,1
-57,Crème brûlée,Sangiovese,1
-57,Crème brûlée,Tempranillo,1
-58,Apple strudel,Gewürztraminer,55
-58,Apple strudel,Chardonnay,45
-58,Apple strudel,Barbera,39
-58,Apple strudel,Malbec,20
-58,Apple strudel,Grenache,13
-58,Apple strudel,Rosé,12
-58,Apple strudel,Pinot Noir,10
-58,Apple strudel,Moscato,9
-58,Apple strudel,Albariño,8
-58,Apple strudel,Chenin Blanc,8
-58,Apple strudel,Grüner Veltliner,8
-58,Apple strudel,Pinot Grigio,8
-58,Apple strudel,Sauvignon Blanc,8
-58,Apple strudel,Champagne Blend,7
-58,Apple strudel,Glera,7
-58,Apple strudel,Riesling,7
-58,Apple strudel,Sparkling Blend,7
-58,Apple strudel,Zinfandel,4
-58,Apple strudel,Gamay,2
-58,Apple strudel,Merlot,2
-58,Apple strudel,Syrah,2
-58,Apple strudel,Cabernet Sauvignon,1
-58,Apple strudel,Nebbiolo,1
-58,Apple strudel,Port,1
-58,Apple strudel,Sangiovese,1
-58,Apple strudel,Tempranillo,1
-59,Panna cotta,Gewürztraminer,55
-59,Panna cotta,Chardonnay,45
-59,Panna cotta,Barbera,39
-59,Panna cotta,Malbec,20
-59,Panna cotta,Grenache,13
-59,Panna cotta,Rosé,12
-59,Panna cotta,Pinot Noir,10
-59,Panna cotta,Moscato,9
-59,Panna cotta,Albariño,8
-59,Panna cotta,Chenin Blanc,8
-59,Panna cotta,Grüner Veltliner,8
-59,Panna cotta,Pinot Grigio,8
-59,Panna cotta,Sauvignon Blanc,8
-59,Panna cotta,Champagne Blend,7
-59,Panna cotta,Glera,7
-59,Panna cotta,Riesling,7
-59,Panna cotta,Sparkling Blend,7
-59,Panna cotta,Zinfandel,4
-59,Panna cotta,Gamay,2
-59,Panna cotta,Merlot,2
-59,Panna cotta,Syrah,2
-59,Panna cotta,Cabernet Sauvignon,1
-59,Panna cotta,Nebbiolo,1
-59,Panna cotta,Port,1
-59,Panna cotta,Sangiovese,1
-59,Panna cotta,Tempranillo,1
-60,Tarte Tatin,Gewürztraminer,55
-60,Tarte Tatin,Chardonnay,45
-60,Tarte Tatin,Barbera,39
-60,Tarte Tatin,Malbec,20
-60,Tarte Tatin,Grenache,13
-60,Tarte Tatin,Rosé,12
-60,Tarte Tatin,Pinot Noir,10
-60,Tarte Tatin,Moscato,9
-60,Tarte Tatin,Albariño,8
-60,Tarte Tatin,Chenin Blanc,8
-60,Tarte Tatin,Grüner Veltliner,8
-60,Tarte Tatin,Pinot Grigio,8
-60,Tarte Tatin,Sauvignon Blanc,8
-60,Tarte Tatin,Champagne Blend,7
-60,Tarte Tatin,Glera,7
-60,Tarte Tatin,Riesling,7
-60,Tarte Tatin,Sparkling Blend,7
-60,Tarte Tatin,Zinfandel,4
-60,Tarte Tatin,Gamay,2
-60,Tarte Tatin,Merlot,2
-60,Tarte Tatin,Syrah,2
-60,Tarte Tatin,Cabernet Sauvignon,1
-60,Tarte Tatin,Nebbiolo,1
-60,Tarte Tatin,Port,1
-60,Tarte Tatin,Sangiovese,1
-60,Tarte Tatin,Tempranillo,1
+dish_id,dish,wine_type,score,probability
+1,Caprese salad,Barbera,75,0.7478
+1,Caprese salad,Cabernet Sauvignon,72,0.7247
+1,Caprese salad,Nebbiolo,72,0.7247
+1,Caprese salad,Sangiovese,72,0.7247
+1,Caprese salad,Tempranillo,72,0.7247
+1,Caprese salad,Albariño,70,0.6983
+1,Caprese salad,Chenin Blanc,70,0.6983
+1,Caprese salad,Grüner Veltliner,70,0.6983
+1,Caprese salad,Pinot Grigio,70,0.6983
+1,Caprese salad,Sauvignon Blanc,70,0.6983
+1,Caprese salad,Pinot Noir,69,0.6881
+1,Caprese salad,Champagne Blend,66,0.6563
+1,Caprese salad,Glera,66,0.6563
+1,Caprese salad,Sparkling Blend,66,0.6563
+1,Caprese salad,Gamay,62,0.6213
+1,Caprese salad,Chardonnay,60,0.6007
+1,Caprese salad,Grenache,57,0.5746
+1,Caprese salad,Merlot,56,0.56
+1,Caprese salad,Syrah,56,0.56
+1,Caprese salad,Rosé,53,0.5281
+1,Caprese salad,Riesling,52,0.5188
+1,Caprese salad,Malbec,40,0.3951
+1,Caprese salad,Zinfandel,38,0.3809
+1,Caprese salad,Port,36,0.3635
+1,Caprese salad,Gewürztraminer,25,0.2531
+1,Caprese salad,Moscato,17,0.1669
+2,Oysters Rockefeller,Albariño,35,0.3473
+2,Oysters Rockefeller,Champagne Blend,35,0.3468
+2,Oysters Rockefeller,Chenin Blanc,35,0.3473
+2,Oysters Rockefeller,Glera,35,0.3468
+2,Oysters Rockefeller,Grüner Veltliner,35,0.3473
+2,Oysters Rockefeller,Pinot Grigio,35,0.3473
+2,Oysters Rockefeller,Sauvignon Blanc,35,0.3473
+2,Oysters Rockefeller,Sparkling Blend,35,0.3468
+2,Oysters Rockefeller,Chardonnay,19,0.1914
+2,Oysters Rockefeller,Rosé,17,0.1662
+2,Oysters Rockefeller,Gewürztraminer,11,0.1097
+2,Oysters Rockefeller,Riesling,10,0.0965
+2,Oysters Rockefeller,Gamay,9,0.0928
+2,Oysters Rockefeller,Barbera,5,0.0495
+2,Oysters Rockefeller,Pinot Noir,4,0.0412
+2,Oysters Rockefeller,Cabernet Sauvignon,1,0.0018
+2,Oysters Rockefeller,Grenache,1,0.0083
+2,Oysters Rockefeller,Malbec,1,0.0126
+2,Oysters Rockefeller,Merlot,1,0.0011
+2,Oysters Rockefeller,Moscato,1,0.0085
+2,Oysters Rockefeller,Nebbiolo,1,0.0018
+2,Oysters Rockefeller,Port,1,0.0001
+2,Oysters Rockefeller,Sangiovese,1,0.0018
+2,Oysters Rockefeller,Syrah,1,0.0011
+2,Oysters Rockefeller,Tempranillo,1,0.0018
+2,Oysters Rockefeller,Zinfandel,1,0.0015
+3,Bruschetta,Barbera,75,0.7478
+3,Bruschetta,Cabernet Sauvignon,72,0.7247
+3,Bruschetta,Nebbiolo,72,0.7247
+3,Bruschetta,Sangiovese,72,0.7247
+3,Bruschetta,Tempranillo,72,0.7247
+3,Bruschetta,Albariño,70,0.6983
+3,Bruschetta,Chenin Blanc,70,0.6983
+3,Bruschetta,Grüner Veltliner,70,0.6983
+3,Bruschetta,Pinot Grigio,70,0.6983
+3,Bruschetta,Sauvignon Blanc,70,0.6983
+3,Bruschetta,Pinot Noir,69,0.6881
+3,Bruschetta,Champagne Blend,66,0.6563
+3,Bruschetta,Glera,66,0.6563
+3,Bruschetta,Sparkling Blend,66,0.6563
+3,Bruschetta,Gamay,62,0.6213
+3,Bruschetta,Chardonnay,60,0.6007
+3,Bruschetta,Grenache,57,0.5746
+3,Bruschetta,Merlot,56,0.56
+3,Bruschetta,Syrah,56,0.56
+3,Bruschetta,Rosé,53,0.5281
+3,Bruschetta,Riesling,52,0.5188
+3,Bruschetta,Malbec,40,0.3951
+3,Bruschetta,Zinfandel,38,0.3809
+3,Bruschetta,Port,36,0.3635
+3,Bruschetta,Gewürztraminer,25,0.2531
+3,Bruschetta,Moscato,17,0.1669
+4,Warm goat cheese salad,Chardonnay,44,0.4436
+4,Warm goat cheese salad,Barbera,41,0.4128
+4,Warm goat cheese salad,Albariño,37,0.3736
+4,Warm goat cheese salad,Chenin Blanc,37,0.3736
+4,Warm goat cheese salad,Grüner Veltliner,37,0.3736
+4,Warm goat cheese salad,Pinot Grigio,37,0.3736
+4,Warm goat cheese salad,Sauvignon Blanc,37,0.3736
+4,Warm goat cheese salad,Cabernet Sauvignon,36,0.3629
+4,Warm goat cheese salad,Nebbiolo,36,0.3629
+4,Warm goat cheese salad,Sangiovese,36,0.3629
+4,Warm goat cheese salad,Tempranillo,36,0.3629
+4,Warm goat cheese salad,Champagne Blend,35,0.3489
+4,Warm goat cheese salad,Glera,35,0.3489
+4,Warm goat cheese salad,Pinot Noir,35,0.3528
+4,Warm goat cheese salad,Sparkling Blend,35,0.3489
+4,Warm goat cheese salad,Gamay,31,0.3125
+4,Warm goat cheese salad,Rosé,30,0.3031
+4,Warm goat cheese salad,Grenache,29,0.295
+4,Warm goat cheese salad,Merlot,28,0.2809
+4,Warm goat cheese salad,Syrah,28,0.2809
+4,Warm goat cheese salad,Riesling,27,0.2699
+4,Warm goat cheese salad,Gewürztraminer,24,0.2351
+4,Warm goat cheese salad,Malbec,21,0.2101
+4,Warm goat cheese salad,Zinfandel,19,0.1919
+4,Warm goat cheese salad,Port,18,0.1819
+4,Warm goat cheese salad,Moscato,9,0.0896
+5,Prawn cocktail,Albariño,35,0.3473
+5,Prawn cocktail,Champagne Blend,35,0.3468
+5,Prawn cocktail,Chenin Blanc,35,0.3473
+5,Prawn cocktail,Glera,35,0.3468
+5,Prawn cocktail,Grüner Veltliner,35,0.3473
+5,Prawn cocktail,Pinot Grigio,35,0.3473
+5,Prawn cocktail,Sauvignon Blanc,35,0.3473
+5,Prawn cocktail,Sparkling Blend,35,0.3468
+5,Prawn cocktail,Chardonnay,19,0.1914
+5,Prawn cocktail,Rosé,17,0.1662
+5,Prawn cocktail,Gewürztraminer,11,0.1097
+5,Prawn cocktail,Riesling,10,0.0965
+5,Prawn cocktail,Gamay,9,0.0928
+5,Prawn cocktail,Barbera,5,0.0495
+5,Prawn cocktail,Pinot Noir,4,0.0412
+5,Prawn cocktail,Cabernet Sauvignon,1,0.0018
+5,Prawn cocktail,Grenache,1,0.0083
+5,Prawn cocktail,Malbec,1,0.0126
+5,Prawn cocktail,Merlot,1,0.0011
+5,Prawn cocktail,Moscato,1,0.0085
+5,Prawn cocktail,Nebbiolo,1,0.0018
+5,Prawn cocktail,Port,1,0.0001
+5,Prawn cocktail,Sangiovese,1,0.0018
+5,Prawn cocktail,Syrah,1,0.0011
+5,Prawn cocktail,Tempranillo,1,0.0018
+5,Prawn cocktail,Zinfandel,1,0.0015
+6,Gazpacho,Barbera,75,0.7478
+6,Gazpacho,Cabernet Sauvignon,72,0.7247
+6,Gazpacho,Nebbiolo,72,0.7247
+6,Gazpacho,Sangiovese,72,0.7247
+6,Gazpacho,Tempranillo,72,0.7247
+6,Gazpacho,Albariño,70,0.6983
+6,Gazpacho,Chenin Blanc,70,0.6983
+6,Gazpacho,Grüner Veltliner,70,0.6983
+6,Gazpacho,Pinot Grigio,70,0.6983
+6,Gazpacho,Sauvignon Blanc,70,0.6983
+6,Gazpacho,Pinot Noir,69,0.6881
+6,Gazpacho,Champagne Blend,66,0.6563
+6,Gazpacho,Glera,66,0.6563
+6,Gazpacho,Sparkling Blend,66,0.6563
+6,Gazpacho,Gamay,62,0.6213
+6,Gazpacho,Chardonnay,60,0.6007
+6,Gazpacho,Grenache,57,0.5746
+6,Gazpacho,Merlot,56,0.56
+6,Gazpacho,Syrah,56,0.56
+6,Gazpacho,Rosé,53,0.5281
+6,Gazpacho,Riesling,52,0.5188
+6,Gazpacho,Malbec,40,0.3951
+6,Gazpacho,Zinfandel,38,0.3809
+6,Gazpacho,Port,36,0.3635
+6,Gazpacho,Gewürztraminer,25,0.2531
+6,Gazpacho,Moscato,17,0.1669
+7,Charcuterie board,Chardonnay,62,0.6161
+7,Charcuterie board,Gewürztraminer,53,0.5256
+7,Charcuterie board,Barbera,50,0.5002
+7,Charcuterie board,Albariño,48,0.4779
+7,Charcuterie board,Chenin Blanc,48,0.4779
+7,Charcuterie board,Grüner Veltliner,48,0.4779
+7,Charcuterie board,Pinot Grigio,48,0.4779
+7,Charcuterie board,Sauvignon Blanc,48,0.4779
+7,Charcuterie board,Rosé,45,0.4517
+7,Charcuterie board,Champagne Blend,44,0.4358
+7,Charcuterie board,Glera,44,0.4358
+7,Charcuterie board,Sparkling Blend,44,0.4358
+7,Charcuterie board,Riesling,41,0.4125
+7,Charcuterie board,Grenache,40,0.4019
+7,Charcuterie board,Malbec,38,0.3768
+7,Charcuterie board,Cabernet Sauvignon,36,0.3578
+7,Charcuterie board,Nebbiolo,36,0.3578
+7,Charcuterie board,Sangiovese,36,0.3578
+7,Charcuterie board,Tempranillo,36,0.3578
+7,Charcuterie board,Pinot Noir,34,0.3393
+7,Charcuterie board,Merlot,33,0.3339
+7,Charcuterie board,Syrah,33,0.3339
+7,Charcuterie board,Zinfandel,31,0.3109
+7,Charcuterie board,Moscato,29,0.2903
+7,Charcuterie board,Port,25,0.2469
+7,Charcuterie board,Gamay,21,0.2086
+8,Cream of mushroom soup,Chardonnay,29,0.2866
+8,Cream of mushroom soup,Gewürztraminer,22,0.2171
+8,Cream of mushroom soup,Barbera,8,0.0778
+8,Cream of mushroom soup,Rosé,8,0.0782
+8,Cream of mushroom soup,Albariño,5,0.0489
+8,Cream of mushroom soup,Chenin Blanc,5,0.0489
+8,Cream of mushroom soup,Grüner Veltliner,5,0.0489
+8,Cream of mushroom soup,Pinot Grigio,5,0.0489
+8,Cream of mushroom soup,Sauvignon Blanc,5,0.0489
+8,Cream of mushroom soup,Champagne Blend,4,0.0416
+8,Cream of mushroom soup,Glera,4,0.0416
+8,Cream of mushroom soup,Sparkling Blend,4,0.0416
+8,Cream of mushroom soup,Malbec,3,0.025
+8,Cream of mushroom soup,Grenache,2,0.0153
+8,Cream of mushroom soup,Pinot Noir,2,0.0175
+8,Cream of mushroom soup,Riesling,2,0.0211
+8,Cream of mushroom soup,Cabernet Sauvignon,1,0.0011
+8,Cream of mushroom soup,Gamay,1,0.0037
+8,Cream of mushroom soup,Merlot,1,0.0017
+8,Cream of mushroom soup,Moscato,1,0.0124
+8,Cream of mushroom soup,Nebbiolo,1,0.0011
+8,Cream of mushroom soup,Port,1,0.0002
+8,Cream of mushroom soup,Sangiovese,1,0.0011
+8,Cream of mushroom soup,Syrah,1,0.0017
+8,Cream of mushroom soup,Tempranillo,1,0.0011
+8,Cream of mushroom soup,Zinfandel,1,0.0029
+9,Beef carpaccio,Cabernet Sauvignon,66,0.6601
+9,Beef carpaccio,Nebbiolo,66,0.6601
+9,Beef carpaccio,Sangiovese,66,0.6601
+9,Beef carpaccio,Tempranillo,66,0.6601
+9,Beef carpaccio,Merlot,63,0.6323
+9,Beef carpaccio,Syrah,63,0.6323
+9,Beef carpaccio,Zinfandel,59,0.5877
+9,Beef carpaccio,Grenache,40,0.3998
+9,Beef carpaccio,Barbera,38,0.3846
+9,Beef carpaccio,Malbec,36,0.3574
+9,Beef carpaccio,Albariño,35,0.3508
+9,Beef carpaccio,Chenin Blanc,35,0.3508
+9,Beef carpaccio,Grüner Veltliner,35,0.3508
+9,Beef carpaccio,Pinot Grigio,35,0.3508
+9,Beef carpaccio,Pinot Noir,35,0.3507
+9,Beef carpaccio,Sauvignon Blanc,35,0.3508
+9,Beef carpaccio,Champagne Blend,33,0.3291
+9,Beef carpaccio,Glera,33,0.3291
+9,Beef carpaccio,Sparkling Blend,33,0.3291
+9,Beef carpaccio,Gamay,31,0.3148
+9,Beef carpaccio,Chardonnay,30,0.3046
+9,Beef carpaccio,Rosé,27,0.2667
+9,Beef carpaccio,Riesling,26,0.2594
+9,Beef carpaccio,Port,18,0.1819
+9,Beef carpaccio,Gewürztraminer,13,0.1266
+9,Beef carpaccio,Moscato,8,0.0834
+10,Ceviche,Albariño,67,0.672
+10,Ceviche,Chenin Blanc,67,0.672
+10,Ceviche,Grüner Veltliner,67,0.672
+10,Ceviche,Pinot Grigio,67,0.672
+10,Ceviche,Sauvignon Blanc,67,0.672
+10,Ceviche,Champagne Blend,65,0.6541
+10,Ceviche,Glera,65,0.6541
+10,Ceviche,Sparkling Blend,65,0.6541
+10,Ceviche,Gamay,40,0.4016
+10,Ceviche,Rosé,39,0.3912
+10,Ceviche,Barbera,38,0.3845
+10,Ceviche,Pinot Noir,38,0.3765
+10,Ceviche,Cabernet Sauvignon,36,0.3636
+10,Ceviche,Nebbiolo,36,0.3636
+10,Ceviche,Sangiovese,36,0.3636
+10,Ceviche,Tempranillo,36,0.3636
+10,Ceviche,Chardonnay,35,0.3485
+10,Ceviche,Riesling,35,0.3453
+10,Ceviche,Grenache,29,0.288
+10,Ceviche,Merlot,28,0.2802
+10,Ceviche,Syrah,28,0.2802
+10,Ceviche,Malbec,20,0.1977
+10,Ceviche,Zinfandel,19,0.1905
+10,Ceviche,Port,18,0.1818
+10,Ceviche,Gewürztraminer,13,0.1277
+10,Ceviche,Moscato,9,0.0857
+11,Vegetable spring rolls,Albariño,74,0.7427
+11,Vegetable spring rolls,Chenin Blanc,74,0.7427
+11,Vegetable spring rolls,Grüner Veltliner,74,0.7427
+11,Vegetable spring rolls,Pinot Grigio,74,0.7427
+11,Vegetable spring rolls,Sauvignon Blanc,74,0.7427
+11,Vegetable spring rolls,Champagne Blend,71,0.7089
+11,Vegetable spring rolls,Glera,71,0.7089
+11,Vegetable spring rolls,Sparkling Blend,71,0.7089
+11,Vegetable spring rolls,Riesling,68,0.6786
+11,Vegetable spring rolls,Rosé,48,0.4843
+11,Vegetable spring rolls,Chardonnay,41,0.4074
+11,Vegetable spring rolls,Gamay,37,0.3723
+11,Vegetable spring rolls,Moscato,30,0.2977
+11,Vegetable spring rolls,Pinot Noir,30,0.3028
+11,Vegetable spring rolls,Barbera,24,0.2412
+11,Vegetable spring rolls,Gewürztraminer,14,0.1406
+11,Vegetable spring rolls,Cabernet Sauvignon,2,0.0157
+11,Vegetable spring rolls,Grenache,2,0.0226
+11,Vegetable spring rolls,Nebbiolo,2,0.0157
+11,Vegetable spring rolls,Sangiovese,2,0.0157
+11,Vegetable spring rolls,Tempranillo,2,0.0157
+11,Vegetable spring rolls,Malbec,1,0.0075
+11,Vegetable spring rolls,Merlot,1,0.0052
+11,Vegetable spring rolls,Port,1,0.0085
+11,Vegetable spring rolls,Syrah,1,0.0052
+11,Vegetable spring rolls,Zinfandel,1,0.0017
+12,Hummus with flatbread,Chardonnay,44,0.4436
+12,Hummus with flatbread,Barbera,41,0.4128
+12,Hummus with flatbread,Albariño,37,0.3736
+12,Hummus with flatbread,Chenin Blanc,37,0.3736
+12,Hummus with flatbread,Grüner Veltliner,37,0.3736
+12,Hummus with flatbread,Pinot Grigio,37,0.3736
+12,Hummus with flatbread,Sauvignon Blanc,37,0.3736
+12,Hummus with flatbread,Cabernet Sauvignon,36,0.3629
+12,Hummus with flatbread,Nebbiolo,36,0.3629
+12,Hummus with flatbread,Sangiovese,36,0.3629
+12,Hummus with flatbread,Tempranillo,36,0.3629
+12,Hummus with flatbread,Champagne Blend,35,0.3489
+12,Hummus with flatbread,Glera,35,0.3489
+12,Hummus with flatbread,Pinot Noir,35,0.3528
+12,Hummus with flatbread,Sparkling Blend,35,0.3489
+12,Hummus with flatbread,Gamay,31,0.3125
+12,Hummus with flatbread,Rosé,30,0.3031
+12,Hummus with flatbread,Grenache,29,0.295
+12,Hummus with flatbread,Merlot,28,0.2809
+12,Hummus with flatbread,Syrah,28,0.2809
+12,Hummus with flatbread,Riesling,27,0.2699
+12,Hummus with flatbread,Gewürztraminer,24,0.2351
+12,Hummus with flatbread,Malbec,21,0.2101
+12,Hummus with flatbread,Zinfandel,19,0.1919
+12,Hummus with flatbread,Port,18,0.1819
+12,Hummus with flatbread,Moscato,9,0.0896
+13,Gravlax,Albariño,65,0.6456
+13,Gravlax,Champagne Blend,65,0.652
+13,Gravlax,Chenin Blanc,65,0.6456
+13,Gravlax,Glera,65,0.652
+13,Gravlax,Grüner Veltliner,65,0.6456
+13,Gravlax,Pinot Grigio,65,0.6456
+13,Gravlax,Sauvignon Blanc,65,0.6456
+13,Gravlax,Sparkling Blend,65,0.652
+13,Gravlax,Rosé,25,0.2543
+13,Gravlax,Gamay,18,0.1819
+13,Gravlax,Riesling,17,0.1719
+13,Gravlax,Chardonnay,10,0.0962
+13,Gravlax,Pinot Noir,6,0.0649
+13,Gravlax,Barbera,2,0.0212
+13,Gravlax,Cabernet Sauvignon,1,0.0024
+13,Gravlax,Gewürztraminer,1,0.0023
+13,Gravlax,Grenache,1,0.0014
+13,Gravlax,Malbec,1,0.0003
+13,Gravlax,Merlot,1,0.0005
+13,Gravlax,Moscato,1,0.0045
+13,Gravlax,Nebbiolo,1,0.0024
+13,Gravlax,Port,1,0.0
+13,Gravlax,Sangiovese,1,0.0024
+13,Gravlax,Syrah,1,0.0005
+13,Gravlax,Tempranillo,1,0.0024
+13,Gravlax,Zinfandel,1,0.0001
+14,French onion soup,Chardonnay,29,0.2866
+14,French onion soup,Gewürztraminer,22,0.2171
+14,French onion soup,Barbera,8,0.0778
+14,French onion soup,Rosé,8,0.0782
+14,French onion soup,Albariño,5,0.0489
+14,French onion soup,Chenin Blanc,5,0.0489
+14,French onion soup,Grüner Veltliner,5,0.0489
+14,French onion soup,Pinot Grigio,5,0.0489
+14,French onion soup,Sauvignon Blanc,5,0.0489
+14,French onion soup,Champagne Blend,4,0.0416
+14,French onion soup,Glera,4,0.0416
+14,French onion soup,Sparkling Blend,4,0.0416
+14,French onion soup,Malbec,3,0.025
+14,French onion soup,Grenache,2,0.0153
+14,French onion soup,Pinot Noir,2,0.0175
+14,French onion soup,Riesling,2,0.0211
+14,French onion soup,Cabernet Sauvignon,1,0.0011
+14,French onion soup,Gamay,1,0.0037
+14,French onion soup,Merlot,1,0.0017
+14,French onion soup,Moscato,1,0.0124
+14,French onion soup,Nebbiolo,1,0.0011
+14,French onion soup,Port,1,0.0002
+14,French onion soup,Sangiovese,1,0.0011
+14,French onion soup,Syrah,1,0.0017
+14,French onion soup,Tempranillo,1,0.0011
+14,French onion soup,Zinfandel,1,0.0029
+15,Burrata with tomatoes,Chardonnay,44,0.4436
+15,Burrata with tomatoes,Barbera,41,0.4128
+15,Burrata with tomatoes,Albariño,37,0.3736
+15,Burrata with tomatoes,Chenin Blanc,37,0.3736
+15,Burrata with tomatoes,Grüner Veltliner,37,0.3736
+15,Burrata with tomatoes,Pinot Grigio,37,0.3736
+15,Burrata with tomatoes,Sauvignon Blanc,37,0.3736
+15,Burrata with tomatoes,Cabernet Sauvignon,36,0.3629
+15,Burrata with tomatoes,Nebbiolo,36,0.3629
+15,Burrata with tomatoes,Sangiovese,36,0.3629
+15,Burrata with tomatoes,Tempranillo,36,0.3629
+15,Burrata with tomatoes,Champagne Blend,35,0.3489
+15,Burrata with tomatoes,Glera,35,0.3489
+15,Burrata with tomatoes,Pinot Noir,35,0.3528
+15,Burrata with tomatoes,Sparkling Blend,35,0.3489
+15,Burrata with tomatoes,Gamay,31,0.3125
+15,Burrata with tomatoes,Rosé,30,0.3031
+15,Burrata with tomatoes,Grenache,29,0.295
+15,Burrata with tomatoes,Merlot,28,0.2809
+15,Burrata with tomatoes,Syrah,28,0.2809
+15,Burrata with tomatoes,Riesling,27,0.2699
+15,Burrata with tomatoes,Gewürztraminer,24,0.2351
+15,Burrata with tomatoes,Malbec,21,0.2101
+15,Burrata with tomatoes,Zinfandel,19,0.1919
+15,Burrata with tomatoes,Port,18,0.1819
+15,Burrata with tomatoes,Moscato,9,0.0896
+16,Pumpkin soup,Chardonnay,29,0.2866
+16,Pumpkin soup,Gewürztraminer,22,0.2171
+16,Pumpkin soup,Barbera,8,0.0778
+16,Pumpkin soup,Rosé,8,0.0782
+16,Pumpkin soup,Albariño,5,0.0489
+16,Pumpkin soup,Chenin Blanc,5,0.0489
+16,Pumpkin soup,Grüner Veltliner,5,0.0489
+16,Pumpkin soup,Pinot Grigio,5,0.0489
+16,Pumpkin soup,Sauvignon Blanc,5,0.0489
+16,Pumpkin soup,Champagne Blend,4,0.0416
+16,Pumpkin soup,Glera,4,0.0416
+16,Pumpkin soup,Sparkling Blend,4,0.0416
+16,Pumpkin soup,Malbec,3,0.025
+16,Pumpkin soup,Grenache,2,0.0153
+16,Pumpkin soup,Pinot Noir,2,0.0175
+16,Pumpkin soup,Riesling,2,0.0211
+16,Pumpkin soup,Cabernet Sauvignon,1,0.0011
+16,Pumpkin soup,Gamay,1,0.0037
+16,Pumpkin soup,Merlot,1,0.0017
+16,Pumpkin soup,Moscato,1,0.0124
+16,Pumpkin soup,Nebbiolo,1,0.0011
+16,Pumpkin soup,Port,1,0.0002
+16,Pumpkin soup,Sangiovese,1,0.0011
+16,Pumpkin soup,Syrah,1,0.0017
+16,Pumpkin soup,Tempranillo,1,0.0011
+16,Pumpkin soup,Zinfandel,1,0.0029
+17,Garlic prawns,Albariño,65,0.6456
+17,Garlic prawns,Champagne Blend,65,0.652
+17,Garlic prawns,Chenin Blanc,65,0.6456
+17,Garlic prawns,Glera,65,0.652
+17,Garlic prawns,Grüner Veltliner,65,0.6456
+17,Garlic prawns,Pinot Grigio,65,0.6456
+17,Garlic prawns,Sauvignon Blanc,65,0.6456
+17,Garlic prawns,Sparkling Blend,65,0.652
+17,Garlic prawns,Rosé,25,0.2543
+17,Garlic prawns,Gamay,18,0.1819
+17,Garlic prawns,Riesling,17,0.1719
+17,Garlic prawns,Chardonnay,10,0.0962
+17,Garlic prawns,Pinot Noir,6,0.0649
+17,Garlic prawns,Barbera,2,0.0212
+17,Garlic prawns,Cabernet Sauvignon,1,0.0024
+17,Garlic prawns,Gewürztraminer,1,0.0023
+17,Garlic prawns,Grenache,1,0.0014
+17,Garlic prawns,Malbec,1,0.0003
+17,Garlic prawns,Merlot,1,0.0005
+17,Garlic prawns,Moscato,1,0.0045
+17,Garlic prawns,Nebbiolo,1,0.0024
+17,Garlic prawns,Port,1,0.0
+17,Garlic prawns,Sangiovese,1,0.0024
+17,Garlic prawns,Syrah,1,0.0005
+17,Garlic prawns,Tempranillo,1,0.0024
+17,Garlic prawns,Zinfandel,1,0.0001
+18,Vitello tonnato,Albariño,35,0.3473
+18,Vitello tonnato,Champagne Blend,35,0.3468
+18,Vitello tonnato,Chenin Blanc,35,0.3473
+18,Vitello tonnato,Glera,35,0.3468
+18,Vitello tonnato,Grüner Veltliner,35,0.3473
+18,Vitello tonnato,Pinot Grigio,35,0.3473
+18,Vitello tonnato,Sauvignon Blanc,35,0.3473
+18,Vitello tonnato,Sparkling Blend,35,0.3468
+18,Vitello tonnato,Chardonnay,19,0.1914
+18,Vitello tonnato,Rosé,17,0.1662
+18,Vitello tonnato,Gewürztraminer,11,0.1097
+18,Vitello tonnato,Riesling,10,0.0965
+18,Vitello tonnato,Gamay,9,0.0928
+18,Vitello tonnato,Barbera,5,0.0495
+18,Vitello tonnato,Pinot Noir,4,0.0412
+18,Vitello tonnato,Cabernet Sauvignon,1,0.0018
+18,Vitello tonnato,Grenache,1,0.0083
+18,Vitello tonnato,Malbec,1,0.0126
+18,Vitello tonnato,Merlot,1,0.0011
+18,Vitello tonnato,Moscato,1,0.0085
+18,Vitello tonnato,Nebbiolo,1,0.0018
+18,Vitello tonnato,Port,1,0.0001
+18,Vitello tonnato,Sangiovese,1,0.0018
+18,Vitello tonnato,Syrah,1,0.0011
+18,Vitello tonnato,Tempranillo,1,0.0018
+18,Vitello tonnato,Zinfandel,1,0.0015
+19,Grilled steak,Zinfandel,79,0.7945
+19,Grilled steak,Merlot,70,0.7047
+19,Grilled steak,Syrah,70,0.7047
+19,Grilled steak,Cabernet Sauvignon,60,0.5955
+19,Grilled steak,Nebbiolo,60,0.5955
+19,Grilled steak,Sangiovese,60,0.5955
+19,Grilled steak,Tempranillo,60,0.5955
+19,Grilled steak,Malbec,32,0.3198
+19,Grilled steak,Grenache,22,0.2249
+19,Grilled steak,Barbera,2,0.0213
+19,Grilled steak,Albariño,1,0.0033
+19,Grilled steak,Champagne Blend,1,0.002
+19,Grilled steak,Chardonnay,1,0.0085
+19,Grilled steak,Chenin Blanc,1,0.0033
+19,Grilled steak,Gamay,1,0.0083
+19,Grilled steak,Gewürztraminer,1,0.0002
+19,Grilled steak,Glera,1,0.002
+19,Grilled steak,Grüner Veltliner,1,0.0033
+19,Grilled steak,Moscato,1,0.0
+19,Grilled steak,Pinot Grigio,1,0.0033
+19,Grilled steak,Pinot Noir,1,0.0133
+19,Grilled steak,Port,1,0.0003
+19,Grilled steak,Riesling,1,0.0001
+19,Grilled steak,Rosé,1,0.0053
+19,Grilled steak,Sauvignon Blanc,1,0.0033
+19,Grilled steak,Sparkling Blend,1,0.002
+20,Rack of lamb,Zinfandel,79,0.7945
+20,Rack of lamb,Merlot,70,0.7047
+20,Rack of lamb,Syrah,70,0.7047
+20,Rack of lamb,Cabernet Sauvignon,60,0.5955
+20,Rack of lamb,Nebbiolo,60,0.5955
+20,Rack of lamb,Sangiovese,60,0.5955
+20,Rack of lamb,Tempranillo,60,0.5955
+20,Rack of lamb,Malbec,32,0.3198
+20,Rack of lamb,Grenache,22,0.2249
+20,Rack of lamb,Barbera,2,0.0213
+20,Rack of lamb,Albariño,1,0.0033
+20,Rack of lamb,Champagne Blend,1,0.002
+20,Rack of lamb,Chardonnay,1,0.0085
+20,Rack of lamb,Chenin Blanc,1,0.0033
+20,Rack of lamb,Gamay,1,0.0083
+20,Rack of lamb,Gewürztraminer,1,0.0002
+20,Rack of lamb,Glera,1,0.002
+20,Rack of lamb,Grüner Veltliner,1,0.0033
+20,Rack of lamb,Moscato,1,0.0
+20,Rack of lamb,Pinot Grigio,1,0.0033
+20,Rack of lamb,Pinot Noir,1,0.0133
+20,Rack of lamb,Port,1,0.0003
+20,Rack of lamb,Riesling,1,0.0001
+20,Rack of lamb,Rosé,1,0.0053
+20,Rack of lamb,Sauvignon Blanc,1,0.0033
+20,Rack of lamb,Sparkling Blend,1,0.002
+21,Beef bourguignon,Zinfandel,79,0.7945
+21,Beef bourguignon,Merlot,70,0.7047
+21,Beef bourguignon,Syrah,70,0.7047
+21,Beef bourguignon,Cabernet Sauvignon,60,0.5955
+21,Beef bourguignon,Nebbiolo,60,0.5955
+21,Beef bourguignon,Sangiovese,60,0.5955
+21,Beef bourguignon,Tempranillo,60,0.5955
+21,Beef bourguignon,Malbec,32,0.3198
+21,Beef bourguignon,Grenache,22,0.2249
+21,Beef bourguignon,Barbera,2,0.0213
+21,Beef bourguignon,Albariño,1,0.0033
+21,Beef bourguignon,Champagne Blend,1,0.002
+21,Beef bourguignon,Chardonnay,1,0.0085
+21,Beef bourguignon,Chenin Blanc,1,0.0033
+21,Beef bourguignon,Gamay,1,0.0083
+21,Beef bourguignon,Gewürztraminer,1,0.0002
+21,Beef bourguignon,Glera,1,0.002
+21,Beef bourguignon,Grüner Veltliner,1,0.0033
+21,Beef bourguignon,Moscato,1,0.0
+21,Beef bourguignon,Pinot Grigio,1,0.0033
+21,Beef bourguignon,Pinot Noir,1,0.0133
+21,Beef bourguignon,Port,1,0.0003
+21,Beef bourguignon,Riesling,1,0.0001
+21,Beef bourguignon,Rosé,1,0.0053
+21,Beef bourguignon,Sauvignon Blanc,1,0.0033
+21,Beef bourguignon,Sparkling Blend,1,0.002
+22,Cheeseburger,Zinfandel,79,0.7945
+22,Cheeseburger,Merlot,70,0.7047
+22,Cheeseburger,Syrah,70,0.7047
+22,Cheeseburger,Cabernet Sauvignon,60,0.5955
+22,Cheeseburger,Nebbiolo,60,0.5955
+22,Cheeseburger,Sangiovese,60,0.5955
+22,Cheeseburger,Tempranillo,60,0.5955
+22,Cheeseburger,Malbec,32,0.3198
+22,Cheeseburger,Grenache,22,0.2249
+22,Cheeseburger,Barbera,2,0.0213
+22,Cheeseburger,Albariño,1,0.0033
+22,Cheeseburger,Champagne Blend,1,0.002
+22,Cheeseburger,Chardonnay,1,0.0085
+22,Cheeseburger,Chenin Blanc,1,0.0033
+22,Cheeseburger,Gamay,1,0.0083
+22,Cheeseburger,Gewürztraminer,1,0.0002
+22,Cheeseburger,Glera,1,0.002
+22,Cheeseburger,Grüner Veltliner,1,0.0033
+22,Cheeseburger,Moscato,1,0.0
+22,Cheeseburger,Pinot Grigio,1,0.0033
+22,Cheeseburger,Pinot Noir,1,0.0133
+22,Cheeseburger,Port,1,0.0003
+22,Cheeseburger,Riesling,1,0.0001
+22,Cheeseburger,Rosé,1,0.0053
+22,Cheeseburger,Sauvignon Blanc,1,0.0033
+22,Cheeseburger,Sparkling Blend,1,0.002
+23,Fish and chips,Albariño,65,0.6456
+23,Fish and chips,Champagne Blend,65,0.652
+23,Fish and chips,Chenin Blanc,65,0.6456
+23,Fish and chips,Glera,65,0.652
+23,Fish and chips,Grüner Veltliner,65,0.6456
+23,Fish and chips,Pinot Grigio,65,0.6456
+23,Fish and chips,Sauvignon Blanc,65,0.6456
+23,Fish and chips,Sparkling Blend,65,0.652
+23,Fish and chips,Rosé,25,0.2543
+23,Fish and chips,Gamay,18,0.1819
+23,Fish and chips,Riesling,17,0.1719
+23,Fish and chips,Chardonnay,10,0.0962
+23,Fish and chips,Pinot Noir,6,0.0649
+23,Fish and chips,Barbera,2,0.0212
+23,Fish and chips,Cabernet Sauvignon,1,0.0024
+23,Fish and chips,Gewürztraminer,1,0.0023
+23,Fish and chips,Grenache,1,0.0014
+23,Fish and chips,Malbec,1,0.0003
+23,Fish and chips,Merlot,1,0.0005
+23,Fish and chips,Moscato,1,0.0045
+23,Fish and chips,Nebbiolo,1,0.0024
+23,Fish and chips,Port,1,0.0
+23,Fish and chips,Sangiovese,1,0.0024
+23,Fish and chips,Syrah,1,0.0005
+23,Fish and chips,Tempranillo,1,0.0024
+23,Fish and chips,Zinfandel,1,0.0001
+24,Spaghetti alle vongole,Albariño,65,0.6456
+24,Spaghetti alle vongole,Champagne Blend,65,0.652
+24,Spaghetti alle vongole,Chenin Blanc,65,0.6456
+24,Spaghetti alle vongole,Glera,65,0.652
+24,Spaghetti alle vongole,Grüner Veltliner,65,0.6456
+24,Spaghetti alle vongole,Pinot Grigio,65,0.6456
+24,Spaghetti alle vongole,Sauvignon Blanc,65,0.6456
+24,Spaghetti alle vongole,Sparkling Blend,65,0.652
+24,Spaghetti alle vongole,Rosé,25,0.2543
+24,Spaghetti alle vongole,Gamay,18,0.1819
+24,Spaghetti alle vongole,Riesling,17,0.1719
+24,Spaghetti alle vongole,Chardonnay,10,0.0962
+24,Spaghetti alle vongole,Pinot Noir,6,0.0649
+24,Spaghetti alle vongole,Barbera,2,0.0212
+24,Spaghetti alle vongole,Cabernet Sauvignon,1,0.0024
+24,Spaghetti alle vongole,Gewürztraminer,1,0.0023
+24,Spaghetti alle vongole,Grenache,1,0.0014
+24,Spaghetti alle vongole,Malbec,1,0.0003
+24,Spaghetti alle vongole,Merlot,1,0.0005
+24,Spaghetti alle vongole,Moscato,1,0.0045
+24,Spaghetti alle vongole,Nebbiolo,1,0.0024
+24,Spaghetti alle vongole,Port,1,0.0
+24,Spaghetti alle vongole,Sangiovese,1,0.0024
+24,Spaghetti alle vongole,Syrah,1,0.0005
+24,Spaghetti alle vongole,Tempranillo,1,0.0024
+24,Spaghetti alle vongole,Zinfandel,1,0.0001
+25,Pasta al pomodoro,Barbera,75,0.7478
+25,Pasta al pomodoro,Cabernet Sauvignon,72,0.7247
+25,Pasta al pomodoro,Nebbiolo,72,0.7247
+25,Pasta al pomodoro,Sangiovese,72,0.7247
+25,Pasta al pomodoro,Tempranillo,72,0.7247
+25,Pasta al pomodoro,Albariño,70,0.6983
+25,Pasta al pomodoro,Chenin Blanc,70,0.6983
+25,Pasta al pomodoro,Grüner Veltliner,70,0.6983
+25,Pasta al pomodoro,Pinot Grigio,70,0.6983
+25,Pasta al pomodoro,Sauvignon Blanc,70,0.6983
+25,Pasta al pomodoro,Pinot Noir,69,0.6881
+25,Pasta al pomodoro,Champagne Blend,66,0.6563
+25,Pasta al pomodoro,Glera,66,0.6563
+25,Pasta al pomodoro,Sparkling Blend,66,0.6563
+25,Pasta al pomodoro,Gamay,62,0.6213
+25,Pasta al pomodoro,Chardonnay,60,0.6007
+25,Pasta al pomodoro,Grenache,57,0.5746
+25,Pasta al pomodoro,Merlot,56,0.56
+25,Pasta al pomodoro,Syrah,56,0.56
+25,Pasta al pomodoro,Rosé,53,0.5281
+25,Pasta al pomodoro,Riesling,52,0.5188
+25,Pasta al pomodoro,Malbec,40,0.3951
+25,Pasta al pomodoro,Zinfandel,38,0.3809
+25,Pasta al pomodoro,Port,36,0.3635
+25,Pasta al pomodoro,Gewürztraminer,25,0.2531
+25,Pasta al pomodoro,Moscato,17,0.1669
+26,Mushroom risotto,Chardonnay,29,0.2866
+26,Mushroom risotto,Gewürztraminer,22,0.2171
+26,Mushroom risotto,Barbera,8,0.0778
+26,Mushroom risotto,Rosé,8,0.0782
+26,Mushroom risotto,Albariño,5,0.0489
+26,Mushroom risotto,Chenin Blanc,5,0.0489
+26,Mushroom risotto,Grüner Veltliner,5,0.0489
+26,Mushroom risotto,Pinot Grigio,5,0.0489
+26,Mushroom risotto,Sauvignon Blanc,5,0.0489
+26,Mushroom risotto,Champagne Blend,4,0.0416
+26,Mushroom risotto,Glera,4,0.0416
+26,Mushroom risotto,Sparkling Blend,4,0.0416
+26,Mushroom risotto,Malbec,3,0.025
+26,Mushroom risotto,Grenache,2,0.0153
+26,Mushroom risotto,Pinot Noir,2,0.0175
+26,Mushroom risotto,Riesling,2,0.0211
+26,Mushroom risotto,Cabernet Sauvignon,1,0.0011
+26,Mushroom risotto,Gamay,1,0.0037
+26,Mushroom risotto,Merlot,1,0.0017
+26,Mushroom risotto,Moscato,1,0.0124
+26,Mushroom risotto,Nebbiolo,1,0.0011
+26,Mushroom risotto,Port,1,0.0002
+26,Mushroom risotto,Sangiovese,1,0.0011
+26,Mushroom risotto,Syrah,1,0.0017
+26,Mushroom risotto,Tempranillo,1,0.0011
+26,Mushroom risotto,Zinfandel,1,0.0029
+27,Pizza Margherita,Chardonnay,44,0.4436
+27,Pizza Margherita,Barbera,41,0.4128
+27,Pizza Margherita,Albariño,37,0.3736
+27,Pizza Margherita,Chenin Blanc,37,0.3736
+27,Pizza Margherita,Grüner Veltliner,37,0.3736
+27,Pizza Margherita,Pinot Grigio,37,0.3736
+27,Pizza Margherita,Sauvignon Blanc,37,0.3736
+27,Pizza Margherita,Cabernet Sauvignon,36,0.3629
+27,Pizza Margherita,Nebbiolo,36,0.3629
+27,Pizza Margherita,Sangiovese,36,0.3629
+27,Pizza Margherita,Tempranillo,36,0.3629
+27,Pizza Margherita,Champagne Blend,35,0.3489
+27,Pizza Margherita,Glera,35,0.3489
+27,Pizza Margherita,Pinot Noir,35,0.3528
+27,Pizza Margherita,Sparkling Blend,35,0.3489
+27,Pizza Margherita,Gamay,31,0.3125
+27,Pizza Margherita,Rosé,30,0.3031
+27,Pizza Margherita,Grenache,29,0.295
+27,Pizza Margherita,Merlot,28,0.2809
+27,Pizza Margherita,Syrah,28,0.2809
+27,Pizza Margherita,Riesling,27,0.2699
+27,Pizza Margherita,Gewürztraminer,24,0.2351
+27,Pizza Margherita,Malbec,21,0.2101
+27,Pizza Margherita,Zinfandel,19,0.1919
+27,Pizza Margherita,Port,18,0.1819
+27,Pizza Margherita,Moscato,9,0.0896
+28,Roast chicken,Barbera,83,0.8327
+28,Roast chicken,Chardonnay,62,0.6184
+28,Roast chicken,Pinot Noir,62,0.6202
+28,Roast chicken,Albariño,60,0.5991
+28,Roast chicken,Chenin Blanc,60,0.5991
+28,Roast chicken,Grüner Veltliner,60,0.5991
+28,Roast chicken,Pinot Grigio,60,0.5991
+28,Roast chicken,Sauvignon Blanc,60,0.5991
+28,Roast chicken,Champagne Blend,56,0.5577
+28,Roast chicken,Glera,56,0.5577
+28,Roast chicken,Sparkling Blend,56,0.5577
+28,Roast chicken,Gamay,35,0.3489
+28,Roast chicken,Rosé,35,0.3472
+28,Roast chicken,Grenache,31,0.3122
+28,Roast chicken,Cabernet Sauvignon,25,0.2463
+28,Roast chicken,Nebbiolo,25,0.2463
+28,Roast chicken,Sangiovese,25,0.2463
+28,Roast chicken,Tempranillo,25,0.2463
+28,Roast chicken,Malbec,14,0.139
+28,Roast chicken,Merlot,10,0.1042
+28,Roast chicken,Syrah,10,0.1042
+28,Roast chicken,Riesling,4,0.0425
+28,Roast chicken,Zinfandel,4,0.0397
+28,Roast chicken,Gewürztraminer,2,0.0168
+28,Roast chicken,Moscato,1,0.0004
+28,Roast chicken,Port,1,0.0003
+29,Duck à l'orange,Barbera,83,0.8327
+29,Duck à l'orange,Chardonnay,62,0.6184
+29,Duck à l'orange,Pinot Noir,62,0.6202
+29,Duck à l'orange,Albariño,60,0.5991
+29,Duck à l'orange,Chenin Blanc,60,0.5991
+29,Duck à l'orange,Grüner Veltliner,60,0.5991
+29,Duck à l'orange,Pinot Grigio,60,0.5991
+29,Duck à l'orange,Sauvignon Blanc,60,0.5991
+29,Duck à l'orange,Champagne Blend,56,0.5577
+29,Duck à l'orange,Glera,56,0.5577
+29,Duck à l'orange,Sparkling Blend,56,0.5577
+29,Duck à l'orange,Gamay,35,0.3489
+29,Duck à l'orange,Rosé,35,0.3472
+29,Duck à l'orange,Grenache,31,0.3122
+29,Duck à l'orange,Cabernet Sauvignon,25,0.2463
+29,Duck à l'orange,Nebbiolo,25,0.2463
+29,Duck à l'orange,Sangiovese,25,0.2463
+29,Duck à l'orange,Tempranillo,25,0.2463
+29,Duck à l'orange,Malbec,14,0.139
+29,Duck à l'orange,Merlot,10,0.1042
+29,Duck à l'orange,Syrah,10,0.1042
+29,Duck à l'orange,Riesling,4,0.0425
+29,Duck à l'orange,Zinfandel,4,0.0397
+29,Duck à l'orange,Gewürztraminer,2,0.0168
+29,Duck à l'orange,Moscato,1,0.0004
+29,Duck à l'orange,Port,1,0.0003
+30,Thai green curry with tofu,Albariño,40,0.3958
+30,Thai green curry with tofu,Chenin Blanc,40,0.3958
+30,Thai green curry with tofu,Grüner Veltliner,40,0.3958
+30,Thai green curry with tofu,Pinot Grigio,40,0.3958
+30,Thai green curry with tofu,Sauvignon Blanc,40,0.3958
+30,Thai green curry with tofu,Champagne Blend,38,0.3752
+30,Thai green curry with tofu,Glera,38,0.3752
+30,Thai green curry with tofu,Sparkling Blend,38,0.3752
+30,Thai green curry with tofu,Chardonnay,35,0.347
+30,Thai green curry with tofu,Riesling,35,0.3498
+30,Thai green curry with tofu,Rosé,28,0.2813
+30,Thai green curry with tofu,Gamay,19,0.188
+30,Thai green curry with tofu,Gewürztraminer,18,0.1789
+30,Thai green curry with tofu,Barbera,16,0.1595
+30,Thai green curry with tofu,Moscato,16,0.1551
+30,Thai green curry with tofu,Pinot Noir,16,0.1601
+30,Thai green curry with tofu,Grenache,2,0.019
+30,Thai green curry with tofu,Malbec,2,0.0163
+30,Thai green curry with tofu,Cabernet Sauvignon,1,0.0084
+30,Thai green curry with tofu,Merlot,1,0.0034
+30,Thai green curry with tofu,Nebbiolo,1,0.0084
+30,Thai green curry with tofu,Port,1,0.0043
+30,Thai green curry with tofu,Sangiovese,1,0.0084
+30,Thai green curry with tofu,Syrah,1,0.0034
+30,Thai green curry with tofu,Tempranillo,1,0.0084
+30,Thai green curry with tofu,Zinfandel,1,0.0023
+31,Chickpea curry,Albariño,74,0.7427
+31,Chickpea curry,Chenin Blanc,74,0.7427
+31,Chickpea curry,Grüner Veltliner,74,0.7427
+31,Chickpea curry,Pinot Grigio,74,0.7427
+31,Chickpea curry,Sauvignon Blanc,74,0.7427
+31,Chickpea curry,Champagne Blend,71,0.7089
+31,Chickpea curry,Glera,71,0.7089
+31,Chickpea curry,Sparkling Blend,71,0.7089
+31,Chickpea curry,Riesling,68,0.6786
+31,Chickpea curry,Rosé,48,0.4843
+31,Chickpea curry,Chardonnay,41,0.4074
+31,Chickpea curry,Gamay,37,0.3723
+31,Chickpea curry,Moscato,30,0.2977
+31,Chickpea curry,Pinot Noir,30,0.3028
+31,Chickpea curry,Barbera,24,0.2412
+31,Chickpea curry,Gewürztraminer,14,0.1406
+31,Chickpea curry,Cabernet Sauvignon,2,0.0157
+31,Chickpea curry,Grenache,2,0.0226
+31,Chickpea curry,Nebbiolo,2,0.0157
+31,Chickpea curry,Sangiovese,2,0.0157
+31,Chickpea curry,Tempranillo,2,0.0157
+31,Chickpea curry,Malbec,1,0.0075
+31,Chickpea curry,Merlot,1,0.0052
+31,Chickpea curry,Port,1,0.0085
+31,Chickpea curry,Syrah,1,0.0052
+31,Chickpea curry,Zinfandel,1,0.0017
+32,Pork chops with apples,Chardonnay,62,0.6161
+32,Pork chops with apples,Gewürztraminer,53,0.5256
+32,Pork chops with apples,Barbera,50,0.5002
+32,Pork chops with apples,Albariño,48,0.4779
+32,Pork chops with apples,Chenin Blanc,48,0.4779
+32,Pork chops with apples,Grüner Veltliner,48,0.4779
+32,Pork chops with apples,Pinot Grigio,48,0.4779
+32,Pork chops with apples,Sauvignon Blanc,48,0.4779
+32,Pork chops with apples,Rosé,45,0.4517
+32,Pork chops with apples,Champagne Blend,44,0.4358
+32,Pork chops with apples,Glera,44,0.4358
+32,Pork chops with apples,Sparkling Blend,44,0.4358
+32,Pork chops with apples,Riesling,41,0.4125
+32,Pork chops with apples,Grenache,40,0.4019
+32,Pork chops with apples,Malbec,38,0.3768
+32,Pork chops with apples,Cabernet Sauvignon,36,0.3578
+32,Pork chops with apples,Nebbiolo,36,0.3578
+32,Pork chops with apples,Sangiovese,36,0.3578
+32,Pork chops with apples,Tempranillo,36,0.3578
+32,Pork chops with apples,Pinot Noir,34,0.3393
+32,Pork chops with apples,Merlot,33,0.3339
+32,Pork chops with apples,Syrah,33,0.3339
+32,Pork chops with apples,Zinfandel,31,0.3109
+32,Pork chops with apples,Moscato,29,0.2903
+32,Pork chops with apples,Port,25,0.2469
+32,Pork chops with apples,Gamay,21,0.2086
+33,Mac and cheese,Chardonnay,29,0.2866
+33,Mac and cheese,Gewürztraminer,22,0.2171
+33,Mac and cheese,Barbera,8,0.0778
+33,Mac and cheese,Rosé,8,0.0782
+33,Mac and cheese,Albariño,5,0.0489
+33,Mac and cheese,Chenin Blanc,5,0.0489
+33,Mac and cheese,Grüner Veltliner,5,0.0489
+33,Mac and cheese,Pinot Grigio,5,0.0489
+33,Mac and cheese,Sauvignon Blanc,5,0.0489
+33,Mac and cheese,Champagne Blend,4,0.0416
+33,Mac and cheese,Glera,4,0.0416
+33,Mac and cheese,Sparkling Blend,4,0.0416
+33,Mac and cheese,Malbec,3,0.025
+33,Mac and cheese,Grenache,2,0.0153
+33,Mac and cheese,Pinot Noir,2,0.0175
+33,Mac and cheese,Riesling,2,0.0211
+33,Mac and cheese,Cabernet Sauvignon,1,0.0011
+33,Mac and cheese,Gamay,1,0.0037
+33,Mac and cheese,Merlot,1,0.0017
+33,Mac and cheese,Moscato,1,0.0124
+33,Mac and cheese,Nebbiolo,1,0.0011
+33,Mac and cheese,Port,1,0.0002
+33,Mac and cheese,Sangiovese,1,0.0011
+33,Mac and cheese,Syrah,1,0.0017
+33,Mac and cheese,Tempranillo,1,0.0011
+33,Mac and cheese,Zinfandel,1,0.0029
+34,Stir-fried tofu with vegetables,Albariño,74,0.7427
+34,Stir-fried tofu with vegetables,Chenin Blanc,74,0.7427
+34,Stir-fried tofu with vegetables,Grüner Veltliner,74,0.7427
+34,Stir-fried tofu with vegetables,Pinot Grigio,74,0.7427
+34,Stir-fried tofu with vegetables,Sauvignon Blanc,74,0.7427
+34,Stir-fried tofu with vegetables,Champagne Blend,71,0.7089
+34,Stir-fried tofu with vegetables,Glera,71,0.7089
+34,Stir-fried tofu with vegetables,Sparkling Blend,71,0.7089
+34,Stir-fried tofu with vegetables,Riesling,68,0.6786
+34,Stir-fried tofu with vegetables,Rosé,48,0.4843
+34,Stir-fried tofu with vegetables,Chardonnay,41,0.4074
+34,Stir-fried tofu with vegetables,Gamay,37,0.3723
+34,Stir-fried tofu with vegetables,Moscato,30,0.2977
+34,Stir-fried tofu with vegetables,Pinot Noir,30,0.3028
+34,Stir-fried tofu with vegetables,Barbera,24,0.2412
+34,Stir-fried tofu with vegetables,Gewürztraminer,14,0.1406
+34,Stir-fried tofu with vegetables,Cabernet Sauvignon,2,0.0157
+34,Stir-fried tofu with vegetables,Grenache,2,0.0226
+34,Stir-fried tofu with vegetables,Nebbiolo,2,0.0157
+34,Stir-fried tofu with vegetables,Sangiovese,2,0.0157
+34,Stir-fried tofu with vegetables,Tempranillo,2,0.0157
+34,Stir-fried tofu with vegetables,Malbec,1,0.0075
+34,Stir-fried tofu with vegetables,Merlot,1,0.0052
+34,Stir-fried tofu with vegetables,Port,1,0.0085
+34,Stir-fried tofu with vegetables,Syrah,1,0.0052
+34,Stir-fried tofu with vegetables,Zinfandel,1,0.0017
+35,Cheese fondue,Chardonnay,44,0.4436
+35,Cheese fondue,Barbera,41,0.4128
+35,Cheese fondue,Albariño,37,0.3736
+35,Cheese fondue,Chenin Blanc,37,0.3736
+35,Cheese fondue,Grüner Veltliner,37,0.3736
+35,Cheese fondue,Pinot Grigio,37,0.3736
+35,Cheese fondue,Sauvignon Blanc,37,0.3736
+35,Cheese fondue,Cabernet Sauvignon,36,0.3629
+35,Cheese fondue,Nebbiolo,36,0.3629
+35,Cheese fondue,Sangiovese,36,0.3629
+35,Cheese fondue,Tempranillo,36,0.3629
+35,Cheese fondue,Champagne Blend,35,0.3489
+35,Cheese fondue,Glera,35,0.3489
+35,Cheese fondue,Pinot Noir,35,0.3528
+35,Cheese fondue,Sparkling Blend,35,0.3489
+35,Cheese fondue,Gamay,31,0.3125
+35,Cheese fondue,Rosé,30,0.3031
+35,Cheese fondue,Grenache,29,0.295
+35,Cheese fondue,Merlot,28,0.2809
+35,Cheese fondue,Syrah,28,0.2809
+35,Cheese fondue,Riesling,27,0.2699
+35,Cheese fondue,Gewürztraminer,24,0.2351
+35,Cheese fondue,Malbec,21,0.2101
+35,Cheese fondue,Zinfandel,19,0.1919
+35,Cheese fondue,Port,18,0.1819
+35,Cheese fondue,Moscato,9,0.0896
+36,Wiener schnitzel,Barbera,79,0.7903
+36,Wiener schnitzel,Albariño,65,0.6487
+36,Wiener schnitzel,Chenin Blanc,65,0.6487
+36,Wiener schnitzel,Grüner Veltliner,65,0.6487
+36,Wiener schnitzel,Pinot Grigio,65,0.6487
+36,Wiener schnitzel,Pinot Noir,65,0.6542
+36,Wiener schnitzel,Sauvignon Blanc,65,0.6487
+36,Wiener schnitzel,Champagne Blend,61,0.607
+36,Wiener schnitzel,Chardonnay,61,0.6095
+36,Wiener schnitzel,Glera,61,0.607
+36,Wiener schnitzel,Sparkling Blend,61,0.607
+36,Wiener schnitzel,Cabernet Sauvignon,49,0.4855
+36,Wiener schnitzel,Gamay,49,0.4851
+36,Wiener schnitzel,Nebbiolo,49,0.4855
+36,Wiener schnitzel,Sangiovese,49,0.4855
+36,Wiener schnitzel,Tempranillo,49,0.4855
+36,Wiener schnitzel,Grenache,44,0.4434
+36,Wiener schnitzel,Rosé,44,0.4376
+36,Wiener schnitzel,Merlot,33,0.3321
+36,Wiener schnitzel,Syrah,33,0.3321
+36,Wiener schnitzel,Riesling,28,0.2806
+36,Wiener schnitzel,Malbec,27,0.2671
+36,Wiener schnitzel,Zinfandel,21,0.2103
+36,Wiener schnitzel,Port,18,0.1819
+36,Wiener schnitzel,Gewürztraminer,13,0.1349
+36,Wiener schnitzel,Moscato,8,0.0836
+37,Paella,Albariño,65,0.6456
+37,Paella,Champagne Blend,65,0.652
+37,Paella,Chenin Blanc,65,0.6456
+37,Paella,Glera,65,0.652
+37,Paella,Grüner Veltliner,65,0.6456
+37,Paella,Pinot Grigio,65,0.6456
+37,Paella,Sauvignon Blanc,65,0.6456
+37,Paella,Sparkling Blend,65,0.652
+37,Paella,Rosé,25,0.2543
+37,Paella,Gamay,18,0.1819
+37,Paella,Riesling,17,0.1719
+37,Paella,Chardonnay,10,0.0962
+37,Paella,Pinot Noir,6,0.0649
+37,Paella,Barbera,2,0.0212
+37,Paella,Cabernet Sauvignon,1,0.0024
+37,Paella,Gewürztraminer,1,0.0023
+37,Paella,Grenache,1,0.0014
+37,Paella,Malbec,1,0.0003
+37,Paella,Merlot,1,0.0005
+37,Paella,Moscato,1,0.0045
+37,Paella,Nebbiolo,1,0.0024
+37,Paella,Port,1,0.0
+37,Paella,Sangiovese,1,0.0024
+37,Paella,Syrah,1,0.0005
+37,Paella,Tempranillo,1,0.0024
+37,Paella,Zinfandel,1,0.0001
+38,Spaghetti carbonara,Chardonnay,45,0.4514
+38,Spaghetti carbonara,Gewürztraminer,37,0.3714
+38,Spaghetti carbonara,Barbera,29,0.289
+38,Spaghetti carbonara,Albariño,26,0.2634
+38,Spaghetti carbonara,Chenin Blanc,26,0.2634
+38,Spaghetti carbonara,Grüner Veltliner,26,0.2634
+38,Spaghetti carbonara,Pinot Grigio,26,0.2634
+38,Spaghetti carbonara,Rosé,26,0.265
+38,Spaghetti carbonara,Sauvignon Blanc,26,0.2634
+38,Spaghetti carbonara,Champagne Blend,24,0.2387
+38,Spaghetti carbonara,Glera,24,0.2387
+38,Spaghetti carbonara,Sparkling Blend,24,0.2387
+38,Spaghetti carbonara,Riesling,22,0.2168
+38,Spaghetti carbonara,Grenache,21,0.2086
+38,Spaghetti carbonara,Malbec,20,0.2009
+38,Spaghetti carbonara,Cabernet Sauvignon,18,0.1794
+38,Spaghetti carbonara,Nebbiolo,18,0.1794
+38,Spaghetti carbonara,Pinot Noir,18,0.1784
+38,Spaghetti carbonara,Sangiovese,18,0.1794
+38,Spaghetti carbonara,Tempranillo,18,0.1794
+38,Spaghetti carbonara,Merlot,17,0.1678
+38,Spaghetti carbonara,Syrah,17,0.1678
+38,Spaghetti carbonara,Zinfandel,16,0.1569
+38,Spaghetti carbonara,Moscato,15,0.1513
+38,Spaghetti carbonara,Port,12,0.1235
+38,Spaghetti carbonara,Gamay,11,0.1062
+39,Lasagna,Cabernet Sauvignon,66,0.6601
+39,Lasagna,Nebbiolo,66,0.6601
+39,Lasagna,Sangiovese,66,0.6601
+39,Lasagna,Tempranillo,66,0.6601
+39,Lasagna,Merlot,63,0.6323
+39,Lasagna,Syrah,63,0.6323
+39,Lasagna,Zinfandel,59,0.5877
+39,Lasagna,Grenache,40,0.3998
+39,Lasagna,Barbera,38,0.3846
+39,Lasagna,Malbec,36,0.3574
+39,Lasagna,Albariño,35,0.3508
+39,Lasagna,Chenin Blanc,35,0.3508
+39,Lasagna,Grüner Veltliner,35,0.3508
+39,Lasagna,Pinot Grigio,35,0.3508
+39,Lasagna,Pinot Noir,35,0.3507
+39,Lasagna,Sauvignon Blanc,35,0.3508
+39,Lasagna,Champagne Blend,33,0.3291
+39,Lasagna,Glera,33,0.3291
+39,Lasagna,Sparkling Blend,33,0.3291
+39,Lasagna,Gamay,31,0.3148
+39,Lasagna,Chardonnay,30,0.3046
+39,Lasagna,Rosé,27,0.2667
+39,Lasagna,Riesling,26,0.2594
+39,Lasagna,Port,18,0.1819
+39,Lasagna,Gewürztraminer,13,0.1266
+39,Lasagna,Moscato,8,0.0834
+40,Eggplant parmigiana,Chardonnay,44,0.4436
+40,Eggplant parmigiana,Barbera,41,0.4128
+40,Eggplant parmigiana,Albariño,37,0.3736
+40,Eggplant parmigiana,Chenin Blanc,37,0.3736
+40,Eggplant parmigiana,Grüner Veltliner,37,0.3736
+40,Eggplant parmigiana,Pinot Grigio,37,0.3736
+40,Eggplant parmigiana,Sauvignon Blanc,37,0.3736
+40,Eggplant parmigiana,Cabernet Sauvignon,36,0.3629
+40,Eggplant parmigiana,Nebbiolo,36,0.3629
+40,Eggplant parmigiana,Sangiovese,36,0.3629
+40,Eggplant parmigiana,Tempranillo,36,0.3629
+40,Eggplant parmigiana,Champagne Blend,35,0.3489
+40,Eggplant parmigiana,Glera,35,0.3489
+40,Eggplant parmigiana,Pinot Noir,35,0.3528
+40,Eggplant parmigiana,Sparkling Blend,35,0.3489
+40,Eggplant parmigiana,Gamay,31,0.3125
+40,Eggplant parmigiana,Rosé,30,0.3031
+40,Eggplant parmigiana,Grenache,29,0.295
+40,Eggplant parmigiana,Merlot,28,0.2809
+40,Eggplant parmigiana,Syrah,28,0.2809
+40,Eggplant parmigiana,Riesling,27,0.2699
+40,Eggplant parmigiana,Gewürztraminer,24,0.2351
+40,Eggplant parmigiana,Malbec,21,0.2101
+40,Eggplant parmigiana,Zinfandel,19,0.1919
+40,Eggplant parmigiana,Port,18,0.1819
+40,Eggplant parmigiana,Moscato,9,0.0896
+41,Pad thai,Albariño,72,0.7205
+41,Pad thai,Chenin Blanc,72,0.7205
+41,Pad thai,Grüner Veltliner,72,0.7205
+41,Pad thai,Pinot Grigio,72,0.7205
+41,Pad thai,Sauvignon Blanc,72,0.7205
+41,Pad thai,Champagne Blend,68,0.6826
+41,Pad thai,Glera,68,0.6826
+41,Pad thai,Sparkling Blend,68,0.6826
+41,Pad thai,Riesling,60,0.5987
+41,Pad thai,Rosé,51,0.5062
+41,Pad thai,Chardonnay,50,0.5041
+41,Pad thai,Gamay,50,0.4968
+41,Pad thai,Pinot Noir,50,0.4954
+41,Pad thai,Barbera,49,0.4945
+41,Pad thai,Cabernet Sauvignon,37,0.3702
+41,Pad thai,Nebbiolo,37,0.3702
+41,Pad thai,Sangiovese,37,0.3702
+41,Pad thai,Tempranillo,37,0.3702
+41,Pad thai,Grenache,30,0.2986
+41,Pad thai,Merlot,28,0.2826
+41,Pad thai,Syrah,28,0.2826
+41,Pad thai,Moscato,23,0.2323
+41,Pad thai,Gewürztraminer,20,0.1968
+41,Pad thai,Malbec,20,0.2013
+41,Pad thai,Port,19,0.186
+41,Pad thai,Zinfandel,19,0.1913
+42,Coq au vin,Barbera,83,0.8327
+42,Coq au vin,Chardonnay,62,0.6184
+42,Coq au vin,Pinot Noir,62,0.6202
+42,Coq au vin,Albariño,60,0.5991
+42,Coq au vin,Chenin Blanc,60,0.5991
+42,Coq au vin,Grüner Veltliner,60,0.5991
+42,Coq au vin,Pinot Grigio,60,0.5991
+42,Coq au vin,Sauvignon Blanc,60,0.5991
+42,Coq au vin,Champagne Blend,56,0.5577
+42,Coq au vin,Glera,56,0.5577
+42,Coq au vin,Sparkling Blend,56,0.5577
+42,Coq au vin,Gamay,35,0.3489
+42,Coq au vin,Rosé,35,0.3472
+42,Coq au vin,Grenache,31,0.3122
+42,Coq au vin,Cabernet Sauvignon,25,0.2463
+42,Coq au vin,Nebbiolo,25,0.2463
+42,Coq au vin,Sangiovese,25,0.2463
+42,Coq au vin,Tempranillo,25,0.2463
+42,Coq au vin,Malbec,14,0.139
+42,Coq au vin,Merlot,10,0.1042
+42,Coq au vin,Syrah,10,0.1042
+42,Coq au vin,Riesling,4,0.0425
+42,Coq au vin,Zinfandel,4,0.0397
+42,Coq au vin,Gewürztraminer,2,0.0168
+42,Coq au vin,Moscato,1,0.0004
+42,Coq au vin,Port,1,0.0003
+43,Ratatouille,Barbera,75,0.7478
+43,Ratatouille,Cabernet Sauvignon,72,0.7247
+43,Ratatouille,Nebbiolo,72,0.7247
+43,Ratatouille,Sangiovese,72,0.7247
+43,Ratatouille,Tempranillo,72,0.7247
+43,Ratatouille,Albariño,70,0.6983
+43,Ratatouille,Chenin Blanc,70,0.6983
+43,Ratatouille,Grüner Veltliner,70,0.6983
+43,Ratatouille,Pinot Grigio,70,0.6983
+43,Ratatouille,Sauvignon Blanc,70,0.6983
+43,Ratatouille,Pinot Noir,69,0.6881
+43,Ratatouille,Champagne Blend,66,0.6563
+43,Ratatouille,Glera,66,0.6563
+43,Ratatouille,Sparkling Blend,66,0.6563
+43,Ratatouille,Gamay,62,0.6213
+43,Ratatouille,Chardonnay,60,0.6007
+43,Ratatouille,Grenache,57,0.5746
+43,Ratatouille,Merlot,56,0.56
+43,Ratatouille,Syrah,56,0.56
+43,Ratatouille,Rosé,53,0.5281
+43,Ratatouille,Riesling,52,0.5188
+43,Ratatouille,Malbec,40,0.3951
+43,Ratatouille,Zinfandel,38,0.3809
+43,Ratatouille,Port,36,0.3635
+43,Ratatouille,Gewürztraminer,25,0.2531
+43,Ratatouille,Moscato,17,0.1669
+44,Sushi platter,Albariño,65,0.6456
+44,Sushi platter,Champagne Blend,65,0.652
+44,Sushi platter,Chenin Blanc,65,0.6456
+44,Sushi platter,Glera,65,0.652
+44,Sushi platter,Grüner Veltliner,65,0.6456
+44,Sushi platter,Pinot Grigio,65,0.6456
+44,Sushi platter,Sauvignon Blanc,65,0.6456
+44,Sushi platter,Sparkling Blend,65,0.652
+44,Sushi platter,Rosé,25,0.2543
+44,Sushi platter,Gamay,18,0.1819
+44,Sushi platter,Riesling,17,0.1719
+44,Sushi platter,Chardonnay,10,0.0962
+44,Sushi platter,Pinot Noir,6,0.0649
+44,Sushi platter,Barbera,2,0.0212
+44,Sushi platter,Cabernet Sauvignon,1,0.0024
+44,Sushi platter,Gewürztraminer,1,0.0023
+44,Sushi platter,Grenache,1,0.0014
+44,Sushi platter,Malbec,1,0.0003
+44,Sushi platter,Merlot,1,0.0005
+44,Sushi platter,Moscato,1,0.0045
+44,Sushi platter,Nebbiolo,1,0.0024
+44,Sushi platter,Port,1,0.0
+44,Sushi platter,Sangiovese,1,0.0024
+44,Sushi platter,Syrah,1,0.0005
+44,Sushi platter,Tempranillo,1,0.0024
+44,Sushi platter,Zinfandel,1,0.0001
+45,Zürcher Geschnetzeltes,Chardonnay,29,0.2866
+45,Zürcher Geschnetzeltes,Gewürztraminer,22,0.2171
+45,Zürcher Geschnetzeltes,Barbera,8,0.0778
+45,Zürcher Geschnetzeltes,Rosé,8,0.0782
+45,Zürcher Geschnetzeltes,Albariño,5,0.0489
+45,Zürcher Geschnetzeltes,Chenin Blanc,5,0.0489
+45,Zürcher Geschnetzeltes,Grüner Veltliner,5,0.0489
+45,Zürcher Geschnetzeltes,Pinot Grigio,5,0.0489
+45,Zürcher Geschnetzeltes,Sauvignon Blanc,5,0.0489
+45,Zürcher Geschnetzeltes,Champagne Blend,4,0.0416
+45,Zürcher Geschnetzeltes,Glera,4,0.0416
+45,Zürcher Geschnetzeltes,Sparkling Blend,4,0.0416
+45,Zürcher Geschnetzeltes,Malbec,3,0.025
+45,Zürcher Geschnetzeltes,Grenache,2,0.0153
+45,Zürcher Geschnetzeltes,Pinot Noir,2,0.0175
+45,Zürcher Geschnetzeltes,Riesling,2,0.0211
+45,Zürcher Geschnetzeltes,Cabernet Sauvignon,1,0.0011
+45,Zürcher Geschnetzeltes,Gamay,1,0.0037
+45,Zürcher Geschnetzeltes,Merlot,1,0.0017
+45,Zürcher Geschnetzeltes,Moscato,1,0.0124
+45,Zürcher Geschnetzeltes,Nebbiolo,1,0.0011
+45,Zürcher Geschnetzeltes,Port,1,0.0002
+45,Zürcher Geschnetzeltes,Sangiovese,1,0.0011
+45,Zürcher Geschnetzeltes,Syrah,1,0.0017
+45,Zürcher Geschnetzeltes,Tempranillo,1,0.0011
+45,Zürcher Geschnetzeltes,Zinfandel,1,0.0029
+46,Raclette,Chardonnay,44,0.4436
+46,Raclette,Barbera,41,0.4128
+46,Raclette,Albariño,37,0.3736
+46,Raclette,Chenin Blanc,37,0.3736
+46,Raclette,Grüner Veltliner,37,0.3736
+46,Raclette,Pinot Grigio,37,0.3736
+46,Raclette,Sauvignon Blanc,37,0.3736
+46,Raclette,Cabernet Sauvignon,36,0.3629
+46,Raclette,Nebbiolo,36,0.3629
+46,Raclette,Sangiovese,36,0.3629
+46,Raclette,Tempranillo,36,0.3629
+46,Raclette,Champagne Blend,35,0.3489
+46,Raclette,Glera,35,0.3489
+46,Raclette,Pinot Noir,35,0.3528
+46,Raclette,Sparkling Blend,35,0.3489
+46,Raclette,Gamay,31,0.3125
+46,Raclette,Rosé,30,0.3031
+46,Raclette,Grenache,29,0.295
+46,Raclette,Merlot,28,0.2809
+46,Raclette,Syrah,28,0.2809
+46,Raclette,Riesling,27,0.2699
+46,Raclette,Gewürztraminer,24,0.2351
+46,Raclette,Malbec,21,0.2101
+46,Raclette,Zinfandel,19,0.1919
+46,Raclette,Port,18,0.1819
+46,Raclette,Moscato,9,0.0896
+47,Moules-frites,Albariño,65,0.6456
+47,Moules-frites,Champagne Blend,65,0.652
+47,Moules-frites,Chenin Blanc,65,0.6456
+47,Moules-frites,Glera,65,0.652
+47,Moules-frites,Grüner Veltliner,65,0.6456
+47,Moules-frites,Pinot Grigio,65,0.6456
+47,Moules-frites,Sauvignon Blanc,65,0.6456
+47,Moules-frites,Sparkling Blend,65,0.652
+47,Moules-frites,Rosé,25,0.2543
+47,Moules-frites,Gamay,18,0.1819
+47,Moules-frites,Riesling,17,0.1719
+47,Moules-frites,Chardonnay,10,0.0962
+47,Moules-frites,Pinot Noir,6,0.0649
+47,Moules-frites,Barbera,2,0.0212
+47,Moules-frites,Cabernet Sauvignon,1,0.0024
+47,Moules-frites,Gewürztraminer,1,0.0023
+47,Moules-frites,Grenache,1,0.0014
+47,Moules-frites,Malbec,1,0.0003
+47,Moules-frites,Merlot,1,0.0005
+47,Moules-frites,Moscato,1,0.0045
+47,Moules-frites,Nebbiolo,1,0.0024
+47,Moules-frites,Port,1,0.0
+47,Moules-frites,Sangiovese,1,0.0024
+47,Moules-frites,Syrah,1,0.0005
+47,Moules-frites,Tempranillo,1,0.0024
+47,Moules-frites,Zinfandel,1,0.0001
+48,Pasta alla Norma,Barbera,75,0.7478
+48,Pasta alla Norma,Cabernet Sauvignon,72,0.7247
+48,Pasta alla Norma,Nebbiolo,72,0.7247
+48,Pasta alla Norma,Sangiovese,72,0.7247
+48,Pasta alla Norma,Tempranillo,72,0.7247
+48,Pasta alla Norma,Albariño,70,0.6983
+48,Pasta alla Norma,Chenin Blanc,70,0.6983
+48,Pasta alla Norma,Grüner Veltliner,70,0.6983
+48,Pasta alla Norma,Pinot Grigio,70,0.6983
+48,Pasta alla Norma,Sauvignon Blanc,70,0.6983
+48,Pasta alla Norma,Pinot Noir,69,0.6881
+48,Pasta alla Norma,Champagne Blend,66,0.6563
+48,Pasta alla Norma,Glera,66,0.6563
+48,Pasta alla Norma,Sparkling Blend,66,0.6563
+48,Pasta alla Norma,Gamay,62,0.6213
+48,Pasta alla Norma,Chardonnay,60,0.6007
+48,Pasta alla Norma,Grenache,57,0.5746
+48,Pasta alla Norma,Merlot,56,0.56
+48,Pasta alla Norma,Syrah,56,0.56
+48,Pasta alla Norma,Rosé,53,0.5281
+48,Pasta alla Norma,Riesling,52,0.5188
+48,Pasta alla Norma,Malbec,40,0.3951
+48,Pasta alla Norma,Zinfandel,38,0.3809
+48,Pasta alla Norma,Port,36,0.3635
+48,Pasta alla Norma,Gewürztraminer,25,0.2531
+48,Pasta alla Norma,Moscato,17,0.1669
+49,Ossobuco,Zinfandel,79,0.7945
+49,Ossobuco,Merlot,70,0.7047
+49,Ossobuco,Syrah,70,0.7047
+49,Ossobuco,Cabernet Sauvignon,60,0.5955
+49,Ossobuco,Nebbiolo,60,0.5955
+49,Ossobuco,Sangiovese,60,0.5955
+49,Ossobuco,Tempranillo,60,0.5955
+49,Ossobuco,Malbec,32,0.3198
+49,Ossobuco,Grenache,22,0.2249
+49,Ossobuco,Barbera,2,0.0213
+49,Ossobuco,Albariño,1,0.0033
+49,Ossobuco,Champagne Blend,1,0.002
+49,Ossobuco,Chardonnay,1,0.0085
+49,Ossobuco,Chenin Blanc,1,0.0033
+49,Ossobuco,Gamay,1,0.0083
+49,Ossobuco,Gewürztraminer,1,0.0002
+49,Ossobuco,Glera,1,0.002
+49,Ossobuco,Grüner Veltliner,1,0.0033
+49,Ossobuco,Moscato,1,0.0
+49,Ossobuco,Pinot Grigio,1,0.0033
+49,Ossobuco,Pinot Noir,1,0.0133
+49,Ossobuco,Port,1,0.0003
+49,Ossobuco,Riesling,1,0.0001
+49,Ossobuco,Rosé,1,0.0053
+49,Ossobuco,Sauvignon Blanc,1,0.0033
+49,Ossobuco,Sparkling Blend,1,0.002
+50,Chicken tikka masala,Albariño,67,0.6709
+50,Chicken tikka masala,Chenin Blanc,67,0.6709
+50,Chicken tikka masala,Grüner Veltliner,67,0.6709
+50,Chicken tikka masala,Pinot Grigio,67,0.6709
+50,Chicken tikka masala,Sauvignon Blanc,67,0.6709
+50,Chicken tikka masala,Champagne Blend,63,0.6333
+50,Chicken tikka masala,Glera,63,0.6333
+50,Chicken tikka masala,Sparkling Blend,63,0.6333
+50,Chicken tikka masala,Barbera,54,0.5369
+50,Chicken tikka masala,Chardonnay,51,0.5129
+50,Chicken tikka masala,Pinot Noir,46,0.4615
+50,Chicken tikka masala,Rosé,42,0.4158
+50,Chicken tikka masala,Gamay,36,0.3606
+50,Chicken tikka masala,Riesling,36,0.3605
+50,Chicken tikka masala,Grenache,17,0.1674
+50,Chicken tikka masala,Moscato,15,0.1491
+50,Chicken tikka masala,Cabernet Sauvignon,13,0.131
+50,Chicken tikka masala,Nebbiolo,13,0.131
+50,Chicken tikka masala,Sangiovese,13,0.131
+50,Chicken tikka masala,Tempranillo,13,0.131
+50,Chicken tikka masala,Gewürztraminer,8,0.0787
+50,Chicken tikka masala,Malbec,7,0.0733
+50,Chicken tikka masala,Merlot,5,0.0547
+50,Chicken tikka masala,Syrah,5,0.0547
+50,Chicken tikka masala,Zinfandel,2,0.0207
+50,Chicken tikka masala,Port,1,0.0044
+51,Chocolate mousse,Gewürztraminer,55,0.5504
+51,Chocolate mousse,Chardonnay,45,0.4495
+51,Chocolate mousse,Barbera,39,0.3869
+51,Chocolate mousse,Malbec,20,0.2026
+51,Chocolate mousse,Grenache,13,0.1342
+51,Chocolate mousse,Rosé,12,0.1243
+51,Chocolate mousse,Pinot Noir,10,0.0988
+51,Chocolate mousse,Moscato,9,0.091
+51,Chocolate mousse,Albariño,8,0.0797
+51,Chocolate mousse,Chenin Blanc,8,0.0797
+51,Chocolate mousse,Grüner Veltliner,8,0.0797
+51,Chocolate mousse,Pinot Grigio,8,0.0797
+51,Chocolate mousse,Sauvignon Blanc,8,0.0797
+51,Chocolate mousse,Champagne Blend,7,0.0681
+51,Chocolate mousse,Glera,7,0.0681
+51,Chocolate mousse,Riesling,7,0.0733
+51,Chocolate mousse,Sparkling Blend,7,0.0681
+51,Chocolate mousse,Zinfandel,4,0.0367
+51,Chocolate mousse,Gamay,2,0.0187
+51,Chocolate mousse,Merlot,2,0.0227
+51,Chocolate mousse,Syrah,2,0.0227
+51,Chocolate mousse,Cabernet Sauvignon,1,0.014
+51,Chocolate mousse,Nebbiolo,1,0.014
+51,Chocolate mousse,Port,1,0.0117
+51,Chocolate mousse,Sangiovese,1,0.014
+51,Chocolate mousse,Tempranillo,1,0.014
+52,Lemon tart,Gewürztraminer,55,0.5504
+52,Lemon tart,Chardonnay,45,0.4495
+52,Lemon tart,Barbera,39,0.3869
+52,Lemon tart,Malbec,20,0.2026
+52,Lemon tart,Grenache,13,0.1342
+52,Lemon tart,Rosé,12,0.1243
+52,Lemon tart,Pinot Noir,10,0.0988
+52,Lemon tart,Moscato,9,0.091
+52,Lemon tart,Albariño,8,0.0797
+52,Lemon tart,Chenin Blanc,8,0.0797
+52,Lemon tart,Grüner Veltliner,8,0.0797
+52,Lemon tart,Pinot Grigio,8,0.0797
+52,Lemon tart,Sauvignon Blanc,8,0.0797
+52,Lemon tart,Champagne Blend,7,0.0681
+52,Lemon tart,Glera,7,0.0681
+52,Lemon tart,Riesling,7,0.0733
+52,Lemon tart,Sparkling Blend,7,0.0681
+52,Lemon tart,Zinfandel,4,0.0367
+52,Lemon tart,Gamay,2,0.0187
+52,Lemon tart,Merlot,2,0.0227
+52,Lemon tart,Syrah,2,0.0227
+52,Lemon tart,Cabernet Sauvignon,1,0.014
+52,Lemon tart,Nebbiolo,1,0.014
+52,Lemon tart,Port,1,0.0117
+52,Lemon tart,Sangiovese,1,0.014
+52,Lemon tart,Tempranillo,1,0.014
+53,Cheesecake,Gewürztraminer,55,0.5504
+53,Cheesecake,Chardonnay,45,0.4495
+53,Cheesecake,Barbera,39,0.3869
+53,Cheesecake,Malbec,20,0.2026
+53,Cheesecake,Grenache,13,0.1342
+53,Cheesecake,Rosé,12,0.1243
+53,Cheesecake,Pinot Noir,10,0.0988
+53,Cheesecake,Moscato,9,0.091
+53,Cheesecake,Albariño,8,0.0797
+53,Cheesecake,Chenin Blanc,8,0.0797
+53,Cheesecake,Grüner Veltliner,8,0.0797
+53,Cheesecake,Pinot Grigio,8,0.0797
+53,Cheesecake,Sauvignon Blanc,8,0.0797
+53,Cheesecake,Champagne Blend,7,0.0681
+53,Cheesecake,Glera,7,0.0681
+53,Cheesecake,Riesling,7,0.0733
+53,Cheesecake,Sparkling Blend,7,0.0681
+53,Cheesecake,Zinfandel,4,0.0367
+53,Cheesecake,Gamay,2,0.0187
+53,Cheesecake,Merlot,2,0.0227
+53,Cheesecake,Syrah,2,0.0227
+53,Cheesecake,Cabernet Sauvignon,1,0.014
+53,Cheesecake,Nebbiolo,1,0.014
+53,Cheesecake,Port,1,0.0117
+53,Cheesecake,Sangiovese,1,0.014
+53,Cheesecake,Tempranillo,1,0.014
+54,Fruit sorbet with berries,Gewürztraminer,55,0.5504
+54,Fruit sorbet with berries,Chardonnay,45,0.4495
+54,Fruit sorbet with berries,Barbera,39,0.3869
+54,Fruit sorbet with berries,Malbec,20,0.2026
+54,Fruit sorbet with berries,Grenache,13,0.1342
+54,Fruit sorbet with berries,Rosé,12,0.1243
+54,Fruit sorbet with berries,Pinot Noir,10,0.0988
+54,Fruit sorbet with berries,Moscato,9,0.091
+54,Fruit sorbet with berries,Albariño,8,0.0797
+54,Fruit sorbet with berries,Chenin Blanc,8,0.0797
+54,Fruit sorbet with berries,Grüner Veltliner,8,0.0797
+54,Fruit sorbet with berries,Pinot Grigio,8,0.0797
+54,Fruit sorbet with berries,Sauvignon Blanc,8,0.0797
+54,Fruit sorbet with berries,Champagne Blend,7,0.0681
+54,Fruit sorbet with berries,Glera,7,0.0681
+54,Fruit sorbet with berries,Riesling,7,0.0733
+54,Fruit sorbet with berries,Sparkling Blend,7,0.0681
+54,Fruit sorbet with berries,Zinfandel,4,0.0367
+54,Fruit sorbet with berries,Gamay,2,0.0187
+54,Fruit sorbet with berries,Merlot,2,0.0227
+54,Fruit sorbet with berries,Syrah,2,0.0227
+54,Fruit sorbet with berries,Cabernet Sauvignon,1,0.014
+54,Fruit sorbet with berries,Nebbiolo,1,0.014
+54,Fruit sorbet with berries,Port,1,0.0117
+54,Fruit sorbet with berries,Sangiovese,1,0.014
+54,Fruit sorbet with berries,Tempranillo,1,0.014
+55,Cheese platter,Chardonnay,29,0.2866
+55,Cheese platter,Gewürztraminer,22,0.2171
+55,Cheese platter,Barbera,8,0.0778
+55,Cheese platter,Rosé,8,0.0782
+55,Cheese platter,Albariño,5,0.0489
+55,Cheese platter,Chenin Blanc,5,0.0489
+55,Cheese platter,Grüner Veltliner,5,0.0489
+55,Cheese platter,Pinot Grigio,5,0.0489
+55,Cheese platter,Sauvignon Blanc,5,0.0489
+55,Cheese platter,Champagne Blend,4,0.0416
+55,Cheese platter,Glera,4,0.0416
+55,Cheese platter,Sparkling Blend,4,0.0416
+55,Cheese platter,Malbec,3,0.025
+55,Cheese platter,Grenache,2,0.0153
+55,Cheese platter,Pinot Noir,2,0.0175
+55,Cheese platter,Riesling,2,0.0211
+55,Cheese platter,Cabernet Sauvignon,1,0.0011
+55,Cheese platter,Gamay,1,0.0037
+55,Cheese platter,Merlot,1,0.0017
+55,Cheese platter,Moscato,1,0.0124
+55,Cheese platter,Nebbiolo,1,0.0011
+55,Cheese platter,Port,1,0.0002
+55,Cheese platter,Sangiovese,1,0.0011
+55,Cheese platter,Syrah,1,0.0017
+55,Cheese platter,Tempranillo,1,0.0011
+55,Cheese platter,Zinfandel,1,0.0029
+56,Tiramisu,Gewürztraminer,55,0.5504
+56,Tiramisu,Chardonnay,45,0.4495
+56,Tiramisu,Barbera,39,0.3869
+56,Tiramisu,Malbec,20,0.2026
+56,Tiramisu,Grenache,13,0.1342
+56,Tiramisu,Rosé,12,0.1243
+56,Tiramisu,Pinot Noir,10,0.0988
+56,Tiramisu,Moscato,9,0.091
+56,Tiramisu,Albariño,8,0.0797
+56,Tiramisu,Chenin Blanc,8,0.0797
+56,Tiramisu,Grüner Veltliner,8,0.0797
+56,Tiramisu,Pinot Grigio,8,0.0797
+56,Tiramisu,Sauvignon Blanc,8,0.0797
+56,Tiramisu,Champagne Blend,7,0.0681
+56,Tiramisu,Glera,7,0.0681
+56,Tiramisu,Riesling,7,0.0733
+56,Tiramisu,Sparkling Blend,7,0.0681
+56,Tiramisu,Zinfandel,4,0.0367
+56,Tiramisu,Gamay,2,0.0187
+56,Tiramisu,Merlot,2,0.0227
+56,Tiramisu,Syrah,2,0.0227
+56,Tiramisu,Cabernet Sauvignon,1,0.014
+56,Tiramisu,Nebbiolo,1,0.014
+56,Tiramisu,Port,1,0.0117
+56,Tiramisu,Sangiovese,1,0.014
+56,Tiramisu,Tempranillo,1,0.014
+57,Crème brûlée,Gewürztraminer,55,0.5504
+57,Crème brûlée,Chardonnay,45,0.4495
+57,Crème brûlée,Barbera,39,0.3869
+57,Crème brûlée,Malbec,20,0.2026
+57,Crème brûlée,Grenache,13,0.1342
+57,Crème brûlée,Rosé,12,0.1243
+57,Crème brûlée,Pinot Noir,10,0.0988
+57,Crème brûlée,Moscato,9,0.091
+57,Crème brûlée,Albariño,8,0.0797
+57,Crème brûlée,Chenin Blanc,8,0.0797
+57,Crème brûlée,Grüner Veltliner,8,0.0797
+57,Crème brûlée,Pinot Grigio,8,0.0797
+57,Crème brûlée,Sauvignon Blanc,8,0.0797
+57,Crème brûlée,Champagne Blend,7,0.0681
+57,Crème brûlée,Glera,7,0.0681
+57,Crème brûlée,Riesling,7,0.0733
+57,Crème brûlée,Sparkling Blend,7,0.0681
+57,Crème brûlée,Zinfandel,4,0.0367
+57,Crème brûlée,Gamay,2,0.0187
+57,Crème brûlée,Merlot,2,0.0227
+57,Crème brûlée,Syrah,2,0.0227
+57,Crème brûlée,Cabernet Sauvignon,1,0.014
+57,Crème brûlée,Nebbiolo,1,0.014
+57,Crème brûlée,Port,1,0.0117
+57,Crème brûlée,Sangiovese,1,0.014
+57,Crème brûlée,Tempranillo,1,0.014
+58,Apple strudel,Gewürztraminer,55,0.5504
+58,Apple strudel,Chardonnay,45,0.4495
+58,Apple strudel,Barbera,39,0.3869
+58,Apple strudel,Malbec,20,0.2026
+58,Apple strudel,Grenache,13,0.1342
+58,Apple strudel,Rosé,12,0.1243
+58,Apple strudel,Pinot Noir,10,0.0988
+58,Apple strudel,Moscato,9,0.091
+58,Apple strudel,Albariño,8,0.0797
+58,Apple strudel,Chenin Blanc,8,0.0797
+58,Apple strudel,Grüner Veltliner,8,0.0797
+58,Apple strudel,Pinot Grigio,8,0.0797
+58,Apple strudel,Sauvignon Blanc,8,0.0797
+58,Apple strudel,Champagne Blend,7,0.0681
+58,Apple strudel,Glera,7,0.0681
+58,Apple strudel,Riesling,7,0.0733
+58,Apple strudel,Sparkling Blend,7,0.0681
+58,Apple strudel,Zinfandel,4,0.0367
+58,Apple strudel,Gamay,2,0.0187
+58,Apple strudel,Merlot,2,0.0227
+58,Apple strudel,Syrah,2,0.0227
+58,Apple strudel,Cabernet Sauvignon,1,0.014
+58,Apple strudel,Nebbiolo,1,0.014
+58,Apple strudel,Port,1,0.0117
+58,Apple strudel,Sangiovese,1,0.014
+58,Apple strudel,Tempranillo,1,0.014
+59,Panna cotta,Gewürztraminer,55,0.5504
+59,Panna cotta,Chardonnay,45,0.4495
+59,Panna cotta,Barbera,39,0.3869
+59,Panna cotta,Malbec,20,0.2026
+59,Panna cotta,Grenache,13,0.1342
+59,Panna cotta,Rosé,12,0.1243
+59,Panna cotta,Pinot Noir,10,0.0988
+59,Panna cotta,Moscato,9,0.091
+59,Panna cotta,Albariño,8,0.0797
+59,Panna cotta,Chenin Blanc,8,0.0797
+59,Panna cotta,Grüner Veltliner,8,0.0797
+59,Panna cotta,Pinot Grigio,8,0.0797
+59,Panna cotta,Sauvignon Blanc,8,0.0797
+59,Panna cotta,Champagne Blend,7,0.0681
+59,Panna cotta,Glera,7,0.0681
+59,Panna cotta,Riesling,7,0.0733
+59,Panna cotta,Sparkling Blend,7,0.0681
+59,Panna cotta,Zinfandel,4,0.0367
+59,Panna cotta,Gamay,2,0.0187
+59,Panna cotta,Merlot,2,0.0227
+59,Panna cotta,Syrah,2,0.0227
+59,Panna cotta,Cabernet Sauvignon,1,0.014
+59,Panna cotta,Nebbiolo,1,0.014
+59,Panna cotta,Port,1,0.0117
+59,Panna cotta,Sangiovese,1,0.014
+59,Panna cotta,Tempranillo,1,0.014
+60,Tarte Tatin,Gewürztraminer,55,0.5504
+60,Tarte Tatin,Chardonnay,45,0.4495
+60,Tarte Tatin,Barbera,39,0.3869
+60,Tarte Tatin,Malbec,20,0.2026
+60,Tarte Tatin,Grenache,13,0.1342
+60,Tarte Tatin,Rosé,12,0.1243
+60,Tarte Tatin,Pinot Noir,10,0.0988
+60,Tarte Tatin,Moscato,9,0.091
+60,Tarte Tatin,Albariño,8,0.0797
+60,Tarte Tatin,Chenin Blanc,8,0.0797
+60,Tarte Tatin,Grüner Veltliner,8,0.0797
+60,Tarte Tatin,Pinot Grigio,8,0.0797
+60,Tarte Tatin,Sauvignon Blanc,8,0.0797
+60,Tarte Tatin,Champagne Blend,7,0.0681
+60,Tarte Tatin,Glera,7,0.0681
+60,Tarte Tatin,Riesling,7,0.0733
+60,Tarte Tatin,Sparkling Blend,7,0.0681
+60,Tarte Tatin,Zinfandel,4,0.0367
+60,Tarte Tatin,Gamay,2,0.0187
+60,Tarte Tatin,Merlot,2,0.0227
+60,Tarte Tatin,Syrah,2,0.0227
+60,Tarte Tatin,Cabernet Sauvignon,1,0.014
+60,Tarte Tatin,Nebbiolo,1,0.014
+60,Tarte Tatin,Port,1,0.0117
+60,Tarte Tatin,Sangiovese,1,0.014
+60,Tarte Tatin,Tempranillo,1,0.014

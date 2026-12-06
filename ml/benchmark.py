@@ -18,14 +18,22 @@ from math import comb
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from train_model import (DATA_FOLDER, FEATURE_SETS, FINAL_FEATURE_SET, ML_FOLDER, RANDOM_STATE,
-                         load_training_data, load_wine_features, make_features, train)
+from train_model import (DATA_FOLDER, FEATURE_SETS, FINAL_FEATURE_SET, FOOD_CATEGORIES, ML_FOLDER,
+                         RANDOM_STATE, load_training_data, load_wine_features, make_features, train)
 
 NUMBER_OF_APP_WINES = 26
 
 
 def train_on_training_set(data, feature_set, all_wine_types):
-    """Train a model on the same 80 % training set as in train_model.py."""
+    """Train a model on the same 80 % training set as in train_model.py.
+
+    Input:
+        data: the table of instances (from load_training_data)
+        feature_set: which features to use - 'names', 'names_x_food' or 'taste_x_food'
+        all_wine_types: the list of all 33 wine types
+    Output:
+        the trained model (a scikit-learn LogisticRegression)
+    """
     train_rows, test_rows = train_test_split(
         data, test_size=0.2, random_state=RANDOM_STATE, stratify=data['good'])
     return train(make_features(train_rows, feature_set, all_wine_types), train_rows['good'])
@@ -34,8 +42,15 @@ def train_on_training_set(data, feature_set, all_wine_types):
 def score_all_dishes(model, feature_set, all_wine_types, use_second_category=True):
     """Return a table with the match score (1-100) of every dish x every wine of our app.
 
-    use_second_category=False -> 1 category per dish: only category_1
-    use_second_category=True  -> 2 categories per dish: average of the predictions for category_1 and category_2
+    Input:
+        model: a trained model (from train_on_training_set)
+        feature_set: the feature set the model was trained with
+        all_wine_types: the list of all 33 wine types
+        use_second_category: False = only category_1 of the dish;
+                             True (default) = average of the predictions for category_1 and category_2
+    Output:
+        a table with one row per dish x wine (60 x 26 = 1,560 rows): dish_id, dish, wine_type,
+        probability, score (probability x 100) and rank (1 = best wine for the dish)
     """
     wines = load_wine_features()
     app_wines = wines[wines['in_app'] == 'yes']
@@ -68,7 +83,15 @@ def score_all_dishes(model, feature_set, all_wine_types, use_second_category=Tru
 
 
 def compare_with_sommeliers(scores):
-    """How well does the model's ranking match the 3 sommelier wines of each dish?"""
+    """How well does the model's ranking match the 3 sommelier wines of each dish?
+
+    Input:
+        scores: the table of all scores (from score_all_dishes)
+    Output:
+        a dictionary with the share of sommelier wines in the model's top 3, the share of dishes
+        with at least one hit, the average rank of the sommelier wines, and the same two numbers
+        for the 4 wines the model never saw in training
+    """
     sommelier = pd.read_csv(os.path.join(DATA_FOLDER, 'pairings.csv'))
     merged = sommelier.merge(scores, on=['dish_id', 'wine_type'], how='left')
     merged['in_top_3'] = merged['rank'] <= 3
@@ -87,7 +110,11 @@ def compare_with_sommeliers(scores):
 
 
 def random_guessing():
-    """The same numbers for a model that ranks the 26 wines randomly (calculated, not simulated)."""
+    """The same numbers for a model that ranks the 26 wines randomly (calculated, not simulated).
+
+    Output:
+        a dictionary with the same keys as compare_with_sommeliers, for random guessing
+    """
     n = NUMBER_OF_APP_WINES
     return {
         # each sommelier wine has a 3 in 26 chance to be in a random top 3
@@ -102,7 +129,14 @@ def random_guessing():
 
 
 def print_results(name, result):
-    """Print one line of the comparison table."""
+    """Print one line of the comparison table.
+
+    Input:
+        name: the name of the model, shown at the start of the line
+        result: a dictionary from compare_with_sommeliers or random_guessing
+    Output:
+        nothing returned; prints one line
+    """
     print(f"{name:<58}"
           f"{result['sommelier wines in top 3'] * 100:>6.1f} %"
           f"{result['dishes with at least 1 hit'] * 100:>9.1f} %"
@@ -112,6 +146,12 @@ def print_results(name, result):
 
 
 def main():
+    """Compare all models with the sommelier pairings and save the results for the app.
+
+    Output:
+        nothing returned; prints the comparison table and saves ml/benchmark_results.csv,
+        ml/ml_scores.csv, ml/category_scores.csv and ml/feature_weights.csv
+    """
     all_wine_types = sorted(load_wine_features()['wine_type'])
     cleaned = load_training_data()
 
@@ -153,10 +193,41 @@ def main():
     pd.DataFrame(all_results).T.to_csv(os.path.join(ML_FOLDER, 'benchmark_results.csv'))
 
     # step 6: save the scores of the final model for the app
-    final_scores[['dish_id', 'dish', 'wine_type', 'score']].sort_values(
-        ['dish_id', 'score'], ascending=[True, False]).to_csv(
+    # (probability: the exact value, used by the S-curve chart in the app)
+    final_scores[['dish_id', 'dish', 'wine_type', 'score', 'probability']].sort_values(
+        ['dish_id', 'score'], ascending=[True, False]).round({'probability': 4}).to_csv(
         os.path.join(ML_FOLDER, 'ml_scores.csv'), index=False)
     print('Saved', len(final_scores), 'scores (60 dishes x 26 wines) to ml/ml_scores.csv')
+
+    # for the charts of the beta version in the app: what the model learned
+    save_chart_data(final_model, all_wine_types)
+
+
+def save_chart_data(model, all_wine_types):
+    """Save two small tables for the charts in the app (the app itself trains nothing).
+
+    Input:
+        model: the final trained model
+        all_wine_types: the list of all 33 wine types
+    Output:
+        nothing returned; saves ml/category_scores.csv (the probability of a good pairing for
+        every wine x food category) and ml/feature_weights.csv (the weight of every feature)
+    """
+    wines = load_wine_features()
+    app_wines = wines[wines['in_app'] == 'yes']
+
+    # every app wine with every food category: 26 x 8 = 208 rows
+    rows = pd.concat([app_wines.assign(food_category=category) for category in FOOD_CATEGORIES],
+                     ignore_index=True)
+    features = make_features(rows, FINAL_FEATURE_SET, all_wine_types)
+    rows['probability'] = model.predict_proba(features)[:, 1].round(4)
+    rows[['wine_type', 'food_category', 'probability']].to_csv(
+        os.path.join(ML_FOLDER, 'category_scores.csv'), index=False)
+
+    # the weights: one number per feature column (positive = towards a good pairing)
+    weights = pd.DataFrame({'feature': features.columns, 'weight': model.coef_[0].round(3)})
+    weights.to_csv(os.path.join(ML_FOLDER, 'feature_weights.csv'), index=False)
+    print('Saved the chart data to ml/category_scores.csv and ml/feature_weights.csv')
 
 
 if __name__ == '__main__':

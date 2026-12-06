@@ -15,12 +15,23 @@ DATA_FOLDER = os.path.join(os.path.dirname(__file__), '..')
 
 
 def load_pairings():
-    """Read the Kaggle pairing dataset, exactly as it is (nothing removed yet)."""
+    """Read the Kaggle pairing dataset, exactly as it is (nothing removed yet).
+
+    Output:
+        a table (DataFrame) with all 34,933 rows of wine_food_pairings.csv
+    """
     return pd.read_csv(os.path.join(DATA_FOLDER, 'wine_food_pairings.csv'))
 
 
 def show_overview(pairings):
-    """Section 1: how big is the dataset and what does one row (instance) look like?"""
+    """Section 1: how big is the dataset and what does one row (instance) look like?
+
+    Input:
+        pairings: the table of the Kaggle dataset (from load_pairings)
+    Output:
+        nothing returned; prints the number of rows and columns, five example rows and
+        the number of different values per column
+    """
     print('=== 1. Overview ===')
     print('Number of rows (instances):', len(pairings))
     print('Number of columns:', len(pairings.columns))
@@ -48,7 +59,14 @@ SUSPICIOUS_DESCRIPTIONS = [
 
 
 def show_artificial_rows(pairings):
-    """Section 2: which rows are placeholders, and what scores do they have?"""
+    """Section 2: which rows are placeholders, and what scores do they have?
+
+    Input:
+        pairings: the table of the Kaggle dataset (from load_pairings)
+    Output:
+        nothing returned; prints how often each description appears, the scores of the
+        three suspicious groups and their share of all rows
+    """
     print('=== 2. Artificial rows ===')
 
     # how often does each reason (description) appear?
@@ -86,7 +104,13 @@ KAGGLE_NAME_FIXES = {
 
 
 def clean_pairings(pairings):
-    """Remove the artificial rows and use the same wine names as our app."""
+    """Remove the artificial rows and use the same wine names as our app.
+
+    Input:
+        pairings: the table of the Kaggle dataset (from load_pairings)
+    Output:
+        a new table without the placeholder rows (10,603 rows), with the wine names of our app
+    """
     # same steps as load_kaggle_pairings() in streamlit_app.py
     cleaned = pairings[~pairings['description'].isin(SUSPICIOUS_DESCRIPTIONS)].copy()
     cleaned['wine_type'] = cleaned['wine_type'].replace(KAGGLE_NAME_FIXES)
@@ -94,7 +118,14 @@ def clean_pairings(pairings):
 
 
 def show_cleaned_data(cleaned):
-    """Section 3: what is left after cleaning, and what is our label?"""
+    """Section 3: what is left after cleaning, and what is our label?
+
+    Input:
+        cleaned: the cleaned table (from clean_pairings)
+    Output:
+        nothing returned; prints the rows per food category and per score, the share of
+        good pairings (label) and the baseline accuracy
+    """
     print('=== 3. Cleaned data and label ===')
     print('Rows left after cleaning:', len(cleaned))
     print()
@@ -123,7 +154,14 @@ def show_cleaned_data(cleaned):
 
 
 def show_wine_names(cleaned):
-    """Section 4: do the Kaggle wine names match the 26 wine types of our app?"""
+    """Section 4: do the Kaggle wine names match the 26 wine types of our app?
+
+    Input:
+        cleaned: the cleaned table (from clean_pairings)
+    Output:
+        nothing returned; prints which wine types are in both, only in our app or only in
+        Kaggle, and how many sommelier pairings use a wine the model never sees
+    """
     print('=== 4. Wine names: Kaggle vs. our app ===')
     our_wines = set(pd.read_csv(os.path.join(DATA_FOLDER, 'wine_styles.csv'))['wine_type'])
     kaggle_wines = set(cleaned['wine_type'])
