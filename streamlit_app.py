@@ -33,6 +33,7 @@ import os                       # to work with file paths (where are our files?)
 import time                     # to pause Unsplash for 15 minutes after a rate limit (AI-generated, see AI_USE_LOG.md entry 35)
 import requests                 # to ask the TheMealDB and Unsplash APIs (AI-generated, see AI_USE_LOG.md entry 35)
 import threading                # to tell Unsplash about a saved photo without waiting (AI-generated, see AI_USE_LOG.md entry 35)
+import altair as alt            # draws the charts of the beta version (comes with Streamlit; AI-generated, see AI_USE_LOG.md entry 41)
 import html                     # to write the photographer's name safely into the page (AI-generated, see AI_USE_LOG.md entry 35)
 import base64                   # to put our own pictures (hero image, logo) into the home page
 import numpy as np              # calculations with lists of numbers (for the recommendations)
@@ -339,6 +340,16 @@ if ML_AVAILABLE:
     # taste group is shown (if our sommelier table does not decide it)
     ratings_table = pd.read_sql('SELECT variety, AVG(points) AS rating FROM wines GROUP BY variety', DB)
     WINE_RATINGS = dict(zip(ratings_table['variety'], ratings_table['rating']))
+
+# BETA charts: what the model learned (written by ml/benchmark.py) - AI_USE_LOG.md entry 41
+ML_CHART_FILES = ['category_scores.csv', 'feature_weights.csv']
+ML_CHARTS_AVAILABLE = ML_AVAILABLE and all(os.path.exists(os.path.join(ML_FOLDER, name))
+                                           for name in ML_CHART_FILES)
+if ML_CHARTS_AVAILABLE:
+    # the probability of a good pairing for every wine type x food category
+    ML_CATEGORY_SCORES = pd.read_csv(os.path.join(ML_FOLDER, 'category_scores.csv'))
+    # the weight of every feature of the logistic regression, e.g. 'tannin x food=Red Meat'
+    ML_FEATURE_WEIGHTS = pd.read_csv(os.path.join(ML_FOLDER, 'feature_weights.csv')).set_index('feature')['weight']
 
 # famous wine names and the grape variety they are made from
 # (people often write "Prosecco" or "Barolo" instead of the grape name)
@@ -706,6 +717,163 @@ def get_ml_same_taste_text(wine_type):
     if len(others) == 0:
         return ''
     return ' Tastes the same to our model: ' + ', '.join(others) + '.'
+
+
+# ---------- BETA: charts that show how our model decides -------------------
+# AI-generated (Claude) - see AI_USE_LOG.md entry 41
+
+# colours of the charts (the same as the match bar and the gold of the app)
+CHART_GREEN = '#1F4D2B'
+CHART_GOLD = '#9C8556'
+CHART_ORANGE = '#D2691E'
+CHART_GREY = '#B9AE9C'
+
+
+def get_dish_categories(dish):
+    """BETA: the one or two food categories the model uses for a dish, e.g. ['Creamy', 'Pork']."""
+    categories = ML_DISH_CATEGORIES.loc[get_ml_dish_id(dish)]
+    result = [categories['category_1']]
+    if isinstance(categories['category_2'], str):
+        result.append(categories['category_2'])
+    return result
+
+
+def show_s_curve(dish):
+    """BETA chart 1: the logistic regression itself - the S-curve with the 26 wines on it.
+
+    The model adds up the weights of the features of a wine (x axis, the 'logit').
+    The S-curve (sigmoid function) turns this sum into a probability between 0 and 1 (y axis).
+    """
+    dish_scores = ML_SCORES[ML_SCORES['dish_id'] == get_ml_dish_id(dish)].copy()
+
+    # back from the probability to the sum of the weights: logit = ln(p / (1 - p))
+    probability = dish_scores['probability'].clip(0.001, 0.999)
+    dish_scores['logit'] = (probability / (1 - probability)).apply(math.log)
+
+    # which wines we show in colour: our top 3 and the wines of our sommelier table
+    top_three = list(get_top_wines_for_dish(dish, 3)['wine_type'])
+    sommelier = list(PAIRINGS[PAIRINGS['dish_id'] == dish['dish_id']]['wine_type'])
+    roles = []
+    for wine_type in dish_scores['wine_type']:
+        if wine_type in top_three:
+            roles.append('Our three wines')
+        elif wine_type in sommelier:
+            roles.append('Sommelier pick')
+        else:
+            roles.append('Other wines')
+    dish_scores['role'] = roles
+
+    # the S-curve: 1 / (1 + e^(-x)) for x from a bit left to a bit right of the wines
+    left = math.floor(dish_scores['logit'].min()) - 1
+    right = math.ceil(dish_scores['logit'].max()) + 1
+    x_values = [left + step / 10 for step in range((right - left) * 10 + 1)]
+    curve = pd.DataFrame({'logit': x_values,
+                          'probability': [1 / (1 + math.exp(-x)) for x in x_values]})
+
+    x_axis = alt.X('logit:Q', title='Sum of the weights of the wine (logit)')
+    y_axis = alt.Y('probability:Q', title='Probability of a good pairing',
+                   axis=alt.Axis(format='%'), scale=alt.Scale(domain=[0, 1]))
+    line = alt.Chart(curve).mark_line(color=CHART_GOLD, strokeWidth=2).encode(x=x_axis, y=y_axis)
+    colours = alt.Scale(domain=['Our three wines', 'Sommelier pick', 'Other wines'],
+                        range=[CHART_GREEN, CHART_ORANGE, CHART_GREY])
+    dots = alt.Chart(dish_scores).mark_circle(size=110, opacity=0.9).encode(
+        x=x_axis, y=y_axis,
+        color=alt.Color('role:N', scale=colours, title=None, legend=alt.Legend(orient='bottom')),
+        tooltip=[alt.Tooltip('wine_type:N', title='Wine'),
+                 alt.Tooltip('probability:Q', title='Probability', format='.0%')])
+    # names next to the coloured dots only (all 26 names would overlap)
+    labels = alt.Chart(dish_scores[dish_scores['role'] != 'Other wines']).mark_text(
+        align='left', dx=8, dy=-8, fontSize=12).encode(x=x_axis, y=y_axis, text='wine_type:N')
+
+    st.markdown(f"**The logistic regression for {dish['dish']}**")
+    st.altair_chart((line + dots + labels).properties(height=360), width='stretch')
+    st.caption('Every dot is one of our 26 wines. The model adds up the weights of its taste '
+               'features for this dish (left to right); the S-curve turns this sum into a '
+               'probability. Hover over a dot to see the wine.')
+
+
+def show_weights_for_dish(dish):
+    """BETA chart 2: how much each taste feature counts for the food categories of this dish.
+
+    For a food category, a feature counts with its own weight plus the weight of the
+    combination 'feature x category' (e.g. tannin + tannin x Red Meat).
+    """
+    names = {'body': 'Body', 'acidity': 'Acidity', 'tannin': 'Tannin',
+             'sweetness': 'Sweetness', 'sparkling': 'Sparkling', 'red': 'Red wine'}
+    rows = []
+    for category in get_dish_categories(dish):
+        for feature, name in names.items():
+            weight = (ML_FEATURE_WEIGHTS[feature]
+                      + ML_FEATURE_WEIGHTS[feature + ' x food=' + category])
+            if weight >= 0:
+                direction = 'makes a good pairing more likely'
+            else:
+                direction = 'makes a good pairing less likely'
+            rows.append({'category': category, 'feature': name, 'weight': round(weight, 2),
+                         'direction': direction})
+    table = pd.DataFrame(rows)
+
+    colours = alt.Scale(domain=['makes a good pairing more likely', 'makes a good pairing less likely'],
+                        range=[CHART_GREEN, CHART_ORANGE])
+    chart = alt.Chart(table).mark_bar(cornerRadius=2).encode(
+        x=alt.X('weight:Q', title='Weight'),
+        y=alt.Y('feature:N', title=None, sort=list(names.values())),
+        color=alt.Color('direction:N', scale=colours, title=None, legend=alt.Legend(orient='bottom')),
+        tooltip=[alt.Tooltip('feature:N', title='Feature'), alt.Tooltip('weight:Q', title='Weight')],
+    ).properties(height=190)
+    # one small chart per food category of the dish, side by side
+    chart = chart.facet(column=alt.Column('category:N', title=None,
+                                          header=alt.Header(labelFontSize=13)))
+
+    st.markdown('**What our model looks at for this kind of dish**')
+    st.altair_chart(chart, width='content')
+    st.caption('The weights the model learned for the food categories of this dish. A long green '
+               'bar: the more of this feature a wine has, the better it fits (e.g. tannin with red '
+               'meat). These weights are summed up on the x axis of the S-curve.')
+
+
+def show_category_heatmap(dish):
+    """BETA chart 3: what the model learned - every wine x every food category."""
+    table = ML_CATEGORY_SCORES.copy()
+    # wines sorted by colour, so the red wines stand together
+    colour_order = {'white': 0, 'rosé': 1, 'red': 2}
+    table['colour'] = table['wine_type'].map(lambda wine: colour_order.get(ML_WINE_FEATURES.loc[wine, 'color'], 3))
+    wine_order = list(table.sort_values(['colour', 'wine_type'])['wine_type'].drop_duplicates())
+    table['label'] = (table['probability'] * 100).round().astype(int).astype(str)
+
+    x_axis = alt.X('food_category:N', title=None, axis=alt.Axis(orient='top', labelAngle=0))
+    y_axis = alt.Y('wine_type:N', title=None, sort=wine_order)
+    cells = alt.Chart(table).mark_rect().encode(
+        x=x_axis, y=y_axis,
+        color=alt.Color('probability:Q', title='Probability',
+                        scale=alt.Scale(scheme='greens', domain=[0, 1]),
+                        legend=alt.Legend(format='%', orient='bottom')),
+        tooltip=[alt.Tooltip('wine_type:N', title='Wine'),
+                 alt.Tooltip('food_category:N', title='Food category'),
+                 alt.Tooltip('probability:Q', title='Probability', format='.0%')])
+    numbers = alt.Chart(table).mark_text(fontSize=10).encode(
+        x=x_axis, y=y_axis, text='label:N',
+        color=alt.condition('datum.probability > 0.5', alt.value('white'), alt.value('#1E1A16')))
+    # a golden frame around the categories of this dish
+    this_dish = table[table['food_category'].isin(get_dish_categories(dish))]
+    frame = alt.Chart(this_dish).mark_rect(filled=False, stroke=CHART_GOLD, strokeWidth=2).encode(
+        x=x_axis, y=y_axis)
+
+    st.markdown('**What our model learned: every wine with every food category**')
+    st.altair_chart((cells + numbers + frame).properties(height=26 * 22), width='stretch')
+    st.caption('The probability of a good pairing in %, from the 10,600 pairings the model was '
+               'trained on. Framed in gold: the food categories of this dish. Desserts are not '
+               'used in the app (they keep our sommelier table).')
+
+
+def show_ml_explanation(dish):
+    """BETA: the three charts in a box that the user can open."""
+    with st.expander('How our model decides (beta)', icon=':material/insights:'):
+        show_s_curve(dish)
+        st.divider()
+        show_weights_for_dish(dish)
+        st.divider()
+        show_category_heatmap(dish)
 
 
 def get_match_color(score, ml=False):
@@ -2855,6 +3023,11 @@ elif page == "I know what I'm cooking":
                                 save_favorite(dish, wine_type, bottle['title'], float(bottle['price']), score)
                                 st.success('Saved to your profile')
                     rank += 1
+
+            # BETA: how our model decided (AI-generated, see AI_USE_LOG.md entry 41)
+            if ML_CHARTS_AVAILABLE and uses_ml_score(wine_dish(dish)):
+                st.space('small')
+                show_ml_explanation(wine_dish(dish))
 
             # the user's own wine
             st.divider()

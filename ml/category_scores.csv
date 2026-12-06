@@ -1,0 +1,209 @@
+wine_type,food_category,probability
+Albariño,Acidic,0.6983
+Barbera,Acidic,0.7478
+Cabernet Sauvignon,Acidic,0.7247
+Champagne Blend,Acidic,0.6563
+Chardonnay,Acidic,0.6007
+Chenin Blanc,Acidic,0.6983
+Gamay,Acidic,0.6213
+Gewürztraminer,Acidic,0.2531
+Glera,Acidic,0.6563
+Grenache,Acidic,0.5746
+Grüner Veltliner,Acidic,0.6983
+Malbec,Acidic,0.3951
+Merlot,Acidic,0.56
+Moscato,Acidic,0.1669
+Nebbiolo,Acidic,0.7247
+Pinot Grigio,Acidic,0.6983
+Pinot Noir,Acidic,0.6881
+Port,Acidic,0.3635
+Riesling,Acidic,0.5188
+Rosé,Acidic,0.5281
+Sangiovese,Acidic,0.7247
+Sauvignon Blanc,Acidic,0.6983
+Sparkling Blend,Acidic,0.6563
+Syrah,Acidic,0.56
+Tempranillo,Acidic,0.7247
+Zinfandel,Acidic,0.3809
+Albariño,Creamy,0.0489
+Barbera,Creamy,0.0778
+Cabernet Sauvignon,Creamy,0.0011
+Champagne Blend,Creamy,0.0416
+Chardonnay,Creamy,0.2866
+Chenin Blanc,Creamy,0.0489
+Gamay,Creamy,0.0037
+Gewürztraminer,Creamy,0.2171
+Glera,Creamy,0.0416
+Grenache,Creamy,0.0153
+Grüner Veltliner,Creamy,0.0489
+Malbec,Creamy,0.025
+Merlot,Creamy,0.0017
+Moscato,Creamy,0.0124
+Nebbiolo,Creamy,0.0011
+Pinot Grigio,Creamy,0.0489
+Pinot Noir,Creamy,0.0175
+Port,Creamy,0.0002
+Riesling,Creamy,0.0211
+Rosé,Creamy,0.0782
+Sangiovese,Creamy,0.0011
+Sauvignon Blanc,Creamy,0.0489
+Sparkling Blend,Creamy,0.0416
+Syrah,Creamy,0.0017
+Tempranillo,Creamy,0.0011
+Zinfandel,Creamy,0.0029
+Albariño,Dessert,0.0797
+Barbera,Dessert,0.3869
+Cabernet Sauvignon,Dessert,0.014
+Champagne Blend,Dessert,0.0681
+Chardonnay,Dessert,0.4495
+Chenin Blanc,Dessert,0.0797
+Gamay,Dessert,0.0187
+Gewürztraminer,Dessert,0.5504
+Glera,Dessert,0.0681
+Grenache,Dessert,0.1342
+Grüner Veltliner,Dessert,0.0797
+Malbec,Dessert,0.2026
+Merlot,Dessert,0.0227
+Moscato,Dessert,0.091
+Nebbiolo,Dessert,0.014
+Pinot Grigio,Dessert,0.0797
+Pinot Noir,Dessert,0.0988
+Port,Dessert,0.0117
+Riesling,Dessert,0.0733
+Rosé,Dessert,0.1243
+Sangiovese,Dessert,0.014
+Sauvignon Blanc,Dessert,0.0797
+Sparkling Blend,Dessert,0.0681
+Syrah,Dessert,0.0227
+Tempranillo,Dessert,0.014
+Zinfandel,Dessert,0.0367
+Albariño,Pork,0.4779
+Barbera,Pork,0.5002
+Cabernet Sauvignon,Pork,0.3578
+Champagne Blend,Pork,0.4358
+Chardonnay,Pork,0.6161
+Chenin Blanc,Pork,0.4779
+Gamay,Pork,0.2086
+Gewürztraminer,Pork,0.5256
+Glera,Pork,0.4358
+Grenache,Pork,0.4019
+Grüner Veltliner,Pork,0.4779
+Malbec,Pork,0.3768
+Merlot,Pork,0.3339
+Moscato,Pork,0.2903
+Nebbiolo,Pork,0.3578
+Pinot Grigio,Pork,0.4779
+Pinot Noir,Pork,0.3393
+Port,Pork,0.2469
+Riesling,Pork,0.4125
+Rosé,Pork,0.4517
+Sangiovese,Pork,0.3578
+Sauvignon Blanc,Pork,0.4779
+Sparkling Blend,Pork,0.4358
+Syrah,Pork,0.3339
+Tempranillo,Pork,0.3578
+Zinfandel,Pork,0.3109
+Albariño,Poultry,0.5991
+Barbera,Poultry,0.8327
+Cabernet Sauvignon,Poultry,0.2463
+Champagne Blend,Poultry,0.5577
+Chardonnay,Poultry,0.6184
+Chenin Blanc,Poultry,0.5991
+Gamay,Poultry,0.3489
+Gewürztraminer,Poultry,0.0168
+Glera,Poultry,0.5577
+Grenache,Poultry,0.3122
+Grüner Veltliner,Poultry,0.5991
+Malbec,Poultry,0.139
+Merlot,Poultry,0.1042
+Moscato,Poultry,0.0004
+Nebbiolo,Poultry,0.2463
+Pinot Grigio,Poultry,0.5991
+Pinot Noir,Poultry,0.6202
+Port,Poultry,0.0003
+Riesling,Poultry,0.0425
+Rosé,Poultry,0.3472
+Sangiovese,Poultry,0.2463
+Sauvignon Blanc,Poultry,0.5991
+Sparkling Blend,Poultry,0.5577
+Syrah,Poultry,0.1042
+Tempranillo,Poultry,0.2463
+Zinfandel,Poultry,0.0397
+Albariño,Red Meat,0.0033
+Barbera,Red Meat,0.0213
+Cabernet Sauvignon,Red Meat,0.5955
+Champagne Blend,Red Meat,0.002
+Chardonnay,Red Meat,0.0085
+Chenin Blanc,Red Meat,0.0033
+Gamay,Red Meat,0.0083
+Gewürztraminer,Red Meat,0.0002
+Glera,Red Meat,0.002
+Grenache,Red Meat,0.2249
+Grüner Veltliner,Red Meat,0.0033
+Malbec,Red Meat,0.3198
+Merlot,Red Meat,0.7047
+Moscato,Red Meat,0.0
+Nebbiolo,Red Meat,0.5955
+Pinot Grigio,Red Meat,0.0033
+Pinot Noir,Red Meat,0.0133
+Port,Red Meat,0.0003
+Riesling,Red Meat,0.0001
+Rosé,Red Meat,0.0053
+Sangiovese,Red Meat,0.5955
+Sauvignon Blanc,Red Meat,0.0033
+Sparkling Blend,Red Meat,0.002
+Syrah,Red Meat,0.7047
+Tempranillo,Red Meat,0.5955
+Zinfandel,Red Meat,0.7945
+Albariño,Seafood,0.6456
+Barbera,Seafood,0.0212
+Cabernet Sauvignon,Seafood,0.0024
+Champagne Blend,Seafood,0.652
+Chardonnay,Seafood,0.0962
+Chenin Blanc,Seafood,0.6456
+Gamay,Seafood,0.1819
+Gewürztraminer,Seafood,0.0023
+Glera,Seafood,0.652
+Grenache,Seafood,0.0014
+Grüner Veltliner,Seafood,0.6456
+Malbec,Seafood,0.0003
+Merlot,Seafood,0.0005
+Moscato,Seafood,0.0045
+Nebbiolo,Seafood,0.0024
+Pinot Grigio,Seafood,0.6456
+Pinot Noir,Seafood,0.0649
+Port,Seafood,0.0
+Riesling,Seafood,0.1719
+Rosé,Seafood,0.2543
+Sangiovese,Seafood,0.0024
+Sauvignon Blanc,Seafood,0.6456
+Sparkling Blend,Seafood,0.652
+Syrah,Seafood,0.0005
+Tempranillo,Seafood,0.0024
+Zinfandel,Seafood,0.0001
+Albariño,Spicy,0.7427
+Barbera,Spicy,0.2412
+Cabernet Sauvignon,Spicy,0.0157
+Champagne Blend,Spicy,0.7089
+Chardonnay,Spicy,0.4074
+Chenin Blanc,Spicy,0.7427
+Gamay,Spicy,0.3723
+Gewürztraminer,Spicy,0.1406
+Glera,Spicy,0.7089
+Grenache,Spicy,0.0226
+Grüner Veltliner,Spicy,0.7427
+Malbec,Spicy,0.0075
+Merlot,Spicy,0.0052
+Moscato,Spicy,0.2977
+Nebbiolo,Spicy,0.0157
+Pinot Grigio,Spicy,0.7427
+Pinot Noir,Spicy,0.3028
+Port,Spicy,0.0085
+Riesling,Spicy,0.6786
+Rosé,Spicy,0.4843
+Sangiovese,Spicy,0.0157
+Sauvignon Blanc,Spicy,0.7427
+Sparkling Blend,Spicy,0.7089
+Syrah,Spicy,0.0052
+Tempranillo,Spicy,0.0157
+Zinfandel,Spicy,0.0017

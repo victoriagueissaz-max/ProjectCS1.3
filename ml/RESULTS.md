@@ -82,4 +82,5 @@ Für jedes Gericht ordnet das Modell die 26 Weine. Gezählt wird, wie viele der 
 | `train_model.py` | Label, Split, Vergleich von 3 Feature-Sets, speichert `pairing_model.joblib` |
 | `benchmark.py` | Vergleich mit Sommeliers und Zufall, speichert `ml_scores.csv` und `benchmark_results.csv` |
 | `make_charts.py` | 3 Grafiken in `charts/` |
+| `category_scores.csv`, `feature_weights.csv` | Wahrscheinlichkeit pro Wein × Food-Kategorie und die Gewichte des Modells, für die Grafiken der Beta-Version in der App |
 | `ml_scores.csv` | Score für jedes Gericht × jeden Wein (1'560 Zeilen), für Schritt 7 (Einbau in die App) |

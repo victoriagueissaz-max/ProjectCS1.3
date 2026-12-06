@@ -880,6 +880,19 @@ Claude Code desktop app.
   use `similar_dish_id`. Tested all pages with and without the switch.
 - **What we checked / changed:** [...]
 
+## Entry 41 – Beta charts: how our model decides (AI-generated code)
+
+- **Prompt (summary):** "Can we show the machine learning, the logistic regression, visually, like
+  the charts of another group, and put it nicely into the beta version? Can I see a preview before
+  I push?"
+- **What the AI did:** `ml/benchmark.py` also writes `ml/category_scores.csv` (probability for every
+  wine x food category) and `ml/feature_weights.csv` (the weights of the model), and `ml_scores.csv`
+  now also has the exact probability. In `streamlit_app.py`, with the beta switch on, the page
+  "I know what I'm cooking" shows the box "How our model decides (beta)" with three Altair charts:
+  the S-curve (sigmoid) with the 26 wines of the dish on it, the weights of the taste features for
+  the food categories of the dish, and a heatmap of every wine x food category. Not for desserts.
+- **What we checked / changed:** we looked at the charts in the browser before committing. [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)

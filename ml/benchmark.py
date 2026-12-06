@@ -18,8 +18,8 @@ from math import comb
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from train_model import (DATA_FOLDER, FEATURE_SETS, FINAL_FEATURE_SET, ML_FOLDER, RANDOM_STATE,
-                         load_training_data, load_wine_features, make_features, train)
+from train_model import (DATA_FOLDER, FEATURE_SETS, FINAL_FEATURE_SET, FOOD_CATEGORIES, ML_FOLDER,
+                         RANDOM_STATE, load_training_data, load_wine_features, make_features, train)
 
 NUMBER_OF_APP_WINES = 26
 
@@ -153,10 +153,37 @@ def main():
     pd.DataFrame(all_results).T.to_csv(os.path.join(ML_FOLDER, 'benchmark_results.csv'))
 
     # step 6: save the scores of the final model for the app
-    final_scores[['dish_id', 'dish', 'wine_type', 'score']].sort_values(
-        ['dish_id', 'score'], ascending=[True, False]).to_csv(
+    # (probability: the exact value, used by the S-curve chart in the app)
+    final_scores[['dish_id', 'dish', 'wine_type', 'score', 'probability']].sort_values(
+        ['dish_id', 'score'], ascending=[True, False]).round({'probability': 4}).to_csv(
         os.path.join(ML_FOLDER, 'ml_scores.csv'), index=False)
     print('Saved', len(final_scores), 'scores (60 dishes x 26 wines) to ml/ml_scores.csv')
+
+    # for the charts of the beta version in the app: what the model learned
+    save_chart_data(final_model, all_wine_types)
+
+
+def save_chart_data(model, all_wine_types):
+    """Save two small tables for the charts in the app (the app itself trains nothing).
+
+    ml/category_scores.csv: the probability of a good pairing for every wine x food category
+    ml/feature_weights.csv: the weight of every feature of the logistic regression
+    """
+    wines = load_wine_features()
+    app_wines = wines[wines['in_app'] == 'yes']
+
+    # every app wine with every food category: 26 x 8 = 208 rows
+    rows = pd.concat([app_wines.assign(food_category=category) for category in FOOD_CATEGORIES],
+                     ignore_index=True)
+    features = make_features(rows, FINAL_FEATURE_SET, all_wine_types)
+    rows['probability'] = model.predict_proba(features)[:, 1].round(4)
+    rows[['wine_type', 'food_category', 'probability']].to_csv(
+        os.path.join(ML_FOLDER, 'category_scores.csv'), index=False)
+
+    # the weights: one number per feature column (positive = towards a good pairing)
+    weights = pd.DataFrame({'feature': features.columns, 'weight': model.coef_[0].round(3)})
+    weights.to_csv(os.path.join(ML_FOLDER, 'feature_weights.csv'), index=False)
+    print('Saved the chart data to ml/category_scores.csv and ml/feature_weights.csv')
 
 
 if __name__ == '__main__':

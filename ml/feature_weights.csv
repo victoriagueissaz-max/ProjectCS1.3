@@ -1,0 +1,63 @@
+feature,weight
+food=Acidic,-0.371
+food=Creamy,0.482
+food=Dessert,-0.283
+food=Pork,-0.07
+food=Poultry,1.51
+food=Red Meat,-2.226
+food=Seafood,0.441
+food=Spicy,0.256
+body,0.487
+acidity,0.354
+tannin,-0.698
+sweetness,-1.353
+sparkling,-0.17
+red,-1.055
+body x food=Acidic,-0.191
+body x food=Creamy,1.068
+body x food=Dessert,1.263
+body x food=Pork,0.18
+body x food=Poultry,0.627
+body x food=Red Meat,-0.011
+body x food=Seafood,-1.651
+body x food=Spicy,-0.799
+acidity x food=Acidic,0.373
+acidity x food=Creamy,-0.854
+acidity x food=Dessert,-0.849
+acidity x food=Pork,-0.249
+acidity x food=Poultry,0.679
+acidity x food=Red Meat,-0.837
+acidity x food=Seafood,1.322
+acidity x food=Spicy,0.769
+tannin x food=Acidic,0.638
+tannin x food=Creamy,-1.492
+tannin x food=Dessert,-1.2
+tannin x food=Pork,0.405
+tannin x food=Poultry,-0.664
+tannin x food=Red Meat,2.805
+tannin x food=Seafood,-0.391
+tannin x food=Spicy,-0.799
+sweetness x food=Acidic,0.589
+sweetness x food=Creamy,0.482
+sweetness x food=Dessert,1.263
+sweetness x food=Pork,1.088
+sweetness x food=Poultry,-2.165
+sweetness x food=Red Meat,-2.83
+sweetness x food=Seafood,-0.819
+sweetness x food=Spicy,1.04
+sparkling x food=Acidic,-0.023
+sparkling x food=Creamy,0.0
+sparkling x food=Dessert,0.0
+sparkling x food=Pork,0.0
+sparkling x food=Poultry,0.0
+sparkling x food=Red Meat,-0.345
+sparkling x food=Seafood,0.198
+sparkling x food=Spicy,0.0
+red x food=Acidic,0.711
+red x food=Creamy,-1.561
+red x food=Dessert,-0.459
+red x food=Pork,-0.19
+red x food=Poultry,0.029
+red x food=Red Meat,1.992
+red x food=Seafood,-1.049
+red x food=Spicy,-0.528

@@ -316,7 +316,7 @@ are in [`ml/RESULTS.md`](ml/RESULTS.md).
 |--------|------|
 | `ml/01_explore_data.py` | Understand and clean the Kaggle data |
 | `ml/train_model.py` | Label, train/test split, three feature sets compared → `ml/pairing_model.joblib` |
-| `ml/benchmark.py` | Comparison with the sommelier pairings → `ml/ml_scores.csv` (60 dishes × 26 wines) |
+| `ml/benchmark.py` | Comparison with the sommelier pairings → `ml/ml_scores.csv` (60 dishes × 26 wines), plus `ml/category_scores.csv` and `ml/feature_weights.csv` for the charts in the app |
 | `ml/make_charts.py` | Confusion matrix, benchmark and feature weights → `ml/charts/` |
 
 Run them from the repository folder, e.g. `python3 ml/train_model.py` (`make_charts.py` also needs
@@ -340,6 +340,11 @@ the model. `predict_match_score()` checks the switch, so all pages use the model
 - a wine that only the model picked gets a short explanation from its taste features, and the
   wines that taste the same to the model are named
 - a TheMealDB dish uses the scores of our most similar dish (`similar_dish_id`)
+- under the three wines, the box **"How our model decides (beta)"** shows three charts (Altair):
+  the **S-curve** of the logistic regression with the 26 wines of the dish on it, the **weights**
+  of the taste features for the food categories of the dish, and a **heatmap** of what the model
+  learned (every wine × every food category). The data comes from `ml/category_scores.csv` and
+  `ml/feature_weights.csv`, written by `ml/benchmark.py`
 
 ---
 
