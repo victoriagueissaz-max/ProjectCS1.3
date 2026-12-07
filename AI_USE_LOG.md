@@ -906,6 +906,25 @@ Claude Code desktop app.
   again with the same results.
 - **What we checked / changed:** [...]
 
+## Entry 43 – Docstrings with input and output in the whole app (AI-generated documentation)
+
+- **Prompt (summary):** "Every Python file and every function should be documented in one uniform
+  format: a short description, the input and the output - exactly the format of the ML part
+  (entry 42). Change only the text inside docstrings, nothing else, and prove that no code changed."
+- **What the AI did:** added **Input:** and **Output:** to the 75 functions of `streamlit_app.py`
+  that did not have them yet (loading the data, database, wine search, TheMealDB, profile,
+  recommendations, Unsplash, saving and the page functions), and "Input: none" to the 8 ML
+  functions without parameters. The same parameter always has the same wording (e.g. "dish: one
+  row of the dishes table or a MealDB dish"). Lines of the old descriptions that already named a
+  parameter or the return value moved into Input/Output (`recommend_dishes`, `ask_unsplash`,
+  `show_recipe`, `ask_for_wine`); `plan_next_meals` now says that the page stores its result in
+  st.session_state. The module docstring of `streamlit_app.py` now mentions TheMealDB, Unsplash and
+  the beta switch. Four checks: the code without docstrings is identical before and after (AST of
+  all 5 files), 0 changed lines outside docstrings, all 116 functions have Input and Output and
+  all 5 files a module docstring, the app starts without errors (also with the beta switch on)
+  and all 4 ML scripts can be imported.
+- **What we checked / changed:** [We asked the AI to change only the docstrings and to prove it with four checks: the code without docstrings is identical before and after (AST check), 0 changed lines are outside docstrings, all 116 functions have Input and Output, and the app and the ML scripts still run. We used the Input/Output format of the ML part so the whole project is uniform, and we only added "Input: none" to the ML docstrings after checking with our teammate. We clicked through the app ourselves and it looks and works exactly as before.]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)

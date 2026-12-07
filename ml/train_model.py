@@ -62,6 +62,8 @@ FINAL_FEATURE_SET = 'taste_x_food'
 def load_wine_features():
     """Read ml/wine_features.csv and add the feature 'red' (1 = red wine, 0 = not red).
 
+    Input:
+        none
     Output:
         a table with one row per wine type (33) and its taste features
         (body, acidity, tannin, sweetness, sparkling, red)
@@ -181,6 +183,8 @@ def evaluate(model, features, labels):
 def main():
     """Train and compare the three feature sets on the same train/test split, then save the final model.
 
+    Input:
+        none
     Output:
         nothing returned; prints the numbers of every model and saves the final model
         to ml/pairing_model.joblib

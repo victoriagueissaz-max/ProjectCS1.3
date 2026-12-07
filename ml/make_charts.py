@@ -74,6 +74,8 @@ def chart_confusion_matrix(saved):
 def chart_benchmark():
     """Chart 2: share of the 180 sommelier wines that are in the model's top 3.
 
+    Input:
+        none
     Output:
         nothing returned; reads ml/benchmark_results.csv and saves ml/charts/benchmark.png
     """
@@ -134,6 +136,8 @@ def chart_feature_weights(saved):
 def main():
     """Make the three charts.
 
+    Input:
+        none
     Output:
         nothing returned; saves three PNG files in ml/charts/
     """
