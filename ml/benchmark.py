@@ -112,6 +112,8 @@ def compare_with_sommeliers(scores):
 def random_guessing():
     """The same numbers for a model that ranks the 26 wines randomly (calculated, not simulated).
 
+    Input:
+        none
     Output:
         a dictionary with the same keys as compare_with_sommeliers, for random guessing
     """
@@ -148,6 +150,8 @@ def print_results(name, result):
 def main():
     """Compare all models with the sommelier pairings and save the results for the app.
 
+    Input:
+        none
     Output:
         nothing returned; prints the comparison table and saves ml/benchmark_results.csv,
         ml/ml_scores.csv, ml/category_scores.csv and ml/feature_weights.csv

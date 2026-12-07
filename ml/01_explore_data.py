@@ -17,6 +17,8 @@ DATA_FOLDER = os.path.join(os.path.dirname(__file__), '..')
 def load_pairings():
     """Read the Kaggle pairing dataset, exactly as it is (nothing removed yet).
 
+    Input:
+        none
     Output:
         a table (DataFrame) with all 34,933 rows of wine_food_pairings.csv
     """
