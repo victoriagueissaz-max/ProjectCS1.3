@@ -1,12 +1,11 @@
 # AI use log – Wine & Dine
 
-This log documents **exactly where and how generative AI was used** in our project,
+This log documents **where and how generative AI was used** in our project,
 as required by the HSG rules on AI use and the group project requirements.
 The source code also points to these entries with comments like
 `# AI-generated (Claude) - see AI_USE_LOG.md entry 7`.
 
-**AI tool used:** Claude (Anthropic), model "Claude Opus 5.5", used through the
-Claude Code desktop app.
+**AI tool used:** Claude (Anthropic), model "Claude Opus 5.5"
 
 We also used Claude (claude.ai chat) to plan changes, check the results and write the prompts for Claude Code.
 
