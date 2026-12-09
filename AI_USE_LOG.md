@@ -51,7 +51,9 @@ Claude Code desktop app.
   wines without a price and unused grape varieties, removes the unreliable rows of the Kaggle
   pairing data, and writes everything into the SQLite database `wine_dine.db`
   (in the style of the week 7 demo `streamlit_db_demo.py`).
-- **What we checked / changed:** [...]
+- **What we checked / changed:** On 9.12. we read the code ourselves and checked that it removes
+  wines without a price and unused grape varieties, removes the artificial Kaggle rows and writes
+  all tables into wine_dine.db. In the app, real wines with prices in CHF are shown.
 
 ## Entry 3 – `app.py` (AI-generated code)
 
@@ -68,7 +70,10 @@ Claude Code desktop app.
   - The first charts (price vs. rating as dots, average rating per country) were hard to read,
     because all ratings are between 80 and 100. Replaced by "% of wines rated 90+ points"
     per price range and per country.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We asked to change all prices from US dollars to Swiss francs (1
+  USD = 0.80 CHF), also in the budget filter (commit "change to chf", 17.11.). On 20.11. we checked
+  in the app whether the prices really were in CHF, and on 9.12. we checked again that all prices
+  and budget options are shown in CHF.
 
 ## Entry 4 – `data/dishes.csv` and `data/pairings.csv` (AI-generated content)
 
@@ -78,8 +83,11 @@ Claude Code desktop app.
   and 64 pairings (two grape varieties per dish with a short explanation).
   The pairings follow common wine pairing rules (e.g. tannic red with red meat,
   acidic white with seafood, sweet wine with dessert).
-- **What we checked / changed:** [... e.g. "we compared the pairings with wine guides / asked a
-  wine shop and changed X"]
+- **What we checked / changed:** We asked the AI if the pairings are only an AI estimate and why the
+  Kaggle pairings are not used (25.11.). On 9.12. we compared some pairings with wine guides
+  (Laithwaites, Zachys and Robb Report): Grilled steak with Cabernet Sauvignon and Malbec, Oysters
+  with Champagne and Chardonnay, Pizza Margherita with Sangiovese and Barbera. All matched the usual
+  recommendations.
 
 ## Entry 5 – Quality check of the Kaggle pairing dataset (AI as an aid)
 
@@ -109,8 +117,9 @@ Claude Code desktop app.
     changed to 30 dishes per request (now a few seconds).
   - `.streamlit/config.toml` (new): colours and fonts inspired by the website of the Antinori
     wine estate (our design reference).
-- **What we checked / changed:** [... e.g. "we checked the allergens of every dish", "we compared
-  the scores with wine guides and changed X"]
+- **What we checked / changed:** We looked at the dish photos and saw that Rack of lamb showed raw
+  meat, so we asked for a photo of cooked lamb (entries 11 and 29). Our professor said the Wikipedia
+  photos were not used live, so we later replaced them with the Unsplash API (entry 35).
 
 ## Entry 7 – Redesign of `app.py` (AI-generated code)
 
@@ -141,7 +150,9 @@ Claude Code desktop app.
     from the page and the page's database connection cannot be used there. Fixed: `save_favorite`
     opens its own short connection.
   - Option buttons were cut off at the right edge – fixed with `wrap=True`.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** The AI tested reading wine labels from photos. We decided not to
+  use it and asked the AI to remove the photo upload completely, so the user only types the name,
+  year and producer. Later we also removed the line "We read this as ..." (entry 11).
 
 ## Entry 8 – Running the app online (AI-generated code)
 
@@ -152,7 +163,9 @@ Claude Code desktop app.
   - At the start of `app.py`: if the database file does not exist (which is the case online,
     because the database is not uploaded to GitHub), the app runs `create_database.py` once
     (`import create_database`) before it connects to the database.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We uploaded the code to GitHub ourselves and started the app on
+  Streamlit Cloud. The app stopped with an error at line 49 (import create_database), also in VS
+  Code. We reported this to the AI (entry 9).
 
 ## Entry 9 – Bug fix: one file `streamlit_app.py` (AI-generated code)
 
@@ -172,7 +185,10 @@ Claude Code desktop app.
   `create_database.py` were deleted.
 - **How it was tested:** started without a database from a different folder, started a second
   time, started with a missing data file, and clicked through all four pages.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We uploaded the new file to GitHub and sent a screenshot of our
+  files. The data files were next to streamlit_app.py and not in a "data" folder, so the AI changed
+  the app to accept both. Then we started the app on Streamlit Cloud again and checked that it
+  works.
 
 ## Entry 10 – Home page, navigation at the top and closed sidebar (AI-generated code)
 
@@ -204,7 +220,10 @@ Claude Code desktop app.
   the Wikipedia article "Rack of lamb" shows raw meat, so the AI added the dictionary
   `CHOSEN_PHOTOS` and the function `get_file_url()`, which asks the Wikipedia API for another photo
   of the same article (a cooked rack of lamb) and uses it instead.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We checked the app and the line "We read this as ..." was still
+  there. The reason was that we were running an older copy of the app, so the AI made the change in
+  the correct file. Later the online app still showed the raw lamb, so we compared four photos and
+  chose another one (entry 29).
 
 ## Entry 12 – "My nutrition requirements" in the profile (AI-generated code)
 
@@ -227,7 +246,10 @@ Claude Code desktop app.
   then with a vegetarian / nut allergy / no mushrooms / low calorie profile (27 of 60 dishes left,
   no meat or fish buttons, values preselected), saving the form, and planning an evening with a
   vegan profile.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We checked the online app, but nothing had changed, because the
+  changes were not on GitHub yet. We pushed them with GitHub Desktop and checked again: the changes
+  worked. Later we removed the explanation texts (entry 13) and "My goals" (entry 24) from this
+  section.
 
 ## Entry 13 – Profile in three boxes, recommendations with machine learning, fewer texts (AI-generated code)
 
@@ -252,7 +274,10 @@ Claude Code desktop app.
   without favorites and with two saved pairings (mushroom risotto + Pinot Noir, cream of mushroom
   soup + Chardonnay -> recommended: French onion soup, Zürcher Geschnetzeltes, Ossobuco and three
   similar Pinot Noirs); the "Open" button of a recommended dish.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We checked the profile page and saw the three boxes. We asked to
+  put them next to each other and to open them only with a click (entry 14). We also found that the
+  match line under "My recommendations" did not make sense, so we asked for "Your next meal" (entry
+  23).
 
 ## Entry 14 – Profile boxes next to each other, opened with a click (AI-generated code)
 
@@ -264,7 +289,10 @@ Claude Code desktop app.
 - **How it was tested:** with `AppTest`: at the start only the three titles are shown; every box
   opens its own content; saving the dietary preferences keeps the box open; the "Open" button of a
   recommendation still works; a second click closes the box.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** On 9.12. we checked that the three profile boxes are next to each
+  other and open with a click. When we opened them on 20.11., we found that the match line in "My
+  recommendations" did not make sense, so we changed that box (entry 23). Later we renamed the first
+  box "My dietary restrictions" (entry 24).
 
 ## Entry 15 – Bordeaux background, cards on the home page (AI-generated code)
 
@@ -389,7 +417,9 @@ Claude Code desktop app.
   - Removed `recommend_wines()` and `choose_wine_for_dish()` (no longer needed).
 - **How it was tested:** with `AppTest`: nothing saved (5 dishes, 3 wines each), two saved pairings,
   a vegan + low calorie profile (only vegan dishes), and saving a wine from a recommendation.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We tested saving and removing a wine under "Your next meal". The
+  whole meal changed each time, which we did not want, so we asked the AI to keep it stable. We also
+  asked for wine bottles instead of Greek letters and a "Generate again" button (entry 26).
 
 ## Entry 24 – "My dietary restrictions" and "In the mood for" (AI-generated code)
 
@@ -410,7 +440,10 @@ Claude Code desktop app.
 - **How it was tested:** with `AppTest`: all pages; saving a vegetarian + gluten profile; "Find a dish"
   with a Merlot showed 15 dishes without meat, fish or gluten; "Quick + Dessert" showed only quick
   desserts; the mood buttons with and without a profile.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We decided to simplify the profile: "My goals" was removed, only
+  diet and allergies stay, and they are now applied on every page, so the user does not enter them
+  twice. On 9.12. we tested it: with a vegetarian profile, Meat and Fish disappeared from "In the
+  mood for" and only vegetarian dishes were shown; "Quick" showed only quick dishes.
 
 ## Entry 25 – More detailed recipes and the doneness of meat (AI-generated content and code)
 
@@ -434,7 +467,10 @@ Claude Code desktop app.
   medium 60 °C, well done 70 °C; lamb and veal about 2 °C higher; minced meat 70 °C).
 - **How it was tested:** with `AppTest` on a newly built database: the five dishes with all doneness
   options, dishes without the buttons, the same dish twice in the favorites, all pages.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We asked for doneness buttons only for meat that can be eaten pink,
+  not for chicken and pork, which must always be cooked through. On 9.12. we tested it: for Grilled
+  steak the core temperature changed from about 50 °C (rare) to 70 °C (well done), the Cheeseburger
+  showed only 70 °C, and Roast chicken had no doneness buttons.
 
 ## Entry 26 – "Your next meal": wine bottles, stable recommendations, "Generate again" (AI-generated code)
 
@@ -454,7 +490,8 @@ Claude Code desktop app.
 - **How it was tested:** with `AppTest`: save and unsave a wine (the five dishes stay the same, the
   favorites go from 0 to 1 to 0), "Generate again" ten times (always five main courses, no repeats
   until all were shown), changing the profile to vegan; the bottle was rendered as an image and checked.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We pressed "Generate again" and it did not show new dishes. We
+  reported this bug to the AI (entry 27).
 
 ## Entry 27 – Bug fix: "Generate again" did not change the dishes (AI-generated code)
 
@@ -471,7 +508,9 @@ Claude Code desktop app.
 - **How it was tested:** `AppTest` without a profile (always five new main courses), with Vegan + soy
   (the starters change) and with Vegan + soy + gluten (only five dishes fit: the message is shown);
   in Chrome locally with a restrictive profile, and the online app was checked before the fix.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We noticed on the live website that "Generate again" did not show
+  new dishes, and reported it. On 9.12. we tested the button again: each click showed different
+  dishes.
 
 ## Entry 28 – "Our classics" on "I know what I'm cooking" (AI-generated code)
 
@@ -486,7 +525,8 @@ Claude Code desktop app.
 - **How it was tested:** `AppTest` (30 classics without a profile; a click shows the pairing;
   vegetarian + gluten shows only the Vegetarian group with 10 gluten-free dishes) and screenshots
   in Chrome.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We looked at "Our classics" with photos and then asked to change
+  it: only the names, one below the other, in lists you can scroll, with bigger headings (entry 29).
 
 ## Entry 29 – "Our classics" as scrollable lists (AI-generated code)
 
@@ -503,7 +543,10 @@ Claude Code desktop app.
   and chose "Roasted rack of lamb with potato gratin and ratatouille main course.jpg" (`CHOSEN_PHOTOS`).
 - **How it was tested:** in Chrome: screenshot, scrolling inside the meat box (290 px visible of
   599 px), click on "Ossobuco" shows its pairing.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We saw that the meat dishes were missing online. The AI explained
+  that the saved profile there was "Pescatarian", so they were hidden. We tried the title in a
+  smaller font, did not like it and went back to the original heading. For Rack of lamb the online
+  app still showed raw meat, so we compared four photos and chose photo B.
 
 ## Entry 30 – My favorites: wine and match score only in the details (AI-generated code)
 
@@ -519,7 +562,10 @@ Claude Code desktop app.
   style and the taste of the grape.
 - **How it was tested:** in Chrome with two favorites (a bottle from the database and a wine typed in):
   no match bar before opening, all details after opening.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We looked at My favorites and found that there was too little
+  information about the wine and that the match bar did not make sense in the list, so we asked for
+  these changes. On 9.12. we saved a pairing and checked that the list shows no match bar and that
+  the toggle shows the wine details and the match score.
 
 ## Entry 31 – Chart "Is a more expensive wine really better?" removed (AI-generated code)
 
@@ -529,7 +575,10 @@ Claude Code desktop app.
   and the function `get_share_of_top_wines()`, which was only used there. The chart "Where does the
   best wine come from?" on the page "I already have a wine" stays (data visualization requirement).
   README updated.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We decided to remove this chart from "I know what I'm cooking". On
+  9.12. we checked that it is gone. We also checked that the app still has enough data visualization
+  for the course: the chart "Where does the best wine come from?", the match bars on every page and
+  the three charts of the ML beta version.
 
 ## Entry 32 – Sidebar sections as drop-downs (AI-generated code)
 
