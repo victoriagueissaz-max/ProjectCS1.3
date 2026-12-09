@@ -40,6 +40,7 @@ import time                     # to pause Unsplash for 15 minutes after a rate 
 import requests                 # to ask the TheMealDB and Unsplash APIs (AI-generated, see AI_USE_LOG.md entry 35)
 import threading                # to tell Unsplash about a saved photo without waiting (AI-generated, see AI_USE_LOG.md entry 35)
 import altair as alt            # draws the charts of the beta version (comes with Streamlit; AI-generated, see AI_USE_LOG.md entry 41)
+import plotly.graph_objects as go  # draws the taste radar ("spider web") in the wine cards (AI-generated, see AI_USE_LOG.md entry 44)
 import html                     # to write the photographer's name safely into the page (AI-generated, see AI_USE_LOG.md entry 35)
 import base64                   # to put our own pictures (hero image, logo) into the home page
 import numpy as np              # calculations with lists of numbers (for the recommendations)
@@ -2992,8 +2993,147 @@ def show_recipe(dish, key):
             st.caption(f"Contains: {dish['allergens'].replace(';', ', ')}")
 
 
+# ---------- the taste radar ("spider web") in the wine cards ---------------
+# AI-generated (Claude) - see AI_USE_LOG.md entry 44
+# The five taste features of a wine (from ml/wine_features.csv) and their names on the chart.
+RADAR_FEATURES = ['body', 'acidity', 'tannin', 'sweetness', 'sparkling']
+RADAR_LABELS = ['Body', 'Acidity', 'Tannin', 'Sweetness', 'Bubbles']
+
+
+def get_wine_taste(wine_type):
+    """Return the five taste features of a wine type, each on a scale from 0 to 3.
+
+    Body, acidity, tannin and sweetness are already 1 (low) to 3 (high) in
+    ml/wine_features.csv. Sparkling is 0 (still) or 1 (sparkling), so we multiply it
+    by 3: a sparkling wine then reaches the edge of the chart, like the other features.
+
+    Input:
+        wine_type: the name of a wine type, e.g. 'Merlot'
+    Output:
+        a list of 5 numbers in the order of RADAR_FEATURES, or None if we have no
+        taste features for this wine type
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 44
+    if not ML_AVAILABLE or wine_type not in ML_WINE_FEATURES.index:
+        return None
+    wine = ML_WINE_FEATURES.loc[wine_type]
+    return [wine['body'], wine['acidity'], wine['tannin'], wine['sweetness'], wine['sparkling'] * 3]
+
+
+def get_dish_taste_needs(dish):
+    """Return what a dish "needs" from a wine: the taste of the wines that fit it best.
+
+    We take the 3 wine types the app recommends for this dish (get_top_wines_for_dish,
+    so it is always the same 3 wines the user sees on the page) and calculate the
+    average of their taste features. A wine with a higher match score counts more
+    (weighted average): e.g. scores 90, 85 and 80 count 90/255, 85/255 and 80/255.
+
+    Input:
+        dish: one row of the dishes table (for a MealDB dish: wine_dish(dish))
+    Output:
+        a list of 5 numbers in the order of RADAR_FEATURES, or None if we have no
+        taste features for these wines
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 44
+    best_wines = get_top_wines_for_dish(dish, 3)
+
+    needs = [0, 0, 0, 0, 0]
+    total_score = 0
+    for index, wine in best_wines.iterrows():
+        taste = get_wine_taste(wine['wine_type'])
+        if taste is None:
+            continue    # no taste features for this wine: we leave it out
+        # add every feature of this wine, multiplied by its match score
+        for i in range(len(needs)):
+            needs[i] = needs[i] + taste[i] * wine['score']
+        total_score = total_score + wine['score']
+
+    if total_score == 0:
+        return None
+    # divide by the sum of the scores -> the weighted average
+    return [value / total_score for value in needs]
+
+
+def show_taste_radar(wine_type, dish, key):
+    """Draw the taste radar: what the dish needs (dashed gold line) and what the wine has (green area).
+
+    The closer the two shapes are, the better the wine fits the dish. This is a radar
+    chart (also called spider web) made with plotly, because Streamlit has none of its own.
+
+    Input:
+        wine_type: the name of a wine type, e.g. 'Merlot'
+        dish: one row of the dishes table (for a MealDB dish: wine_dish(dish))
+        key: a unique name for the chart (Streamlit needs it when there are several
+             charts on one page that could look exactly the same)
+    Output:
+        nothing returned; shows the chart on the page (or nothing if data is missing)
+    """
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 44
+    wine_taste = get_wine_taste(wine_type)
+    dish_needs = get_dish_taste_needs(dish)
+    if wine_taste is None or dish_needs is None:
+        return
+
+    # a radar line only closes if the first point is repeated at the end
+    labels = RADAR_LABELS + [RADAR_LABELS[0]]
+    dish_values = dish_needs + [dish_needs[0]]
+    wine_values = wine_taste + [wine_taste[0]]
+
+    figure = go.Figure()
+    # line 1: what the dish needs - a dashed gold line without fill
+    figure.add_trace(go.Scatterpolar(
+        r=dish_values, theta=labels, name=f"{dish['dish']} needs",
+        mode='lines', line=dict(color='#9C8556', width=2, dash='dash'),
+        hoverinfo='skip',
+    ))
+    # line 2: what the wine has - a dark green line with a light green area
+    figure.add_trace(go.Scatterpolar(
+        r=wine_values, theta=labels, name='This wine has',
+        mode='lines+markers', line=dict(color='#1F4D2B', width=2), marker=dict(size=5),
+        fill='toself', fillcolor='rgba(31, 77, 43, 0.15)',
+        hoverinfo='skip',
+    ))
+    # the look of the chart: no numbers on the axis (only "more" or "less" matters),
+    # thin beige grid lines, transparent background, the font of our app.
+    # rotation=90 and clockwise: 'Body' is at the top and the features follow like on a clock
+    figure.update_layout(
+        polar=dict(
+            bgcolor='rgba(0, 0, 0, 0)',
+            radialaxis=dict(range=[0, 3], showticklabels=False, ticks='',
+                            gridcolor='#E2D9C8', linecolor='#E2D9C8'),
+            angularaxis=dict(rotation=90, direction='clockwise',
+                             gridcolor='#E2D9C8', linecolor='#E2D9C8',
+                             tickfont=dict(size=12, color='#6B6157')),
+        ),
+        showlegend=False,     # we write our own legend above the chart (see below)
+        font=dict(family='Jost, sans-serif'),
+        paper_bgcolor='rgba(0, 0, 0, 0)',
+        margin=dict(l=45, r=45, t=25, b=25),
+        height=270,
+        dragmode=False,
+    )
+
+    # our own legend in HTML: a dashed gold line and a green square, like in the chart.
+    # html.escape: a MealDB dish name is written safely into the page
+    st.markdown(
+        '<div style="font-size: 0.8rem; color: #6B6157; line-height: 1.8;">'
+        '<span style="display: inline-block; width: 18px; border-top: 2px dashed #9C8556; '
+        'vertical-align: middle; margin-right: 6px;"></span>'
+        f"{html.escape(dish['dish'])} needs<br>"
+        '<span style="display: inline-block; width: 12px; height: 12px; background: rgba(31, 77, 43, 0.25); '
+        'border: 2px solid #1F4D2B; vertical-align: middle; margin-right: 6px;"></span>'
+        'This wine has</div>',
+        unsafe_allow_html=True,
+    )
+    # theme=None: keep our own colours; displayModeBar False: no zoom buttons
+    st.plotly_chart(figure, key=key, theme=None, config={'displayModeBar': False})
+
+
 def show_wine_details(bottle, wine_type, dish):
     """Show where a wine comes from, how it tastes and why it matches the dish.
+
+    Left: taste, why it matches and the sommelier notes. Right: the taste radar
+    (what the dish needs vs. what the wine has), see show_taste_radar.
 
     Input:
         bottle: one row of the wines table
@@ -3002,13 +3142,20 @@ def show_wine_details(bottle, wine_type, dish):
     Output:
         nothing returned; shows the details of the wine on the page
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entry 7
+    # AI-generated (Claude) - see AI_USE_LOG.md entry 7 (taste radar: entry 44)
     st.caption(f"{bottle['province']}, {bottle['country']} · {get_vintage(bottle['title'])} · "
                f"{bottle['winery']} · {bottle['points']} points · CHF {bottle['price']:.0f}")
-    st.markdown(f"**Taste:** {WINE_STYLES[wine_type]['taste'].capitalize()}.")
-    st.markdown(f"**Why it matches:** {get_why_text(wine_type, dish)}")
-    with st.expander('Sommelier notes'):
-        st.write(bottle['description'])
+
+    # two columns: the text on the left, the taste radar on the right
+    col_text, col_radar = st.columns(2, gap='medium')
+    with col_text:
+        st.markdown(f"**Taste:** {WINE_STYLES[wine_type]['taste'].capitalize()}.")
+        st.markdown(f"**Why it matches:** {get_why_text(wine_type, dish)}")
+        with st.expander('Sommelier notes'):
+            st.write(bottle['description'])
+    with col_radar:
+        # the key must be unique on the page: dish and wine type together are
+        show_taste_radar(wine_type, dish, key=f"radar_{dish['dish_id']}_{wine_type}")
 
 
 def ask_for_wine(key, ask_details):

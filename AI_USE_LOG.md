@@ -925,6 +925,30 @@ Claude Code desktop app.
   and all 4 ML scripts can be imported.
 - **What we checked / changed:** [We asked the AI to change only the docstrings and to prove it with four checks: the code without docstrings is identical before and after (AST check), 0 changed lines are outside docstrings, all 116 functions have Input and Output, and the app and the ML scripts still run. We used the Input/Output format of the ML part so the whole project is uniform, and we only added "Input: none" to the ML docstrings after checking with our teammate. We clicked through the app ourselves and it looks and works exactly as before.]
 
+## Entry 44 – Taste radar ("spider web") in the wine cards (AI-generated code)
+
+- **Why:** our visualization (requirement 3) was mostly the match bar and a bar chart. We wanted
+  a chart that shows the core of our app: *why* a wine fits a dish.
+- **Our idea and design:** one radar chart per wine card with two shapes: what the dish needs and
+  what the wine has. Text (taste, why it matches, sommelier notes) on the left, chart on the right.
+  We chose this design from two mockups the AI made for us.
+- **Prompt (summary):** "Build the radar chart into our website: the dish's needs vs. the wine,
+  next to the text of the wine card, exactly like the mockup."
+- **What the AI generated:** in `streamlit_app.py` the functions `get_wine_taste`,
+  `get_dish_taste_needs` and `show_taste_radar` (chart made with **plotly**, added to
+  `requirements.txt`), and two columns in `show_wine_details`. The wine's shape uses the taste
+  features of `ml/wine_features.csv` (body, acidity, tannin, sweetness, bubbles). The dish's needs
+  are the weighted average of the features of the 3 wines the app recommends for the dish.
+- **A decision the AI explained to us:** the first idea was to take the dish's needs from the top
+  wines of our ML model. The AI checked this for several dishes and found that the model rates
+  heavy reds best for the Caprese salad and dry wines best for desserts, so the chart would have
+  contradicted the wines shown on the page. That is why the needs come from the 3 recommended
+  wines (with the beta switch on, these come from our ML model too).
+- **How it was tested:** started the app with Moules-frites, Caprese salad, Rack of lamb (beta
+  switch on) and Apple strudel: no errors, 3 charts per page, values checked; screenshots of the
+  wine cards.
+- **What we checked / changed:** [...]
+
 ---
 
 ## Reflection for the video (to fill in at the end of the project)
