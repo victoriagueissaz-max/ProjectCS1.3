@@ -12,6 +12,8 @@ The app does NOT run this script. It only reads the results (ml/ml_scores.csv).
 Run it from the repository folder with:  python3 ml/train_model.py
 """
 
+# AI-generated (Claude) - see AI_USE_LOG.md entry 39
+
 import os
 
 import joblib

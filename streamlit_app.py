@@ -2061,7 +2061,7 @@ def recommend_dishes(saved, profile, how_many, already_shown):
         (dishes, started_over): a table with the recommended dishes (best first), and True if we
         had to start from the beginning (everything was shown), otherwise False
     """
-    # AI-generated (Claude) - see AI_USE_LOG.md entries 13, 23 and 26
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 13, 23, 26 and 27
     # one text per dish: name, ingredients, course and diet
     dish_texts = (DISHES['dish'] + ' ' + DISHES['ingredients'].str.replace(';', ' ') + ' '
                   + DISHES['course'] + ' ' + DISHES['diet'])
@@ -4163,7 +4163,7 @@ elif page == 'My profile':
                     st.rerun()   # reload, so every page uses the new profile
 
     # ----- box 2: my recommendations (machine learning) --------------------
-    # AI-generated (Claude) - see AI_USE_LOG.md entries 23 and 26
+    # AI-generated (Claude) - see AI_USE_LOG.md entries 23, 26 and 27
     # five dishes for the next meal, each one with its three best wines.
     # They are calculated once and kept in st.session_state, so saving or removing
     # a wine does not change them. "Generate again" calculates new ones (and then
