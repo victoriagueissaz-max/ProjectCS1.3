@@ -32,7 +32,7 @@ Group project for *Fundamentals and Methods of Computer Science*, HSG, autumn 20
    ```
    The app opens in your browser at http://localhost:8501.
    The first start takes a few seconds, because the app builds its database
-   (`wine_dine.db`) from the files in `data`. The dish photos are not part of the database:
+   (`wine_dine.db`) from the data files in this folder. The dish photos are not part of the database:
    they are loaded live from Unsplash (see *Dish photos* below; without a key the app works
    without our own photos).
 
@@ -49,22 +49,27 @@ For the photos, add the Unsplash key under the app's **Settings → Secrets** (s
 | `streamlit_app.py` | The whole web application (Streamlit) – it also builds the database the first time it starts |
 | `wine_dine.db` | The SQLite database the app reads from (built automatically, not uploaded to GitHub) |
 | `.streamlit/config.toml` | Colours and fonts of the app (the "theme") |
+| `config.toml` | A copy of `.streamlit/config.toml`; the app uses the one in `.streamlit` |
 | `.streamlit/secrets.toml` | Our Unsplash Access Key – **only on our laptops, never on GitHub** (it is in `.gitignore`) |
-| `data/winemag-data-130k-v2.csv.zip` | Wine reviews (source: Kaggle), zipped so it fits on GitHub |
-| `data/wine_food_pairings.csv` | Wine and food pairing scores (source: Kaggle) |
-| `data/dishes.csv` | Our 60 dishes with allergens, calories, protein, recipe and grocery list (our own table) |
-| `data/pairings.csv` | The 3 best grape varieties per dish with a score (1–100) and why (our own table) |
-| `data/wine_styles.csv` | Colour, body and taste of the 26 grape varieties (our own table) |
+| `winemag-data-130k-v2.csv.zip` | Wine reviews (source: Kaggle), zipped so it fits on GitHub |
+| `wine_food_pairings.csv` | Wine and food pairing scores (source: Kaggle) |
+| `dishes.csv` | Our 60 dishes with allergens, calories, protein, recipe and grocery list (our own table) |
+| `pairings.csv` | The 3 best grape varieties per dish with a score (1–100) and why (our own table) |
+| `wine_styles.csv` | Colour, body and taste of the 26 grape varieties (our own table) |
+| `images/hero.jpg` | The big picture at the top of the home page |
 | `ml/` | The machine learning model for the match score: scripts, features, results and charts (see *Machine learning: the match score* below) |
 | `AI_USE_LOG.md` | Where and how we used AI |
 | `requirements.txt` | Python libraries the app needs |
+
+**Note:** the five data files are in the main folder, next to `streamlit_app.py`. The app also finds
+them in a folder `data` (if this folder exists, the app uses it, so all five files must be in it).
 
 ---
 
 ## How to change the colours and fonts
 
 Both are set in `.streamlit/config.toml`:
-- **Colours:** `backgroundColor` (the bordeaux background), `textColor`, `primaryColor` (gold).
+- **Colours:** `backgroundColor` (the cream background of the pages, `#FBF8F3`), `textColor`, `primaryColor` (gold).
 - **Fonts:** `font` is the normal text, `headingFont` the titles. Each one is written as
   `"Name:link to Google Fonts, fallback"`. To use another font, choose it on
   [fonts.google.com](https://fonts.google.com), click *Get font* → *Get embed code*, copy the
@@ -85,8 +90,8 @@ Both are set in `.streamlit/config.toml`:
 | 2 | Data from an API / database | **Database:** all data comes from the SQLite database `wine_dine.db` (≈70,000 real wines, 60 dishes, 180 pairings), read with SQL (`SELECT`, `JOIN`, `GROUP BY`, `LIKE`) and written with `INSERT` / `DELETE` (saved pairings). **APIs:** the app asks the **Unsplash API** for a dish photo at the moment the dish is shown, and **TheMealDB API** for dishes that are not in our list |
 | 3 | Data visualization | The **taste radar** ("spider web") in every wine card: what the dish needs (dashed gold line) against what the wine has (green area) – body, acidity, tannin, sweetness and bubbles, made with plotly. The closer the shapes, the better the match. Also the **match bars** (1–100, from dark green to orange) and "Where does the best wine come from?" (% of top wines per country) |
 | 4 | User interaction | Search bar with suggestions, wine search by name, year and producer, "In the mood for" buttons, pop-up window with recipe, four-question planner with "Generate again", saving and removing pairings, a profile with dietary restrictions (diet, allergies) that filters every page |
-| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth: the model puts **20.0 %** of the sommelier wines into its top 3 for their dish, **almost twice as often as random guessing (11.5 %)**; it is weakest for desserts (see *Machine learning: the match score*). In the app it runs as a **beta version**: the switch *Beta: machine learning score* in the sidebar (off by default) makes every match score come from the model; switched off, the app uses our sommelier table and simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
-| 6 | Documented code | Every file starts with a docstring, every function (all 116) has a docstring with a short description, **Input** and **Output**, and every block has comments |
+| 5 | Machine learning | **Our main ML project: the match score** (folder `ml/`). We trained our own **logistic regression** (scikit-learn) on ≈10,600 Kaggle wine and food pairings. It predicts how likely a wine type goes with a dish; the probability × 100 is the match score. We evaluated it with a **train/test split** (79.1 % accuracy against a baseline of 64.7 %, AUC 0.856) and against our **180 sommelier pairings** as ground truth: the model puts **20.0 %** of the sommelier wines into its top 3 for their dish, **almost twice as often as random guessing (11.5 %)**; it is weakest for desserts (see *Machine learning: the match score*). In the app it runs as a **beta version**: the switch *Beta: machine learning score* in the sidebar (off by default) makes the match scores come from the model, except for desserts, which keep the sommelier table; switched off, the app uses our sommelier table and simple rules. *On the side:* "Your next meal" on My profile suggests dishes and bottles with **TF-IDF** and **cosine similarity** (scikit-learn); this is a similarity search, no model is trained there |
+| 6 | Documented code | Every file starts with a docstring, every function (all 119: 95 in `streamlit_app.py` and 24 in the `ml/` scripts) has a docstring with a short description, **Input** and **Output**, and every block has comments |
 
 ---
 
@@ -258,7 +263,8 @@ user clicks or changes something** (this is how Streamlit works). In order:
 3. **Style** – a few lines of CSS for the golden labels and the match bar
    (colours and fonts are in `.streamlit/config.toml`).
 4. **Functions** – each one does one small job:
-   - `predict_match_score` – **ML placeholder**: how well a wine fits a dish (1–100)
+   - `predict_match_score` – how well a wine fits a dish (1–100): our sommelier table and rules,
+     or our ML model when the beta switch is on
    - `get_match_color` / `get_match_label` / `show_match_bar` – the coloured bar
    - `get_top_wines_for_dish` – the score of all 26 wine types, sorted
    - `find_best_bottle` – the best real wine of one type within the budget (SQL);
@@ -270,9 +276,15 @@ user clicks or changes something** (this is how Streamlit works). In order:
      photo was used (`trigger_unsplash_download`)
    - `get_dish_photo` / `show_dish_photo` – the photo of a dish (`photo_cache`, Unsplash or TheMealDB)
      with its credit line
+   - `get_wine_taste` / `get_dish_taste_needs` / `show_taste_radar` – the taste radar in the wine cards:
+     what the wine has against what the dish needs
    - `show_recipe`, `show_wine_details`, `ask_for_wine`, `open_dish_window` – pieces of the pages
    - `get_top_wines_by_country` – the data for the chart
-5. **Sidebar** – the name of the app and the page selection.
+5. **Navigation and sidebar** – the pages are chosen with the navigation at the top (*Wine & Dine* = back
+   to Home, and *My profile*) and with the three cards on the home page. The chosen page is stored in
+   `st.session_state['page']`. The sidebar is closed at the start and has more information:
+   "About us", "How the match works", "Our data", "Please enjoy responsibly", the beta switch
+   (*Beta: machine learning score*) and "Your profile".
 6. **Pages** – an `if / elif` block shows the page the user selected.
 7. **Close the database.**
 
@@ -293,7 +305,9 @@ as an important topic.
 ## Machine learning: the match score
 
 The match score says how well a wine type goes with a dish (1–100). It is trained in the folder
-`ml/`, **not** in the app: the app will only read the result `ml/ml_scores.csv`.
+`ml/`, **not** in the app: the app only reads files from `ml/` and trains nothing. It reads
+`ml/ml_scores.csv` for the scores, and `wine_features.csv`, `dish_categories.csv`,
+`category_scores.csv` and `feature_weights.csv` for the taste radar, the explanations and the beta charts.
 All numbers below come from the scripts and can be reproduced; details, limitations and charts
 are in [`ml/RESULTS.md`](ml/RESULTS.md).
 
@@ -326,7 +340,7 @@ Run them from the repository folder, e.g. `python3 ml/train_model.py` (`make_cha
 (our sommelier table plus similar colour and body). The switch **Beta: machine learning score** in
 the sidebar (off by default) shows our development version, where every match score comes from
 the model. `predict_match_score()` checks the switch, so all pages use the model at once:
-- the app only **reads** `ml/ml_scores.csv`; it does not train anything
+- the app only **reads** the scores from `ml/ml_scores.csv`; it does not train the model
 - the bar shows the model's real score as a **probability** (e.g. "45 % · Possibly a good match")
   with its own limits: *Very likely* from 70 %, *Likely* 55 %, *Possibly* 40 %, *Unlikely* 25 %,
   *Very unlikely* 10 % (our rules keep "Perfect match" from 90 etc.)
