@@ -3362,20 +3362,25 @@ st.sidebar.markdown('<div class="brand">Wine<br>&amp; Dine</div>'
                     '<div class="brand-line">The art of pairing</div>', unsafe_allow_html=True)
 
 with st.sidebar.expander('About us'):
-    st.markdown('Wine & Dine helps you find the right wine for your dinner – and the right '
-                'dinner for your wine. A group project for *Fundamentals and Methods of '
+    st.markdown('Wine & Dine helps you find the right wine for your dinner – and the right dinner for your '
+                'wine - or plans your whole evening. A group project for *Fundamentals and Methods of '
                 'Computer Science* at the University of St. Gallen (HSG), autumn 2026.')
 
 with st.sidebar.expander('How the match works'):
-    st.markdown('Every wine gets a match score from 1 to 100 for a dish. It looks at the '
-                'colour and body of the wine and at classic pairing rules – for example, '
-                'fresh acidity with tomatoes or sweet wine with dessert.')
+    st.markdown('Every wine gets a match score from 1 to 100 for a dish. It starts from our own '
+                'pairing table (the three best wines for each dish, based on classic pairing rules). '
+                'Other wines are compared with them by colour and body, and dry wines lose points '
+                'with desserts. With the beta switch, the score comes from our own machine '
+                'learning model instead. The spider web in each wine card shows what the dish '
+                'needs and what the wine has.')
 
 with st.sidebar.expander('Our data'):
     st.markdown('70,000 real wines from *Wine Enthusiast* reviews (Kaggle), 60 own dishes with '
-                'recipes plus any recipe from TheMealDB, 26 grape varieties. Recipes from TheMealDB and '
-                'dish photos from Unsplash are loaded live. Prices in Swiss francs '
-                '(converted from US dollars).')
+                'recipes and 26 grape varieties. Two APIs are used live: TheMealDB for dishes '
+                'that are not in our list, and Unsplash for the dish photos. Our machine '
+                'learning model was trained on 10,600 wine and food pairings (Kaggle); the '
+                'taste of each grape (body, acidity, tannin, sweetness) was checked with Wine Folly. '
+                'Prices in Swiss francs (converted from US dollars).')
 
 with st.sidebar.expander('Please enjoy responsibly'):
     st.markdown('Wine & Dine is for adults of legal drinking age.')
