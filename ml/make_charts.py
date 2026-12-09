@@ -8,6 +8,8 @@ Creates three pictures in ml/charts/:
 Run train_model.py and benchmark.py first, then:  python3 ml/make_charts.py
 """
 
+# AI-generated (Claude) - see AI_USE_LOG.md entry 39
+
 import os
 
 import joblib
