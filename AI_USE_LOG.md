@@ -7,11 +7,12 @@ The source code also points to these entries with comments like
 
 **AI tool used:** Claude (Anthropic), model "Claude Opus 5.5", used through the
 Claude Code desktop app.
-**Used by:** [name of team member] – responsible for the web application.
 
-> **To do for the team:** fill in the fields marked with `[...]`, especially
-> "What we checked / changed". The tutors want to see that we understood and
-> reviewed the AI output, not only that we used it.
+We also used Claude (claude.ai chat) to plan changes, check the results and write the prompts for Claude Code.
+
+For the 'What we checked / changed' texts, an AI helped us turn our notes into sentences. Each of us checked and corrected the texts of our own entries.
+
+**Team:** Victoria Gueissaz (web application: features, app structure, testing), Nabureh Christina Solongo Daramy (machine learning and data), Julia Imhof (design and app structure / user interface), Michelle Fivaz (documentation and video), Alvaro José Arana Reinales (documentation and video).
 
 ---
 
@@ -28,6 +29,41 @@ Claude Code desktop app.
 | 7 | 17.11.2026 | Redesign of the web app after our own design brief | `app.py` | AI-generated code |
 | 8 | 17.11.2026 | Preparing the app to run online (Streamlit Community Cloud) | `app.py`, `create_database.py` | AI-generated code |
 | 9 | 17.11.2026 | Bug fix: app and database script merged into one file | `streamlit_app.py` (replaces `app.py` and `create_database.py`) | AI-generated code |
+| 10 | 20.11.2026 | Home page, navigation at the top and closed sidebar | `streamlit_app.py` | AI-generated code |
+| 11 | 20.11.2026 | Small fixes: dish photo and wine caption | `streamlit_app.py` | AI-generated code |
+| 12 | 20.11.2026 | "My nutrition requirements" in the profile | `streamlit_app.py` | AI-generated code |
+| 13 | 20.11.2026 | Profile in three boxes, recommendations with machine learning, fewer texts | `streamlit_app.py`, `requirements.txt` | AI-generated code |
+| 14 | 20.11.2026 | Profile boxes next to each other, opened with a click | `streamlit_app.py` | AI-generated code |
+| 15 | 20.11.2026 | Bordeaux background, cards on the home page | `.streamlit/config.toml`, `streamlit_app.py` | AI-generated code |
+| 16 | 20.11.2026 | Cream pages again, dark red home page with a "pouring wine" effect | `.streamlit/config.toml`, `streamlit_app.py` | AI-generated code |
+| 17 | 20.11.2026 | A more realistic "pouring wine" effect | `streamlit_app.py` | AI-generated code |
+| 18 | 20.11.2026 | Back to the simple pouring, with realistic sloshing | `streamlit_app.py` | AI-generated code |
+| 19 | 20.11.2026 | Irregular waves | `streamlit_app.py` | AI-generated code |
+| 20 | 20.11.2026 | Waves in one colour and stronger | `streamlit_app.py` | AI-generated code |
+| 21 | 20.11.2026 | The wine only rises, more extreme waves | `streamlit_app.py` | AI-generated code |
+| 22 | 20.11.2026 | Slower pouring, waves in sync, text colour follows the wine | `streamlit_app.py` | AI-generated code |
+| 23 | 20.11.2026 | "Your next meal": five dishes, each with its three best wines | `streamlit_app.py` | AI-generated code |
+| 24 | 20.11.2026 | "My dietary restrictions" and "In the mood for" | `streamlit_app.py` | AI-generated code |
+| 25 | 20.11.2026 | More detailed recipes and the doneness of meat | `dishes.csv`, `streamlit_app.py` | AI-generated content and code |
+| 26 | 20.11.2026 | "Your next meal": wine bottles, stable recommendations, "Generate again" | `streamlit_app.py` | AI-generated code |
+| 27 | 20.11.2026 | Bug fix: "Generate again" did not change the dishes | `streamlit_app.py` | AI-generated code |
+| 28 | 20.11.2026 | "Our classics" on "I know what I'm cooking" | `streamlit_app.py` | AI-generated code |
+| 29 | 20.11.2026 | "Our classics" as scrollable lists | `streamlit_app.py` | AI-generated code |
+| 30 | 20.11.2026 | My favorites: wine and match score only in the details | `streamlit_app.py` | AI-generated code |
+| 31 | 20.11.2026 | Chart "Is a more expensive wine really better?" removed | `streamlit_app.py`, `README.md` | AI-generated code |
+| 32 | 21.11.2026 | Sidebar sections as drop-downs | `streamlit_app.py` | AI-generated code |
+| 33 | 29.11.2026 | TheMealDB as a fallback on "I know what I'm cooking" | `streamlit_app.py` | AI-generated code |
+| 34 | 29.11.2026 | MealDB dishes as favorites, doneness of the meat and servings | `streamlit_app.py` | AI-generated code |
+| 35 | 29.11.2026 | Dish photos from Unsplash, loaded live | `streamlit_app.py`, `.gitignore`, `README.md` | AI-generated code |
+| 36 | 29.11.2026 | Better choice of the Unsplash photos | `streamlit_app.py`, `README.md` | AI-generated code |
+| 37 | 27.11.2026 | ML step 1: exploring the Kaggle pairing dataset | `ml/01_explore_data.py` | AI-generated code |
+| 38 | 04.12.2026 | ML step 2a: taste features per wine type | `ml/wine_features.csv` | AI-generated data, checked by us |
+| 39 | 04.12.2026 | ML steps 2b to 8: dish categories, training, benchmark, charts | `ml/dish_categories.csv`, `ml/train_model.py`, `ml/benchmark.py`, `ml/make_charts.py`, `ml/RESULTS.md`, `ml/wine_features.csv` | AI-generated code and data |
+| 40 | 04.12.2026 | Beta switch: the match score from our ML model in the app | `streamlit_app.py` | AI-generated code |
+| 41 | 06.12.2026 | Beta charts: how our model decides | `ml/benchmark.py`, `streamlit_app.py` | AI-generated code |
+| 42 | 06.12.2026 | Docstrings with input and output in the ML part | `ml/01_explore_data.py`, `ml/train_model.py`, `ml/benchmark.py`, `ml/make_charts.py`, `streamlit_app.py` | AI-generated documentation |
+| 43 | 07.12.2026 | Docstrings with input and output in the whole app | `streamlit_app.py`, `ml/01_explore_data.py`, `ml/train_model.py`, `ml/benchmark.py`, `ml/make_charts.py` | AI-generated documentation |
+| 44 | 09.12.2026 | Taste radar ("spider web") in the wine cards | `streamlit_app.py`, `requirements.txt` | AI-generated code |
 
 ---
 
@@ -40,7 +76,7 @@ Claude Code desktop app.
 - **What the AI did:** summarised the requirements, explained that the app must be built in
   Python with Streamlit, and proposed a plan (database + Streamlit app + ML placeholder).
 - **Our decisions:** we decided which data sources to use, and that the machine learning part
-  stays with [name of ML teammate].
+  stays with Nabureh Christina Solongo Daramy.
 
 ## Entry 2 – `create_database.py` (AI-generated code)
 
@@ -463,8 +499,14 @@ Claude Code desktop app.
     (Beef carpaccio) and thin meat that is always cooked through (Wiener schnitzel, Zürcher
     Geschnetzeltes, Lasagna).
   - `show_recipe()` got a `key` parameter, because the same dish can appear twice on one page.
-- **Sources for the temperatures:** common kitchen guidelines (beef: rare 50 °C, medium rare 55 °C,
-  medium 60 °C, well done 70 °C; lamb and veal about 2 °C higher; minced meat 70 °C).
+- **Sources for the temperatures:** a culinary doneness chart (rare 50 °C, medium rare 54 °C,
+  medium 60 °C, well done 70 °C; https://steakschool.com/learn/steak-temperature-chart/) and the
+  USDA safe minimum internal temperatures (ground meat 71 °C; steaks, roasts and chops 63 °C with
+  3 minutes rest; https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+  In the app we use 55 °C for medium rare beef, and about 2 °C more for lamb and veal. Rare, medium
+  rare and medium are below the USDA minimum for whole cuts; this is a matter of taste. Minced meat
+  is always 70 °C, 1 °C below the USDA value. Duck (52–70 °C in the app) is below the USDA minimum
+  for poultry (74 °C).
 - **How it was tested:** with `AppTest` on a newly built database: the five dishes with all doneness
   options, dishes without the buttons, the same dish twice in the favorites, all pages.
 - **What we checked / changed:** We asked for doneness buttons only for meat that can be eaten pink,
@@ -639,7 +681,7 @@ Claude Code desktop app.
   `NOT_MEAT_WORDS` ("minced", "kidney beans", "goat cheese", "goat milk" and their spellings), so
   "minced garlic", "kidney beans" and "goat's cheese" do not count as meat. "Nothing found" answers of
   MealDB are cached for 24 hours like successful results; only failed requests are not cached.
-- **What we checked / changed:** [We tested the page with our own dishes (Caprese salad works as before), with MealDB dishes (Lasagne, Beef Wellington, Sticky Toffee Pudding) and with a nonsense input (the old warning appears, no crash). We asked the AI to guess the diet from the ingredients instead of only the category, so desserts and pasta are no longer counted as meat, and to add more meat and fish words (e.g. shellfish, lobster, venison, rabbit) so vegetarians get correct warnings. We also asked it not to use the Kaggle pairing data, because our team decided earlier not to use it for recommendations.]
+- **What we checked / changed:** We tested the page with our own dishes (Caprese salad works as before), with MealDB dishes (Lasagne, Beef Wellington, Sticky Toffee Pudding) and with a nonsense input (the old warning appears, no crash). We asked the AI to guess the diet from the ingredients instead of only the category, so desserts and pasta are no longer counted as meat, and to add more meat and fish words (e.g. shellfish, lobster, venison, rabbit) so vegetarians get correct warnings. We also asked it not to use the Kaggle pairing data, because our team decided earlier not to use it for recommendations.
 
 ## Entry 34 – MealDB dishes as favorites, doneness of the meat and servings (AI-generated code)
 
@@ -706,7 +748,7 @@ Claude Code desktop app.
     (e.g. Beef Wellington gets the "why" texts of our Grilled steak, such as "a juicy, charred steak").
   - Removing a favorite does not remove the dish from `mealdb_dishes` (it is only overwritten when
     it is saved again); this does not change what the user sees.
-- **What we checked / changed:** [We saved a MealDB dish (Beef Wellington) and one of our own dishes (Caprese salad), checked that both appear in My favorites with their own photo and recipe, and removed them again. We checked that Beef Wellington shows the doneness choice and the core temperature, and that Lasagne shows "servings not given". We asked the AI to match steak and lamb dishes to our Grilled steak and Rack of lamb, so the wine explanation fits the dish.]
+- **What we checked / changed:** We saved a MealDB dish (Beef Wellington) and one of our own dishes (Caprese salad), checked that both appear in My favorites with their own photo and recipe, and removed them again. We checked that Beef Wellington shows the doneness choice and the core temperature, and that Lasagne shows "servings not given". We asked the AI to match steak and lamb dishes to our Grilled steak and Rack of lamb, so the wine explanation fits the dish.
 
 ---
 
@@ -795,7 +837,7 @@ Claude Code desktop app.
     after a 403. "No photo found" is asked again on every view of that dish (it is not stored).
   - The first photo Unsplash finds is not always the right dish; it can be fixed with `PHOTO_QUERIES`.
   - On Streamlit Community Cloud the database (and so `photo_cache`) is rebuilt when the app restarts.
-- **What we checked / changed:** [We tested the app without a key (no crash, MealDB photos as fallback) and with our own key (Unsplash photos with photographer credit). We checked the photos of the special dishes ourselves: Ossobuco showed charcoal, so we changed its search text, and for Zürcher Geschnetzeltes the search found nothing, so we chose a photo on unsplash.com ourselves (PHOTO_IDS). We asked the AI to read the key before the background thread, to store the search text so we can fix bad photos later, and to pause requests for 15 minutes after the rate limit is reached. We checked that the wines are unchanged and that "I already have a wine" shows 10 dishes. We also changed "60 dishes" on the home page to "60+" and shortened the "Our data" text, because users can now find TheMealDB recipes too.]
+- **What we checked / changed:** We tested the app without a key (no crash, MealDB photos as fallback) and with our own key (Unsplash photos with photographer credit). We checked the photos of the special dishes ourselves: Ossobuco showed charcoal, so we changed its search text, and for Zürcher Geschnetzeltes the search found nothing, so we chose a photo on unsplash.com ourselves (PHOTO_IDS). We asked the AI to read the key before the background thread, to store the search text so we can fix bad photos later, and to pause requests for 15 minutes after the rate limit is reached. We checked that the wines are unchanged and that "I already have a wine" shows 10 dishes. We also changed "60 dishes" on the home page to "60+" and shortened the "Our data" text, because users can now find TheMealDB recipes too.
 
 ---
 
@@ -852,7 +894,7 @@ Claude Code desktop app.
     then the earlier one wins. The search texts in `PHOTO_QUERIES` help here.
   - Many Unsplash descriptions are short or missing; then the first result is taken as before.
   - Until all old photos are fetched again (3 per session), some dishes still show their old photo.
-- **What we checked / changed:** [On the live website we found wrong photos (Eggplant parmigiana showed spaghetti, Spaghetti alle vongole showed tomato sauce) and dishes without a photo (Coq au vin, Gravlax), partly because we had used up the 50 requests per hour while testing. We asked the AI to choose the best matching photo from 10 results instead of the first one, gave four dishes clearer search texts, and asked it to refresh the old photos slowly (3 per visit) so the rate limit is not used up. We checked the four dishes again with our real key.]
+- **What we checked / changed:** On the live website we found wrong photos (Eggplant parmigiana showed spaghetti, Spaghetti alle vongole showed tomato sauce) and dishes without a photo (Coq au vin, Gravlax), partly because we had used up the 50 requests per hour while testing. We asked the AI to choose the best matching photo from 10 results instead of the first one, gave four dishes clearer search texts, and asked it to refresh the old photos slowly (3 per visit) so the rate limit is not used up. We checked the four dishes again with our real key.
 
 ## Entry 37 – ML step 1: exploring the Kaggle pairing dataset (AI-generated code)
 
@@ -985,7 +1027,7 @@ Claude Code desktop app.
   all 5 files), 0 changed lines outside docstrings, all 116 functions have Input and Output and
   all 5 files a module docstring, the app starts without errors (also with the beta switch on)
   and all 4 ML scripts can be imported.
-- **What we checked / changed:** [We asked the AI to change only the docstrings and to prove it with four checks: the code without docstrings is identical before and after (AST check), 0 changed lines are outside docstrings, all 116 functions have Input and Output, and the app and the ML scripts still run. We used the Input/Output format of the ML part so the whole project is uniform, and we only added "Input: none" to the ML docstrings after checking with our teammate. We clicked through the app ourselves and it looks and works exactly as before.]
+- **What we checked / changed:** We asked the AI to change only the docstrings and to prove it with four checks: the code without docstrings is identical before and after (AST check), 0 changed lines are outside docstrings, all 116 functions have Input and Output, and the app and the ML scripts still run. We used the Input/Output format of the ML part so the whole project is uniform, and we only added "Input: none" to the ML docstrings after checking with our teammate. We clicked through the app ourselves and it looks and works exactly as before.
 
 ## Entry 44 – Taste radar ("spider web") in the wine cards (AI-generated code)
 
