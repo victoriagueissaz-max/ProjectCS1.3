@@ -1055,9 +1055,27 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
 
 ---
 
-## Reflection for the video (to fill in at the end of the project)
+## Reflection for the video
 
-- **What worked well with AI:** [...]
-- **What did not work / where we had to correct the AI:** [...]
-- **How we changed our way of using AI during the project:** [...]
-- **What we would do differently next time:** [...]
+- **What worked well with AI:** AI was very helpful for quickly creating first versions and turning
+  our descriptions into working code. In the machine learning part, it explained the theory step by
+  step (for example what a label, a baseline or the AUC is) and wrote code that gives the same
+  numbers every time it runs.
+- **What did not work / where we had to correct the AI:** some of our ideas were not implemented the
+  way we had imagined, and the AI sometimes misunderstood what we wanted. In the machine learning
+  part, its first proposals were often not correct: when we checked the taste features of the wines
+  against Wine Folly, 28 values for 21 of 33 wines had to be corrected. Numbers in our first plan
+  had no code behind them, and the first beta version showed several wines with the same score and
+  the same explanation. We only found these problems because we checked the results ourselves, in
+  the data and in the browser.
+- **How we changed our way of using AI during the project:** we learned to describe our ideas more
+  precisely and in smaller steps, and we adjusted some parts ourselves. In the machine learning
+  part, we went through the code section by section, used only numbers that our own scripts had
+  produced, and checked every value the AI proposed against a source. For the last changes, we
+  always asked the AI for a plan first, worked on a separate branch, checked the changes before
+  saving them, and merged them into main through a pull request.
+- **What we would do differently next time:** we would write down our ideas more clearly before we
+  start and give them to the AI piece by piece with clearer instructions, so that fewer corrections
+  are needed later. We would check every number and every value the AI proposes against our own code
+  or a reliable source from the start, and test early in the real app, because some problems only
+  become visible there.
