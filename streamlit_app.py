@@ -3362,7 +3362,7 @@ st.sidebar.markdown('<div class="brand">Wine<br>&amp; Dine</div>'
                     '<div class="brand-line">The art of pairing</div>', unsafe_allow_html=True)
 
 with st.sidebar.expander('About us'):
-    st.markdown('Wine & Dine helps you find the right wine for your dinner – and the right dinner for your '
+    st.markdown('Wine & Dine helps you find the right wine for your dinner, the right dinner for your '
                 'wine - or plans your whole evening. A group project for *Fundamentals and Methods of '
                 'Computer Science* at the University of St. Gallen (HSG), autumn 2026.')
 
