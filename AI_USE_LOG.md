@@ -68,14 +68,15 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
 
 ## Entry 1 – Understanding the requirements and planning (AI as an aid)
 
-- **What we gave the AI:** the project requirements (FCS-BWL-GroupProject.pdf), the grading sheet,
-  our website proposal, the lecture slides (weeks 2–5 and 7) and the course notebooks.
-- **What we asked:** to explain what the website needs to fulfil the requirements, and to keep
-  the code at the level of our course so that we can explain it.
-- **What the AI did:** summarised the requirements, explained that the app must be built in
-  Python with Streamlit, and proposed a plan (database + Streamlit app + ML placeholder).
-- **Our decisions:** we decided which data sources to use, and that the machine learning part
-  stays with Nabureh Christina Solongo Daramy.
+- **What we gave the AI:** the project requirements (FCS-BWL-GroupProject.pdf), the grading
+  sheet, our website proposal, the lecture slides (weeks 2–5 and 7) and the course notebooks.
+- **What we asked:** what our website needs in order to meet all requirements, and to keep the
+  code at the level of our course, so that we can understand and explain every part of it.
+- **What the AI did:** it summarised the requirements, explained that the app has to be built
+  in Python with Streamlit, and proposed a structure for the project: a database, a Streamlit
+  app and a placeholder for the machine learning part.
+- **Our decisions:** we chose the data sources ourselves and decided that Nabureh Christina
+  Solongo Daramy is responsible for the machine learning part.
 
 ## Entry 2 – `create_database.py` (AI-generated code)
 
@@ -245,7 +246,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
   - CSS rules for the navigation, the picture and the home page (in the STYLE block)
 - **How it was tested:** started the app without and with a test picture, took screenshots on a
   laptop and a phone size, opened the sidebar and clicked the buttons (they open the right page).
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We added our own picture for the home page (`images/hero.jpg`).
+  We did not have a logo yet, so only the brand name "Wine & Dine" is shown on the picture.
+  We looked at the new home page in the browser, opened the sidebar and clicked the three
+  buttons to check that they open the right page.
 
 ## Entry 11 – Small fixes: dish photo and wine caption (AI-generated code)
 
@@ -344,7 +348,11 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
     `:hover` lifts them up)
 - **How it was tested:** screenshots of the home page (with the mouse over a card), page 1 with a
   dish and the profile page.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We looked at the bordeaux version and found that the colour
+  did not look like real red wine, and we did not want the dark background on all pages. So we
+  asked for a much darker red, like a good red wine, only on the home page, and cream for the
+  other pages again (Entry 16). We chose the fonts ourselves (Jost for the text and Bodoni Moda
+  for the titles) and kept the white cards that lift up under the mouse and the shorter top bar.
 
 ## Entry 16 – Cream pages again, dark red home page with a "pouring wine" effect (AI-generated code)
 
@@ -360,7 +368,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
     dark red page directly.
 - **How it was tested:** screenshots at six scroll positions, a short screen video, and page 1
   (cream) after clicking a card.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** The idea of the wine being poured while scrolling was our own.
+  We scrolled through the home page in the browser and liked that the page fills up with wine,
+  and the new dark red finally looked like real red wine. But the pouring still looked too
+  simple, so we asked for a more realistic effect with drops or bubbles (Entry 17).
 
 ## Entry 17 – A more realistic "pouring wine" effect (AI-generated code)
 
@@ -373,19 +384,25 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
   speed). People who switched off animations on their computer (`prefers-reduced-motion`) get
   the wine without movement.
 - **How it was tested:** screenshots at four scroll positions and a short screen video.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We looked at the version with the stream, drops, splashes and
+  bubbles in the browser. It did not look good or realistic, and it did not fit our vision that
+  the page should look like wine being poured into a glass. We liked the first, simple version
+  (Entry 16) more, so we asked to go back to it, but with wine that moves like in a glass that
+  is being poured (Entry 18).
 
 ## Entry 18 – Back to the simple pouring, with realistic sloshing (AI-generated code)
 
 - **What we asked:** we liked the first, simple version (entry 16) more, but the wine should
   move more realistically, like a glass that is being poured.
 - **What the AI changed in `streamlit_app.py` (HOME PAGE):** the stream, drops, splashes and
-  bubbles of entry 13 were removed. The wine now sloshes: while scrolling, the surface tilts left
+  bubbles of entry 17 were removed. The wine now sloshes: while scrolling, the surface tilts left
   and right, less and less (keyframes `slosh`, linked to the scrolling), and afterwards it sways a
   little all the time (`sway`), with the wave bobbing up and down. The wine is wider and longer
   than the window, so no corner shows when it tilts.
 - **How it was tested:** screenshots at several scroll positions and a short screen video.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We scrolled through the home page and liked that the wine now
+  moves like in a glass. But the waves looked too symmetric, and the whole surface moved up and
+  down in the same way, which did not look natural. So we asked for irregular waves (Entry 19).
 
 ## Entry 19 – Irregular waves (AI-generated code)
 
@@ -398,7 +415,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
   wave pushes from side to side (`swell-slosh`) instead of tilting the whole surface; the tilt is
   now much weaker. The title changes colour faster, so it is not grey for long.
 - **How it was tested:** a screen video and frames at five moments.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We looked at the irregular waves in the browser and liked that
+  the surface no longer looked the same all the time. But one wave layer was lighter and
+  see-through, so it did not look like one wine, and the waves were too weak. So we asked for all
+  wave layers in the same colour and for stronger waves (Entry 20).
 
 ## Entry 20 – Waves in one colour and stronger (AI-generated code)
 
@@ -407,7 +427,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
   now has the colour of the wine like the others; all wave layers are about 1.5 times higher and
   they grow and shrink more (`breathe` from 65 % to 135 % instead of 75 % to 120 %).
 - **How it was tested:** a screen video and frames at four moments.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We scrolled through the home page again and liked the waves in
+  one colour. But we noticed that at the start the wine went up, then down and up again, which
+  we did not like, and the waves were still not strong enough. So we asked that the wine only
+  rises and for more extreme waves (Entry 21).
 
 ## Entry 21 – The wine only rises, more extreme waves (AI-generated code)
 
@@ -418,7 +441,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
   higher again (100 to 150px) and grow and shrink more (`breathe` from 50 % to 150 %). At the
   start the wine is pushed below the window, so the high waves do not show before the pouring.
 - **How it was tested:** a screen video, frames at five moments and a screenshot on a tall window.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We checked that the wine now only rises and liked the stronger
+  waves, so we wanted to keep everything. But the wine rose a little too fast, and the waves
+  moved too differently from each other, so it did not look natural. So we asked for slower
+  pouring and waves that move more in sync (Entry 22).
 
 ## Entry 22 – Slower pouring, waves in sync, text colour follows the wine (AI-generated code)
 
@@ -434,7 +460,10 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
     split at `--level`, a registered CSS property (`@property`) that moves exactly like the wine
 - **How it was tested:** measured on three window heights (800, 900, 1300 px) that the text is
   light on the wine and dark on cream, screenshots while the wine passes the title, a screen video.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** We were happy with this version, so we kept it as the final
+  design of our home page. We committed it to GitHub ("Design Homepage", 20.11.), and Victoria
+  merged it with her profile changes the same day. ⟨We scrolled through it again and checked that
+  the title changes colour exactly where the wine is.⟩
 
 ## Entry 23 – "Your next meal": five dishes, each with its three best wines (AI-generated code)
 
@@ -1050,7 +1079,11 @@ For the 'What we checked / changed' texts, an AI helped us turn our notes into s
 - **How it was tested:** started the app with Moules-frites, Caprese salad, Rack of lamb (beta
   switch on) and Apple strudel: no errors, 3 charts per page, values checked; screenshots of the
   wine cards.
-- **What we checked / changed:** [...]
+- **What we checked / changed:** The radar chart was our own idea. In the first mockup there were two
+  charts; we wanted only one, with the two lines (what the dish needs and what the wine has), and
+  we asked to remove the line about mineral notes from the wine card. We put the changed files
+  into our project, pushed them to GitHub ("Spider web for wine tastes", 9.12.) and tested the
+  chart in the app with Moules-frites and a few other dishes.
 
 ---
 
