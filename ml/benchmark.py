@@ -12,6 +12,8 @@ At the end the scores of the final model are saved to ml/ml_scores.csv (60 dishe
 Run it from the repository folder with:  python3 ml/benchmark.py
 """
 
+# AI-generated (Claude) - see AI_USE_LOG.md entries 39 and 41
+
 import os
 from math import comb
 

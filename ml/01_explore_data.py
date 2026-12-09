@@ -6,6 +6,8 @@ It does not change any file and does not train a model.
 Run it from the repository folder with:  python3 ml/01_explore_data.py
 """
 
+# AI-generated (Claude) - see AI_USE_LOG.md entry 37
+
 import os
 
 import pandas as pd
